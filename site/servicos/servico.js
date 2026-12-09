@@ -45,6 +45,11 @@
     const l = langSel.value;
     location.href = (ROOT || './') + (l === 'pt' ? '' : l + '/') + PAGE + file;
   });
+  // ecrãs estreitos: o idioma escolhe-se no menu (botões PT/EN/ES), que usa o mesmo seletor
+  $$('.sheet-lang [data-lang]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === langSel.value));
+    b.addEventListener('click', () => { if (b.dataset.lang === langSel.value) return; langSel.value = b.dataset.lang; langSel.dispatchEvent(new Event('change')); });
+  });
 
   /* Reveal */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
@@ -57,6 +62,17 @@
     v.src = v.dataset.src;
     new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
   }, { once: true });
+
+  /* Clips das secções das páginas de tema: o poster e o vídeo só carregam perto do ecrã, e o vídeo toca só
+     enquanto se vê (com prefers-reduced-motion fica só o poster) */
+  $$('.t-visual video[data-src]').forEach(cv => new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (cv.dataset.poster && !cv.getAttribute('poster')) cv.poster = cv.dataset.poster;
+      if (reduce) return;
+      if (!cv.getAttribute('src')) cv.src = cv.dataset.src;
+      cv.play().catch(() => {});
+    } else if (!cv.paused) cv.pause();
+  }, { rootMargin: '200px 0px' }).observe(cv));
 
   $('#year').textContent = new Date().getFullYear();
 })();

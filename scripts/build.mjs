@@ -18,6 +18,10 @@
  *
  * Google Analytics 4: o ID de medição (G-…) vem da variável GA_MEASUREMENT_ID (do .env ou, no GitHub, da variável
  * GA_MEASUREMENT_ID) e o build escreve-o no medicao.js publicado. Sem ID não há medição nem banner de cookies.
+ *
+ * Endereços antigos das páginas de serviço (REDIRECTS): o GitHub Pages não faz redirecionamentos 301, por isso o build
+ * deixa em cada um uma página que reencaminha para a secção certa da página de tema nova (meta refresh + canonical,
+ * noindex), em PT, EN e ES. As páginas com noindex (agradecimento, rascunhos legais) não entram no sitemap.
  */
 import { JSDOM } from 'jsdom';
 import { execSync } from 'node:child_process';
@@ -144,12 +148,13 @@ function setMeta(doc, lang, t, page = '') {
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.cp(SRC, OUT, { recursive: true, filter: s => !s.endsWith('.DS_Store') });
 
-/* páginas: a principal (''), as dos serviços (site/servicos/<nome>/index.html → 'servicos/<nome>/'),
-   o emprego e a Completus (a página da secção, emprego/ e completus/, e uma pasta por vaga ou produto)
-   e o mapa das farmácias (farmacias/) */
+/* páginas: a principal (''), as dos temas de serviços (site/servicos/<tema>/index.html → 'servicos/<tema>/'),
+   o emprego e a Completus (a página da secção, emprego/ e completus/, e uma pasta por vaga ou produto),
+   o mapa das farmácias (farmacias/), as parcerias (parcerias/ e parcerias/obrigado/), o agradecimento do pedido
+   de reunião (obrigado/) e as páginas legais (privacidade/ e cookies/) */
 const exists = p => fs.access(path.join(SRC, p)).then(() => true, () => false);
 const PAGES = [''];
-for (const dir of ['servicos', 'emprego', 'completus', 'farmacias']) {
+for (const dir of ['servicos', 'emprego', 'completus', 'farmacias', 'parcerias', 'obrigado', 'privacidade', 'cookies']) {
   if (await exists(`${dir}/index.html`)) PAGES.push(`${dir}/`);
   for (const d of await fs.readdir(path.join(SRC, dir), { withFileTypes: true }).catch(() => [])) {
     if (d.isDirectory() && await exists(`${dir}/${d.name}/index.html`)) PAGES.push(`${dir}/${d.name}/`);
@@ -170,10 +175,41 @@ if (GA_ID && !/^G-[A-Z0-9]+$/.test(GA_ID)) throw new Error(`GA_MEASUREMENT_ID in
 const gaFile = path.join(OUT, 'medicao.js');
 await fs.writeFile(gaFile, (await fs.readFile(gaFile, 'utf8')).replace("const GA_ID = '';", `const GA_ID = '${GA_ID}';`));
 
+/* endereços antigos (páginas de serviço que passaram a secções das páginas de tema) → destino, relativo a servicos/ */
+const REDIRECTS = {
+  'servicos/analytics/': 'consultoria/#analytics',
+  'servicos/marketing/': 'compras-e-vendas/#marketing-plus',
+  'servicos/academia/': 'pessoas-e-saude/#academia',
+  'servicos/nutricao/': 'pessoas-e-saude/#nutricao',
+};
+const MOVED = { pt: 'Esta página mudou para', en: 'This page has moved to', es: 'Esta página se ha trasladado a' };
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  if (await exists(`${from}index.html`)) throw new Error(`${from} existe em site/ e também está em REDIRECTS`);
+  for (const [lang, L] of Object.entries(LANGS)) {
+    const rel = '../' + to, abs = SITE_URL + L.dir + 'servicos/' + to.split('#')[0];
+    await fs.mkdir(path.join(OUT, L.dir, from), { recursive: true });
+    await fs.writeFile(path.join(OUT, L.dir, from, 'index.html'), `<!doctype html>
+<html lang="${L.html}">
+<head>
+<meta charset="utf-8">
+<title>Grupo Nossa Farmácia</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${abs}">
+<meta http-equiv="refresh" content="0; url=${rel}">
+<script>location.replace(${JSON.stringify(rel)}.replace('#', (location.protocol === 'file:' ? 'index.html' : '') + '#'))</script>
+</head>
+<body><p>${MOVED[lang]} <a href="${rel}">${abs.replace(/^https?:\/\//, '')}</a>.</p></body>
+</html>
+`);
+  }
+}
+
+const NOINDEX = new Set(); // páginas com <meta name="robots" content="noindex…"> no código-fonte: ficam fora do sitemap
 const missingAll = new Map(Object.keys(LANGS).filter(l => l !== 'pt').map(l => [l, new Set()]));
 
 for (const page of PAGES) {
   const source = await fs.readFile(path.join(SRC, page, 'index.html'), 'utf8');
+  if (/<meta name="robots" content="noindex/.test(source)) NOINDEX.add(page);
   for (const [lang, L] of Object.entries(LANGS)) {
     let html;
     if (lang === 'pt') {
@@ -204,7 +240,7 @@ await fs.writeFile(p404, (await fs.readFile(p404, 'utf8')).replace('<head>', `<h
 /* sitemap.xml */
 let lastmod = new Date().toISOString().slice(0, 10);
 try { lastmod = execSync('git log -1 --format=%cs -- site', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || lastmod; } catch {}
-const urls = PAGES.map(page => {
+const urls = PAGES.filter(page => !NOINDEX.has(page)).map(page => {
   const alternates = Object.values(LANGS).map(o => `    <xhtml:link rel="alternate" hreflang="${o.html}" href="${SITE_URL + o.dir + page}"/>`).join('\n')
     + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL + page}"/>`;
   return Object.values(LANGS).map(o => `  <url>\n    <loc>${SITE_URL + o.dir + page}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`).join('\n');
@@ -220,6 +256,8 @@ await fs.writeFile(path.join(OUT, 'robots.txt'), PRODUCTION
 /* resumo */
 console.log(`Build em dist/ para ${DEPLOY_URL}${PRODUCTION ? ' (produção, indexável)' : ' (não é produção: noindex)'}`);
 console.log(`  ${PAGES.length} página(s) × ${Object.keys(LANGS).length} línguas: ${PAGES.map(p => '/' + p).join(', ')}`);
+console.log(`  fora do sitemap (noindex): ${[...NOINDEX].map(p => '/' + p).join(', ') || 'nenhuma'}`);
+console.log(`  redirecionamentos: ${Object.entries(REDIRECTS).map(([a, b]) => `/${a} → /servicos/${b}`).join(', ')}`);
 if (!GA_ID) console.log('  AVISO: sem GA_MEASUREMENT_ID (no .env ou no ambiente): o site não mede visitas nem mostra o banner de cookies');
 if (!GOOGLE.key) console.log('  AVISO: sem GOOGLE_API_KEY (no .env ou no ambiente): a página farmacias/ mostra a lista sem o mapa');
 else if (!GOOGLE.mapId) console.log('  AVISO: sem GOOGLE_MAP_ID: o mapa usa o DEMO_MAP_ID da Google (só para testes, sem o estilo do site)');

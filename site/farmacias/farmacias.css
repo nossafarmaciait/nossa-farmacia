@@ -132,3 +132,6 @@
   .f-det-empty{padding:18px 20px}
 }
 @media (prefers-reduced-motion:reduce){.f-det.on .f-det-card{animation:none}.f-pin{transition:none}}
+
+/* convite às farmácias, depois do mapa */
+.f-join{padding-bottom:clamp(80px,10vw,128px)}

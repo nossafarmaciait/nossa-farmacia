@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grupo Nossa Farmácia — O maior grupo de farmácias em Portugal</title>
-<meta name="description" content="O maior grupo de farmácias em Portugal: cerca de 400 farmácias com os mesmos valores. Conheça os serviços, a proposta de valor e como aderir ao Grupo.">
+<meta name="description" content="Mais de 400 farmácias contam com o Grupo Nossa Farmácia para comprar melhor, gerir com dados, formar equipas e vender em mais canais. Conheça os serviços e como aderir.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <!-- SEO: o domínio de produção está aqui e em scripts/build.mjs (SITE_URL). As páginas /en/ e /es/ são geradas no build. -->
 <link rel="canonical" href="https://grupo.nossafarmacia.pt/">
@@ -24,12 +24,12 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:url" content="https://grupo.nossafarmacia.pt/">
 <meta property="og:title" content="Grupo Nossa Farmácia">
-<meta property="og:description" content="O maior grupo de farmácias em Portugal: cerca de 400 farmácias que partilham os mesmos valores, ideais e políticas de gestão.">
+<meta property="og:description" content="O maior grupo de farmácias em Portugal: mais de 400 farmácias que partilham os mesmos valores, ideais e políticas de gestão.">
 <meta property="og:image" content="https://grupo.nossafarmacia.pt/media/og-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logótipo do Grupo Nossa Farmácia e a frase “Cerca de 400 farmácias, os mesmos valores.” sobre o balcão de uma farmácia do Grupo.">
+<meta property="og:image:alt" content="Logótipo do Grupo Nossa Farmácia e a frase “Estar com o Grupo. É ter com quem contar.” sobre o balcão de uma farmácia do Grupo, com a linha “Mais de 400 farmácias · O maior grupo de farmácias em Portugal”.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>(()=>{const d=document.documentElement;d.classList.add('js');if(d.dataset.lang)return;try{const l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='es')location.replace(l+'/'+(location.protocol==='file:'?'index.html':'')+location.hash)}catch(e){}})()</script>
@@ -51,7 +51,7 @@
         "height": 512
       },
       "image": "https://grupo.nossafarmacia.pt/media/og-1200x630.jpg",
-      "description": "O maior grupo de farmácias em Portugal: cerca de 400 farmácias que partilham os mesmos valores, ideais e políticas de gestão.",
+      "description": "O maior grupo de farmácias em Portugal: mais de 400 farmácias que partilham os mesmos valores, ideais e políticas de gestão.",
       "email": "grupo@nossafarmacia.pt",
       "telephone": "+351219250092",
       "areaServed": { "@type": "Country", "name": "Portugal" },
@@ -93,7 +93,7 @@
       "@id": "https://grupo.nossafarmacia.pt/#pagina",
       "url": "https://grupo.nossafarmacia.pt/",
       "name": "Grupo Nossa Farmácia — O maior grupo de farmácias em Portugal",
-      "description": "O maior grupo de farmácias em Portugal: cerca de 400 farmácias com os mesmos valores. Conheça os serviços, a proposta de valor e como aderir ao Grupo.",
+      "description": "Mais de 400 farmácias contam com o Grupo Nossa Farmácia para comprar melhor, gerir com dados, formar equipas e vender em mais canais. Conheça os serviços e como aderir.",
       "inLanguage": "pt-PT",
       "isPartOf": { "@id": "https://grupo.nossafarmacia.pt/#site" },
       "about": { "@id": "https://grupo.nossafarmacia.pt/#organizacao" },
@@ -139,7 +139,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88p
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 img,video,svg{display:block;max-width:100%}
 a{color:inherit}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
 em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -164,6 +164,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .btn-light:hover{background:var(--paper-2)}
 .btn-ghost-dark{color:#fff;border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .btn-ghost-dark:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.btn-accent{background:var(--emerald);color:var(--ink);box-shadow:0 8px 20px -12px rgba(0,98,74,.6)}
+.btn-accent:hover{background:var(--mint)}
 .link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--deep);text-decoration:none;border-bottom:1px solid rgba(0,98,74,.3);padding-bottom:2px}
 .link-arrow:hover{border-color:var(--deep)}
 .link-arrow .icon{width:16px;height:16px}
@@ -174,7 +176,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 
 /* ============ NAV ============ */
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .35s,box-shadow .35s,backdrop-filter .35s}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;max-width:calc(1320px + 2*var(--gutter))}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;max-width:calc(1420px + 2*var(--gutter))}
 .brand{display:block;height:36px;width:auto;flex:none}
 .brand img{height:36px;width:auto}
 .brand .on-light{display:none}
@@ -192,6 +194,16 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .nav.solid .nav-links a,.nav.solid .nav-ext{color:var(--ink-2)}
 .nav.solid .nav-links a:hover,.nav.solid .nav-ext:hover{color:var(--ink);background:rgba(0,98,74,.07)}
 .nav.solid .btn-ghost-dark{color:var(--deep);border-color:rgba(0,98,74,.3);background:transparent;backdrop-filter:none}
+/* submenu Serviços: abre com o rato ou com o Tab (focus-within) */
+.nav-links .has-sub{position:relative}
+.nav-links .has-sub > a{display:flex;align-items:center;gap:4px}
+.nav-links .has-sub > a .icon{width:14px;height:14px;transition:transform .2s var(--ease)}
+.nav-links .sub{position:absolute;top:calc(100% + 8px);left:-8px;min-width:290px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s var(--ease),visibility 0s linear .2s}
+.nav-links .sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.nav-links .has-sub:hover .sub,.nav-links .has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.nav-links .has-sub:hover > a .icon,.nav-links .has-sub:focus-within > a .icon{transform:rotate(180deg)}
+.nav .nav-links .sub a{color:var(--ink-2);padding:11px 14px;border-radius:10px;font-size:15px}
+.nav .nav-links .sub a:hover,.nav .nav-links .sub a[aria-current]{background:var(--paper-2);color:var(--ink)}
 .menu-btn{display:none;width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;align-items:center;justify-content:center;cursor:pointer}
 .nav.solid .menu-btn{color:var(--ink);border-color:var(--line);background:#fff}
 .menu-btn span{position:relative;width:18px;height:1.6px;background:currentColor;border-radius:2px}
@@ -201,18 +213,37 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .menu-open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
 .menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 .sheet{display:none}
-@media (max-width:1360px){
+/* menu completo (8 entradas + acessos + língua + Aderir) precisa de ~1412px: logo acima do ponto de recolha fica mais compacto */
+@media (min-width:1481px) and (max-width:1560px){
+  .nav-in{gap:14px}
+  .nav-links{gap:2px}
+  .nav-links a{padding:10px 8px}
+  .nav-ext{padding:10px 6px}
+}
+@media (max-width:1480px){
   .nav-links,.nav-ext{display:none}
   .menu-btn{display:inline-flex}
-  .sheet{display:block;position:fixed;inset:76px 12px auto;z-index:49;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+  .sheet{display:block;position:fixed;inset:76px 12px auto;max-height:calc(100svh - 88px);overflow-y:auto;z-index:49;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
   @media (min-width:700px){ .sheet{left:auto;width:360px;right:var(--gutter)} }
   .menu-open .sheet{opacity:1;visibility:visible;transform:none}
   .sheet a{display:flex;justify-content:space-between;align-items:center;padding:14px 14px;border-radius:12px;text-decoration:none;font-weight:500;color:var(--ink)}
   .sheet a:hover{background:var(--paper-2)}
+  .sheet a.sub{padding:10px 14px 10px 30px;font-size:15px;color:var(--ink-2)}
   .sheet hr{border:0;border-top:1px solid var(--line);margin:8px 6px}
   .sheet .icon{width:16px;height:16px;color:var(--ink-3)}
+  .sheet-lang{display:none;gap:6px;padding:8px 6px 4px}
+  .sheet-lang button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 14px/1 var(--sans);letter-spacing:.06em;cursor:pointer}
+  .sheet-lang button[aria-pressed="true"]{background:var(--paper-2);border-color:rgba(0,98,74,.3);color:var(--deep)}
 }
-@media (max-width:560px){ .nav-cta .btn{display:none} }
+/* telemóvel: «Aderir» fica sempre visível; o idioma passa para o menu quando não cabe */
+@media (max-width:560px){
+  .nav-in{gap:12px}
+  .brand,.brand img{height:30px}
+  .nav-cta{gap:6px}
+  .nav-cta .btn{min-height:40px;padding:0 14px}
+}
+@media (max-width:420px){ .nav-cta .lang{display:none} .sheet-lang{display:flex} }
+@media (max-width:360px){ .brand,.brand img{height:26px} }
 
 /* ============ HERO ============ */
 /* Scroll-scrubbed hero: tall track, pinned stage. Video time follows scroll. */
@@ -259,14 +290,14 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 
 /* Language switcher */
 .lang{position:relative;display:inline-flex;align-items:center;flex:none}
-.lang select{appearance:none;-webkit-appearance:none;min-height:42px;padding:0 30px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.06);color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,background-color .2s}
-.lang select:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.lang select{appearance:none;-webkit-appearance:none;min-height:42px;padding:0 28px 0 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,background-color .2s}
+.lang select:hover{background:rgba(255,255,255,.1)}
 .lang select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .lang option{color:var(--ink);background:#fff}
 .lang .icon{position:absolute;right:11px;width:14px;height:14px;pointer-events:none;color:#fff}
-.nav.solid .lang select{color:var(--deep);border-color:rgba(0,98,74,.3);background:transparent}
-.nav.solid .lang select:hover{border-color:var(--deep);background:rgba(0,98,74,.05)}
-.nav.solid .lang .icon{color:var(--deep)}
+.nav.solid .lang select{color:var(--ink-2);background:transparent}
+.nav.solid .lang select:hover{background:rgba(0,98,74,.07)}
+.nav.solid .lang .icon{color:var(--ink-2)}
 
 /* ============ O GRUPO ============ */
 .section{position:relative;padding-block:clamp(80px,11vw,140px)}
@@ -291,102 +322,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .card p{color:var(--ink-2);margin-top:6px;font-size:16.5px}
 .card .num{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
 @media (max-width:900px){.grupo-grid{grid-template-columns:1fr}.grupo-intro{position:static}}
-/* Awards (IAPMEI): seals + copy + the years as a timeline */
-.awards{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,3.6vw,56px);margin-top:clamp(48px,6vw,80px);padding:clamp(24px,3vw,40px);border-radius:var(--r-lg);background:linear-gradient(140deg,rgba(255,255,255,.86),rgba(255,255,255,.58));border:1px solid var(--glass-line);box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.aw-seals{display:flex;gap:16px;align-items:flex-end}
-.aw-seals img{height:clamp(92px,8vw,116px);width:auto}
-.awards h3{font-size:clamp(21px,1.9vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-top:10px}
-.aw-copy p:not(.eyebrow){color:var(--ink-2);font-size:16px;margin-top:10px;max-width:56ch}
-.aw-copy .aw-note{font-size:13.5px;color:var(--ink-3)}
-.aw-years{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative;text-align:center}
-.aw-years::before{content:"";position:absolute;left:10%;right:10%;top:6px;height:2px;background:rgba(0,98,74,.22)}
-.aw-years li{position:relative;display:flex;flex-direction:column;align-items:center}
-.aw-years li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 4px #fff}
-.aw-years b{margin-top:12px;font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.aw-years span{margin-top:2px;font-size:12px;font-weight:600;color:#7A5E00}
-.aw-years .ex::before{background:#F2BE2E}
-@media (max-width:1100px){.awards{grid-template-columns:auto minmax(0,1fr)}.aw-years{grid-column:1/-1;max-width:560px}}
-@media (max-width:640px){.awards{grid-template-columns:1fr;gap:24px}.aw-seals img{height:84px}}
-
-/* ============ PROPOSTA (dark, tabs) ============ */
-.proposta{background-color:var(--dark);color:var(--on-dark);overflow:clip;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 4 40 22 22 40 4 22Z' fill='none' stroke='%236BBFA3' stroke-opacity='.07'/%3E%3C/svg%3E"),radial-gradient(60% 50% at 50% 0%,rgba(0,155,119,.22),transparent 70%)}
-.proposta .eyebrow{color:var(--mint)}
-.proposta .h2{color:#fff}
-.p-head{text-align:center;max-width:820px;margin-inline:auto}
-.p-head .lead{color:var(--on-dark-2);margin-inline:auto}
-.tabs{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;margin-top:clamp(36px,4vw,56px);position:relative;left:50%;translate:-50% 0;width:calc(100vw - 2*var(--gutter));max-width:1360px}
-.tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(242,247,244,.82);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .25s,border-color .25s,color .25s}
-.tab .icon{width:17px;height:17px}
-.tab:hover{border-color:rgba(255,255,255,.3);color:#fff}
-.tab[aria-selected="true"]{background:#007F62;border-color:#2FB08E;color:#fff}
-.panels{margin-top:clamp(40px,5vw,64px);display:grid}
-.panel{grid-area:1/1;display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,72px);align-items:center}
-.panel[hidden]{display:none}
-/* scroll-driven mode (JS adds .scrolly when tabs + tallest panel fit the viewport):
-   the stage pins below the nav and each slice of scroll advances one tab */
-.proposta.scrolly .p-stage{position:sticky;top:var(--pin-top,88px)}
-.proposta.scrolly .tabs{margin-top:0}
-.proposta.scrolly .p-track{margin-top:clamp(36px,4vw,56px)} /* keep the heading → tabs gap outside the pinned stage */
-.proposta.scrolly .panels{margin-top:clamp(28px,3.5vw,48px)}
-.proposta.scrolly .panel[hidden]{display:grid;visibility:hidden}
-.proposta.scrolly .panel{align-self:start}
-/* .tall: the tallest panel doesn't fit (phones) — the panel area clips vertically and JS scrolls the panel inside it */
-.proposta.scrolly.tall .panels{position:relative;overflow-x:visible;overflow-y:clip}
-.proposta.scrolly.tall .panels::after{content:"";position:absolute;inset:auto 0 0;height:40px;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,var(--dark))}
-.p-progress{display:none}
-.proposta.scrolly .p-progress{display:block;width:min(240px,50%);height:2px;margin:18px auto 0;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
-.p-progress span{display:block;height:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-/* horizontal slide between panels; --dir is 1 going forward, -1 going back */
-.panels .panel.out{display:grid;visibility:visible;pointer-events:none}
-.panel.in .p-copy,.panel.in .p-visual{animation:p-in .75s var(--ease) both}
-.panel.in .p-visual{animation-delay:.07s}
-.panel.out .p-copy,.panel.out .p-visual{animation:p-out .5s var(--ease) both}
-.panel.out .p-visual{animation-delay:.04s}
-@keyframes p-in{from{opacity:0;transform:translateX(calc(var(--dir,1)*16%))}to{opacity:1;transform:none}}
-@keyframes p-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(calc(var(--dir,1)*-16%))}}
-.p-title{display:flex;align-items:center;gap:16px}
-.p-title h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em;font-weight:600;line-height:1.1}
-.p-sub{color:var(--mint);font-size:clamp(17px,1.5vw,19px);margin-top:20px;font-weight:500;max-width:48ch}
-.p-body{margin-top:16px;color:var(--on-dark-2);max-width:60ch}
-.p-body p+p{margin-top:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;list-style:none;padding:0}
-.chips li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(242,247,244,.9)}
-.chips-label{margin-top:24px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mint)}
-.chips-label+.chips{margin-top:12px}
-.chips li::before{content:"";width:5px;height:5px;background:var(--mint);transform:rotate(45deg)}
-.p-link{margin-top:28px;display:inline-flex}
-.proposta .link-arrow{color:#fff;border-color:rgba(255,255,255,.35)}
-.proposta .link-arrow:hover{border-color:#fff}
-.p-visual{position:relative;aspect-ratio:5/4;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(150deg,#0F4B3B 0%,#00624A 50%,#007A60 100%);box-shadow:0 30px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,36px)}
-.p-visual::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z' fill='none' stroke='%23fff' stroke-opacity='.08'/%3E%3C/svg%3E");mask-image:radial-gradient(80% 80% at 100% 0%,#000,transparent 70%)}
-.p-visual .p-media{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
-.p-visual:has(.p-media)::before{z-index:1;mask-image:none;-webkit-mask-image:none;background:linear-gradient(0deg,rgba(6,34,27,.9) 0%,rgba(6,34,27,.5) 36%,rgba(6,34,27,0) 62%),linear-gradient(180deg,rgba(6,34,27,.5) 0%,rgba(6,34,27,0) 30%)}
-.p-visual.dl:has(.p-media)::before{background:linear-gradient(180deg,rgba(6,34,27,.88) 0%,rgba(6,34,27,.35) 42%,rgba(6,34,27,.3) 58%,rgba(6,34,27,.75) 100%)}
-.p-visual > :not(.p-media){z-index:2}
-.p-visual .kw{position:relative;font-family:var(--serif);font-style:italic;font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.02em;color:#fff}
-.p-visual .kw small{display:block;font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:12px;font-weight:600}
-.p-visual .kw small.brand{text-transform:none;font-size:15px;letter-spacing:.02em} /* brand name keeps its own casing */
-.p-visual .fig{font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:-.05em;font-size:clamp(56px,6.4vw,104px);font-variant-numeric:tabular-nums}
-/* the caption sits at the bottom of the card (eDeliveries keeps title on top, logos below) */
-.p-visual:not(.dl){justify-content:flex-end}
-@media (max-width:1380px){
-  .tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;left:auto;translate:none;width:auto;max-width:none;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - 48px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - 48px),transparent)}
-  .tabs{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
-  .tabs.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;scroll-snap-align:start}
-}
-/* eDeliveries partner logos */
-.dl-logos{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dl-logos li{display:grid;place-items:center;height:clamp(56px,5.6vw,68px);padding:0 18px;border-radius:14px;background:#fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
-.dl-logos li.wide{grid-column:1/-1}
-.dl-logos img{width:auto;height:clamp(22px,2.2vw,28px);max-width:100%;object-fit:contain}
-@media (max-width:900px){
-  .panel{grid-template-columns:1fr}
-  .p-visual{aspect-ratio:16/10;order:-1}
-  .p-visual.dl{aspect-ratio:auto;gap:24px}
-}
+.grupo-intro .link-arrow{margin-top:var(--s5)}
 
 /* ============ FILME ============ */
 .filme{padding-block:clamp(72px,9vw,120px);background:#fff;border-block:1px solid var(--line)}
@@ -399,6 +335,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .film .play .icon{width:22px;height:22px;padding:7px;box-sizing:content-box;border-radius:50%;background:var(--deep);color:#fff}
 .film button:hover .play,.film button:focus-visible .play{transform:scale(1.04)}
 .film button:focus-visible{outline:3px solid var(--mint);outline-offset:-3px;border-radius:var(--r-lg)}
+.center-head .lead{margin-inline:auto}
 .film-note{text-align:center;font-size:13.5px;color:var(--ink-3);margin-top:var(--s4)}
 
 /* ============ SERVIÇOS ============ */
@@ -435,6 +372,21 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .svc-list{grid-template-columns:1fr}
   .svc:last-child figure{aspect-ratio:5/3}
 }
+/* quatro temas, 2 × 2: frase, «Inclui» e «Saber mais» */
+.svc-list.temas{grid-template-columns:repeat(2,1fr)}
+.temas .svc,.temas .svc:nth-child(n+4),.temas .svc:last-child{grid-column:auto}
+.temas .svc figure,.temas .svc:nth-child(n+4) figure,.temas .svc:last-child figure{aspect-ratio:2/1}
+.svc .inc-label{margin-top:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.svc .inc{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.svc .inc li{display:flex;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.45}
+.svc .inc li::before{content:"";flex:none;width:6px;height:6px;border-radius:1px;background:var(--emerald);transform:translateY(-2px) rotate(45deg)}
+.svc-start{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 40px;margin-top:var(--s4);padding:clamp(26px,3.4vw,40px);border-radius:var(--r-md);background:var(--dark);color:#fff}
+.svc-start h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.025em;font-weight:600}
+.svc-start h3 em.s{color:var(--mint);font-size:1.08em}
+.svc-start p{color:var(--on-dark-2);margin-top:8px;max-width:52ch}
+.svc-start .btn-primary{background:#fff;color:var(--dark);box-shadow:none}
+.svc-start .btn-primary:hover{background:var(--paper-2)}
+@media (max-width:600px){.svc-list.temas{grid-template-columns:1fr}.temas .svc figure,.temas .svc:nth-child(n+4) figure,.temas .svc:last-child figure{aspect-ratio:5/3}}
 
 /* ============ ADERIR ============ */
 .aderir{background:var(--paper)}
@@ -452,6 +404,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .step:nth-child(odd of .step) .txt p{margin-left:auto}
 .step{padding-block:12px}
 .step .txt a{margin-top:10px}
+.step .txt .btn{margin-top:20px}
 .step .dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--paper);border:2px solid var(--line);transition:border-color .3s,background-color .3s}
 .step.on .dot{border-color:var(--deep);background:var(--deep)}
 @media (max-width:760px){
@@ -501,16 +454,37 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .field.full{grid-column:1/-1}
 .field label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-2);padding-top:14px}
 .field label b{color:var(--emerald)}
-.field input,.field textarea{border:0;border-bottom:1px solid rgba(14,30,26,.18);background:transparent;padding:12px 0 12px;font-size:17px;border-radius:0;transition:border-color .2s}
+.field input:not([type="checkbox"]),.field textarea,.field select{width:100%;border:0;border-bottom:1px solid rgba(14,30,26,.18);background:transparent;padding:12px 0 12px;font-size:17px;border-radius:0;transition:border-color .2s}
 .field textarea{min-height:104px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#66756F}
-.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--deep);box-shadow:0 1px 0 var(--deep)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--deep);box-shadow:0 1px 0 var(--deep)}
 .field input:focus-visible,.field textarea:focus-visible{outline:none}
 .field .err{font-size:13.5px;color:#B3261E;min-height:20px;padding-top:4px}
-.field.invalid input,.field.invalid textarea{border-bottom-color:#B3261E}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-bottom-color:#B3261E}
+.field select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300624A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center}
+.field select option{color:var(--ink)}
+/* consentimento */
+.field > label.check{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink-2);padding-top:0}
+.check{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--ink-2);cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid rgba(14,30,26,.3);border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.check input::after{content:"";width:11px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check input:checked{background:var(--deep);border-color:var(--deep)}
+.check input:checked::after{opacity:1}
+.check input:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+.check a{color:var(--deep);font-weight:600}
+.field.invalid .check input{border-color:#B3261E}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.facts .fv{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.facts small{font-size:12.5px;color:var(--ink-3)}
+.form-seals{display:flex;align-items:center;gap:12px;margin-top:var(--s5)}
+.form-seals img{height:60px;width:auto;padding:4px 6px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(11,39,32,.08)}
+.form-seals p{font-size:13.5px;line-height:1.45;color:var(--ink-3);max-width:26ch;margin-left:4px}
 .fsub{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px;padding-top:24px;border-top:1px solid var(--line)}
 .fsub p{font-size:13.5px;color:var(--ink-3);max-width:44ch;line-height:1.5}
 .fstatus{margin-top:16px;font-size:15px;color:var(--deep);font-weight:500}
+.fstatus.bad{color:#B3261E}
+.fstatus:empty{display:none}
+.fsub .btn[disabled]{opacity:.7;cursor:progress}
 @media (max-width:900px){.form-wrap{grid-template-columns:1fr}}
 @media (max-width:560px){.fgrid{grid-template-columns:1fr}.fsub{flex-direction:column;align-items:stretch}.fsub .btn{width:100%}}
 
@@ -524,6 +498,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .logo-card{flex:none;width:192px;height:96px;border-radius:16px;background:linear-gradient(150deg,#fff,rgba(255,255,255,.72));border:1px solid var(--glass-line);box-shadow:0 1px 2px rgba(11,39,32,.05),0 10px 24px -14px rgba(11,39,32,.18);display:grid;place-items:center}
 .logo-card img{width:120px;height:60px;object-fit:contain;mix-blend-mode:multiply}
 @media (max-width:560px){.logo-card{width:156px;height:84px}.logo-card img{width:104px;height:52px}}
+.pc-cta{display:flex;justify-content:center;margin-top:clamp(36px,4.5vw,56px)}
 
 /* ============ EMPREGO ============ */
 .emprego{padding-block:0 clamp(80px,10vw,128px)}
@@ -555,6 +530,21 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:background-color .2s,border-color .2s}
 .social a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);text-decoration:none}
 .social svg{width:18px;height:18px;fill:currentColor}
+.f-cta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px 40px;padding-bottom:clamp(40px,5vw,56px);margin-bottom:clamp(48px,6vw,72px);border-bottom:1px solid rgba(255,255,255,.1)}
+.f-cta-t{font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.03em;font-weight:600;color:#fff;max-width:24ch;text-wrap:balance}
+.f-cta-t em.s{color:var(--mint);font-size:1.08em}
+.f-cta-a{display:flex;flex-wrap:wrap;gap:12px}
+.footer .btn,.footer .btn:hover{text-decoration:none}
+.footer .btn-accent,.footer .btn-accent:hover{color:var(--ink)} /* sem isto, .footer a:hover pinta o texto de branco sobre o verde-menta (2,2:1) */
+.footer .btn-ghost-dark{color:#fff}
+.f-sign{margin-top:20px;color:#fff;font-weight:600;font-size:17px;line-height:1.35;max-width:30ch}
+.f-sign em.s{color:var(--mint);font-weight:400;font-size:1.12em}
+.f-brand .f-sign + p{margin-top:12px}
+.footer .f-hl{color:var(--mint);font-weight:600}
+.f-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.f-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.footer .f-legal a{color:var(--on-dark-2)}
+.footer .f-legal a:hover{color:#fff}
 .f-bottom{margin-top:clamp(48px,6vw,72px);padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
 .f-awards{display:flex;flex-wrap:wrap;gap:8px}
 .f-seal{position:relative;display:inline-flex;padding:5px 7px;border-radius:9px;background:#fff;outline:none;transition:transform .2s var(--ease)}
@@ -601,7 +591,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
   <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
@@ -624,36 +613,52 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <nav aria-label="Principal">
       <ul class="nav-links">
         <li><a href="#grupo">O Grupo</a></li>
-        <li><a href="#servicos">Serviços</a></li>
+        <li class="has-sub"><a href="#servicos">Serviços <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <ul class="sub">
+            <li><a href="servicos/consultoria/" data-local>Consultoria e Apoio à Gestão</a></li>
+            <li><a href="servicos/compras-e-vendas/" data-local>Compras e vendas</a></li>
+            <li><a href="servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a></li>
+            <li><a href="servicos/canais-digitais/" data-local>Canais digitais</a></li>
+          </ul>
+        </li>
+        <li><a href="#aderir">Como aderir</a></li>
+        <li><a href="#parceiros">Parceiros</a></li>
         <li><a href="completus/" data-local>Completus®</a></li>
-        <li><a href="farmacias/" data-local>Nossas Farmácias</a></li>
+        <li><a href="farmacias/" data-local>Farmácias da rede</a></li>
         <li><a href="emprego/" data-local>Emprego</a></li>
         <li><a href="#contactos">Contactos</a></li>
       </ul>
     </nav>
     <div class="nav-cta">
-      <a class="nav-ext" href="https://www.nossafarmacia.pt" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-      <a class="nav-ext" href="https://portal.nossafarmacia.pt/Portal" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <a class="nav-ext" href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
+      <a class="nav-ext" href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <div class="lang">
         <label class="sr-only" for="lang">Idioma</label>
         <select id="lang"><option value="pt" lang="pt">PT</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option></select>
         <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
       </div>
-      <a class="btn btn-ghost-dark" href="#aderir">Aderir</a>
+      <a class="btn btn-accent" href="#pedido" data-track="aderir_menu">Aderir</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menu"><span></span></button>
     </div>
   </div>
   <div class="sheet" id="sheet">
     <a href="#grupo">O Grupo</a>
     <a href="#servicos">Serviços</a>
+    <a class="sub" href="servicos/consultoria/" data-local>Consultoria e Apoio à Gestão</a>
+    <a class="sub" href="servicos/compras-e-vendas/" data-local>Compras e vendas</a>
+    <a class="sub" href="servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a>
+    <a class="sub" href="servicos/canais-digitais/" data-local>Canais digitais</a>
+    <a href="#aderir">Como aderir</a>
+    <a href="#parceiros">Parceiros</a>
     <a href="completus/" data-local>Completus®</a>
-    <a href="farmacias/" data-local>Nossas Farmácias</a>
-    <a href="#aderir">Aderir</a>
+    <a href="farmacias/" data-local>Farmácias da rede</a>
     <a href="emprego/" data-local>Emprego</a>
     <a href="#contactos">Contactos</a>
+    <a href="#pedido" data-track="aderir_menu">Aderir</a>
     <hr>
-    <a href="https://www.nossafarmacia.pt" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-    <a href="https://portal.nossafarmacia.pt/Portal" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    <a href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
+    <a href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
+    <div class="sheet-lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
   </div>
 </header>
 
@@ -682,11 +687,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow">Bem-vindo ao Grupo Nossa Farmácia</p>
-      <h1 id="hero-title">O maior grupo de farmácias <em class="s">em Portugal.</em></h1>
-      <p class="mission">Queremos levar mais saúde a cada vez mais pessoas, para que estas possam viver mais e melhor.</p>
+      <h1 id="hero-title">Estar com o Grupo. <em class="s">É ter com quem contar.</em></h1>
+      <p class="mission">Mais de 400 farmácias contam connosco para comprar melhor, gerir com dados, formar equipas e vender em mais canais, sem perder a identidade que os seus utentes conhecem.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#aderir">Aderir <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost-dark" href="#contactos">Contactos</a>
+        <a class="btn btn-primary" href="#servicos" data-track="vantagens_hero">Conheça as vantagens de aderir <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost-dark" href="parcerias/" data-local data-track="parceria_hero">Explore uma parceria <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -699,12 +704,13 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   <div class="wrap grupo-grid">
     <div class="grupo-intro">
       <p class="eyebrow rv">O Grupo</p>
-      <h2 class="h2 rv" id="grupo-title" style="--d:.05s">Cerca de 400 farmácias, <em class="s">os mesmos valores.</em></h2>
-      <p class="lead rv" style="--d:.1s">O Grupo Nossa Farmácia é o maior grupo de farmácias em Portugal, conta atualmente com cerca de 400 farmácias que partilham os mesmos valores, ideais e políticas de gestão.</p>
+      <h2 class="h2 rv" id="grupo-title" style="--d:.05s">Mais de 400 farmácias. <em class="s">Uma rede a trabalhar para a sua.</em></h2>
+      <p class="lead rv" style="--d:.1s">Juntamos farmácias comunitárias que partilham valores e políticas de gestão. Cada uma mantém a sua identidade e a relação com a sua comunidade. Juntas, ganham escala para negociar, especialistas para apoiar nas decisões e ferramentas que uma farmácia sozinha dificilmente teria.</p>
       <div class="stats rv" style="--d:.15s">
-        <div class="stat"><small>Cerca de</small><b data-count="400">400</b><span>farmácias no Grupo</span></div>
-        <div class="stat"><small>Mais de</small><b data-count="9000">9000</b><span>referências disponíveis</span></div>
+        <div class="stat"><small>Mais de</small><b data-count="400">400</b><span>farmácias associadas</span></div>
+        <div class="stat"><small>Mais de</small><b data-count="9000">9.000</b><span>referências disponíveis</span></div>
       </div>
+      <a class="link-arrow rv" style="--d:.18s" href="#servicos">Ver o que muda na minha farmácia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <figure class="photo rv" style="--d:.2s;margin-inline:0;margin-bottom:0">
         <picture>
           <source type="image/avif" srcset="img/grupo-760.avif 760w, img/grupo-1200.avif 1200w" sizes="(max-width:900px) 92vw, 460px">
@@ -715,45 +721,24 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <div class="cards">
       <article class="card rv">
         <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
-        <div><h3>Negócio</h3><p>Proporcionamos diariamente às nossas farmácias competências, produtos e serviços que permitem potenciar os seus negócios de forma inovadora e sustentável.</p></div>
+        <div><h3>Negócio</h3><p>Condições comerciais negociadas à escala da rede, apoio à gestão e novas fontes de receita.</p></div>
         <span class="num" aria-hidden="true">01</span>
       </article>
       <article class="card rv" style="--d:.06s">
         <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
-        <div><h3>Pessoas</h3><p>Acreditamos que a única forma de atingir os nossos objetivos e nos diferenciarmos no mercado é através das pessoas e, por isso, procuramos manter os nossos colaboradores motivados, com elevados níveis de formação e competências.</p></div>
+        <div><h3>Pessoas</h3><p>Formação contínua e desenvolvimento de talento. Uma equipa preparada aconselha melhor.</p></div>
         <span class="num" aria-hidden="true">02</span>
       </article>
       <article class="card rv" style="--d:.12s">
         <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span>
-        <div><h3>Parcerias</h3><p>Estamos empenhados em criar relações de parceria sólidas e duradouras com os nossos parceiros da indústria farmacêutica, com princípios assentes na proximidade, na transparência e na adaptação constante às tendências do mercado.</p></div>
+        <div><h3>Parcerias</h3><p>Relações próximas e transparentes com a indústria, que chegam à sua farmácia em campanhas, condições e formação.</p></div>
         <span class="num" aria-hidden="true">03</span>
       </article>
       <article class="card rv" style="--d:.18s">
-        <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
-        <div><h3>Foco</h3><p>Permanecemos focados no bem-estar e na superação das expectativas das nossas farmácias, parceiros, fornecedores e colaboradores.</p></div>
+        <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg></span>
+        <div><h3>Proximidade</h3><p>Um consultor que reúne consigo todos os meses e uma linha de apoio dedicada. Do outro lado, está sempre alguém.</p></div>
         <span class="num" aria-hidden="true">04</span>
       </article>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="awards rv">
-      <div class="aw-seals">
-        <img src="img/premios/pme-lider-2025.webp" width="200" height="240" loading="lazy" decoding="async" alt="Selo PME Líder 2025">
-        <img src="img/premios/pme-excelencia-2025.webp" width="189" height="240" loading="lazy" decoding="async" alt="Selo PME Excelência 2025">
-      </div>
-      <div class="aw-copy">
-        <p class="eyebrow">Reconhecimento</p>
-        <h3>Distinguidos pelo IAPMEI como PME Líder</h3>
-        <p>Um estatuto que reconhece a qualidade do desempenho e do perfil de risco das empresas. Em 2023 e 2025, o Grupo foi também distinguido como PME Excelência, que destaca as melhores PME Líder.</p>
-        <p class="aw-note">Distinções atribuídas à Addo Pharm, S.A., denominação oficial do Grupo Nossa Farmácia.</p>
-      </div>
-      <ol class="aw-years" aria-label="Anos de distinção">
-        <li><b>2020</b></li>
-        <li><b>2022</b></li>
-        <li class="ex"><b>2023</b><span>Excelência</span></li>
-        <li><b>2024</b></li>
-        <li class="ex"><b>2025</b><span>Excelência</span></li>
-      </ol>
     </div>
   </div>
 </section>
@@ -763,7 +748,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   <div class="wrap">
     <div class="center-head">
       <p class="eyebrow rv">Vídeo institucional</p>
-      <h2 class="h2 rv" id="filme-title" style="--d:.05s">Conheça o Grupo <em class="s">Nossa Farmácia.</em></h2>
+      <h2 class="h2 rv" id="filme-title" style="--d:.05s">Saiba mais <em class="s">sobre o grupo.</em></h2>
+      <p class="lead rv" style="--d:.08s">De farmácias para farmácias. Veja como trabalha a equipa que acompanha mais de 400 farmácias, no continente e nas ilhas.</p>
     </div>
     <div class="film rv" style="--d:.1s" data-yt="1x9cvfmSB90">
       <button type="button" aria-label="Reproduzir o vídeo institucional do Grupo Nossa Farmácia (YouTube)">
@@ -780,156 +766,36 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   <div class="wrap">
     <div class="svc-head">
       <div>
-        <p class="eyebrow rv">Nossos Serviços</p>
+        <p class="eyebrow rv">Serviços</p>
         <h2 class="h2 rv" id="servicos-title" style="--d:.05s">Serviços que dão <em class="s">vantagem competitiva.</em></h2>
       </div>
-      <p class="lead rv" style="--d:.1s">Acreditamos que serviços diferenciados e inovadores fidelizam os utentes, atraem novos e potenciam o crescimento do negócio — tornando cada farmácia mais competitiva num mercado em constante mudança.</p>
+      <p class="lead rv" style="--d:.1s">Quatro áreas, uma só equipa. Da compra ao balcão, da gestão às pessoas, cada área resolve uma parte do dia a dia da farmácia.</p>
     </div>
-    <ul class="svc-list">
+    <ul class="svc-list temas">
       <li class="svc rv">
-        <figure><img src="img/servicos/comercial-760.webp" srcset="img/servicos/comercial-760.webp 760w, img/servicos/comercial-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 600px" alt="Consultor e farmacêutica junto a um linear da farmácia, a analisar a disposição dos produtos num tablet." width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">01</span><h3 id="svc-consultoria">Consultoria Comercial e Apoio à Gestão</h3><p>Acompanhamento especializado das farmácias com foco em análise de portefólio, gestão de compras e dinamização do ponto de venda. Os consultores agendam reuniões mensais personalizadas, conforme os objetivos e necessidades de cada farmácia.</p><a class="btn-more" href="servicos/consultoria/" data-local aria-describedby="svc-consultoria">Saiba mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <figure><img src="img/servicos/comercial-760.webp" srcset="img/servicos/comercial-760.webp 760w, img/servicos/comercial-1200.webp 1200w" sizes="(max-width:600px) 92vw, 600px" alt="Consultor e farmacêutica junto a um linear da farmácia, a analisar a disposição dos produtos num tablet." width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="svc-body"><span class="idx" aria-hidden="true">01</span><h3 id="tema-consultoria">Consultoria e Apoio à Gestão</h3><p>Um consultor que reúne consigo todos os meses, relatórios claros para decidir com dados e uma linha de apoio dedicada.</p><p class="inc-label" id="inc-consultoria">Inclui</p><ul class="inc" aria-labelledby="inc-consultoria"><li>Consultoria Comercial e Apoio à Gestão</li><li>Analytics</li><li>Portal do associado</li><li>Linha de apoio</li></ul><a class="btn-more" href="servicos/consultoria/" data-local aria-describedby="tema-consultoria">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
       <li class="svc rv" style="--d:0.06s">
-        <figure><img src="img/servicos/analytics-760.webp" srcset="img/servicos/analytics-760.webp 760w, img/servicos/analytics-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 600px" alt="Farmacêutico ao balcão a consultar um painel de gráficos de gestão num tablet." width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3 id="svc-analytics">Analytics — Relatórios de Negócio</h3><p>O Nossa Farmácia Analytics transforma e modela os dados da farmácia em relatórios de gestão claros. Self-service, com tecnologias modernas e acessível em computador, tablet ou smartphone.</p><a class="btn-more" href="servicos/analytics/" data-local aria-describedby="svc-analytics">Saiba mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <figure><img src="img/servicos/marketing-760.webp" srcset="img/servicos/marketing-760.webp 760w, img/servicos/marketing-1200.webp 1200w" sizes="(max-width:600px) 92vw, 600px" alt="Ilha de dermocosmética com produtos bem expostos e uma farmacêutica a ajustar a montra." width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3 id="tema-compras-e-vendas">Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 9.000 referências, o Marketing Plus e a marca própria Completus®.</p><p class="inc-label" id="inc-compras-e-vendas">Inclui</p><ul class="inc" aria-labelledby="inc-compras-e-vendas"><li>Condições negociadas</li><li>Portefólio com mais de 9.000 referências</li><li>Marketing Plus</li><li>Completus®</li></ul><a class="btn-more" href="servicos/compras-e-vendas/" data-local aria-describedby="tema-compras-e-vendas">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
       <li class="svc rv" style="--d:0.12s">
-        <figure><img src="img/servicos/marketing-760.webp" srcset="img/servicos/marketing-760.webp 760w, img/servicos/marketing-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 600px" alt="Ilha de dermocosmética com produtos bem expostos e uma farmacêutica a ajustar a montra." width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">03</span><h3 id="svc-marketing">Marketing de Valor Acrescentado</h3><p>Equipa especializada com enfoque em dermocosmética e OTC. Parcerias estratégicas que trazem melhores condições e ferramentas para alavancar o negócio da farmácia.</p><a class="btn-more" href="servicos/marketing/" data-local aria-describedby="svc-marketing">Saiba mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <figure><img src="img/servicos/academy-760.webp" srcset="img/servicos/academy-760.webp 760w, img/servicos/academy-1200.webp 1200w" sizes="(max-width:600px) 92vw, 600px" alt="Formadora a apresentar uma sessão a um grupo de profissionais de farmácia de bata branca." width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="svc-body"><span class="idx" aria-hidden="true">03</span><h3 id="tema-pessoas-e-saude">Pessoas e saúde</h3><p>Formação para a sua equipa e novos serviços para os seus utentes, como as consultas de nutrição, rastreios e podologia.</p><p class="inc-label" id="inc-pessoas-e-saude">Inclui</p><ul class="inc" aria-labelledby="inc-pessoas-e-saude"><li>Academia</li><li>Nutrição Clínica</li></ul><a class="btn-more" href="servicos/pessoas-e-saude/" data-local aria-describedby="tema-pessoas-e-saude">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
       <li class="svc rv" style="--d:0.18s">
-        <figure><img src="img/servicos/academy-760.webp" srcset="img/servicos/academy-760.webp 760w, img/servicos/academy-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 600px" alt="Formadora a apresentar uma sessão a um grupo de profissionais de farmácia de bata branca." width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3 id="svc-academia">Academia</h3><p>Academia de Recursos Humanos dedicada ao desenvolvimento de talentos: mentoria, avaliação de potencial e planos integrados de desenvolvimento, com desafios de carreira para os colaboradores.</p><a class="btn-more" href="servicos/academia/" data-local aria-describedby="svc-academia">Saiba mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      </li>
-      <li class="svc rv" style="--d:0.24s">
-        <figure><img src="img/servicos/nutricao-760.webp" srcset="img/servicos/nutricao-760.webp 760w, img/servicos/nutricao-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 600px" alt="Nutricionista em consulta com uma cliente, com fruta e legumes frescos e um plano alimentar no tablet." width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">05</span><h3 id="svc-nutricao">Nutrição Clínica</h3><p>Consultas presenciais e online de nutrição para saúde e bem-estar, com parcerias entre indústria e farmácias e produção de conteúdos para redes sociais e marketing.</p><a class="btn-more" href="servicos/nutricao/" data-local aria-describedby="svc-nutricao">Saiba mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <figure><img src="media/proposta/ecommerce.webp" alt="Farmacêutica de bata branca a preparar uma encomenda online numa caixa de cartão, ao balcão da farmácia, com um tablet ao lado." width="960" height="720" loading="lazy" decoding="async"></figure>
+        <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3 id="tema-canais-digitais">Canais digitais</h3><p>Venda online no nossafarmacia.pt, entregas com a Glovo, a Uber Eats e a Bolt Food, e a Nossa AI ao balcão.</p><p class="inc-label" id="inc-canais-digitais">Inclui</p><ul class="inc" aria-labelledby="inc-canais-digitais"><li>Farmácia Online</li><li>Entregas ao domicílio</li><li>Nossa AI</li></ul><a class="btn-more" href="servicos/canais-digitais/" data-local aria-describedby="tema-canais-digitais">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
     </ul>
-  </div>
-</section>
-
-<!-- ============ PROPOSTA DE VALOR ============ -->
-<section class="section proposta" id="proposta" aria-labelledby="proposta-title">
-  <div class="wrap">
-    <div class="p-head">
-      <p class="eyebrow rv">Nossa proposta de valor</p>
-      <h2 class="h2 rv" id="proposta-title" style="--d:.05s">O que a sua farmácia <em class="s">ganha com o Grupo.</em></h2>
+    <div class="svc-start rv">
+      <div>
+        <h3>Quer saber <em class="s">por onde começar?</em></h3>
+        <p>Na reunião de diagnóstico, mostramos que áreas fazem mais diferença na sua farmácia.</p>
+      </div>
+      <a class="btn btn-primary" href="#pedido" data-track="diagnostico_servicos">Pedir reunião de diagnóstico <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-
-    <div class="p-track"><div class="p-stage">
-    <div class="tabs rv" role="tablist" aria-label="Proposta de valor" style="--d:.1s">
-      <button class="tab" role="tab" id="t-1" aria-controls="p-1" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Rentabilidade</button>
-      <button class="tab" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Consultoria Farmácias</button>
-      <button class="tab" role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Portal Exclusivo</button>
-      <button class="tab" role="tab" id="t-9" aria-controls="p-9" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Nossa AI</button>
-      <button class="tab" role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Portfolio</button>
-      <button class="tab" role="tab" id="t-5" aria-controls="p-5" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>E-Commerce</button>
-      <button class="tab" role="tab" id="t-6" aria-controls="p-6" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-bike"/></svg>eDeliveries</button>
-      <button class="tab" role="tab" id="t-7" aria-controls="p-7" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pill"/></svg>Completus®</button>
-      <button class="tab" role="tab" id="t-8" aria-controls="p-8" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>Customer Service</button>
-    </div>
-
-    <div class="p-progress" aria-hidden="true"><span></span></div>
-
-    <div class="panels">
-      <div class="panel" role="tabpanel" id="p-1" aria-labelledby="t-1" tabindex="0">
-        <div class="p-copy">
-          <div class="p-title"><h3>Rentabilidade</h3></div>
-          <p class="p-sub">Rentabilidade acima do mercado.</p>
-          <a class="link-arrow p-link" href="#aderir">Pedir uma proposta <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/rentabilidade.mp4" data-poster="media/proposta/rentabilidade.webp"></video><p class="kw"><small>Rentabilidade</small>acima do mercado</p></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-2" aria-labelledby="t-2" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>Consultoria Farmácias</h3></div>
-          <p class="p-sub">Apoio de consultoria presencial e individualizada.</p>
-          <div class="p-body"><p>O departamento comercial tem como principal função o acompanhamento das farmácias do grupo, fornecendo suporte ao nível da análise de portfólio, gestão de compras e estratégia de dinamização de ponto de venda. Mensalmente, os consultores agendam uma reunião com a farmácia, de forma que este acompanhamento seja personalizado e que vá ao encontro dos objetivos e necessidades da farmácia.</p></div>
-          <ul class="chips"><li>Análise de portfólio</li><li>Gestão de compras</li><li>Dinamização de ponto de venda</li><li>Reunião mensal</li></ul>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/consultoria.mp4" data-poster="media/proposta/consultoria.webp"></video><p class="kw"><small>Consultoria</small>presencial e individualizada</p></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-3" aria-labelledby="t-3" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>Portal Exclusivo</h3></div>
-          <p class="p-sub">Acesso a plataforma digital com conteúdos de apoio à gestão.</p>
-          <a class="link-arrow p-link" href="https://portal.nossafarmacia.pt/Portal" rel="noopener">Entrar no Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/portal.mp4" data-poster="media/proposta/portal.webp"></video><p class="kw"><small>Portal Exclusivo</small>apoio à gestão</p></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-9" aria-labelledby="t-9" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>Nossa AI</h3></div>
-          <p class="p-sub">Assistente de inteligência artificial para o balcão das farmácias da rede.</p>
-          <div class="p-body">
-            <p>A Nossa AI apoia a equipa no atendimento: esclarece dúvidas sobre medicamentos e produtos, consulta os folhetos informativos do Infarmed, sugere produtos complementares e alternativas de valor acrescentado e mostra a margem de cada sugestão. As respostas são curtas, em português de Portugal, com os produtos apresentados em cartões.</p>
-          </div>
-          <p class="chips-label">Novas áreas em desenvolvimento</p>
-          <ul class="chips"><li>Vendas, stocks e compras</li><li>Formação</li><li>Horários</li><li>Comparadores de preços</li><li>Planos e campanhas</li><li>eDelivery e eCommerce</li><li>Relatórios</li></ul>
-          <a class="link-arrow p-link" href="https://ai.nossafarmacia.pt" rel="noopener">Entrar na Nossa AI <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/ia.mp4" data-poster="media/proposta/ia.webp"></video><p class="kw"><small>Em mais de</small><span class="fig" data-count="100">100</span><br>farmácias</p></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-4" aria-labelledby="t-4" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>Portfolio</h3></div>
-          <p class="p-sub">Mais de 9000 referências disponíveis.</p>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/portfolio.mp4" data-poster="media/proposta/portfolio.webp"></video><p class="kw"><small>Mais de</small><span class="fig" data-count="9000">9000</span><br>referências</p></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-5" aria-labelledby="t-5" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>E-Commerce</h3></div>
-          <p class="p-sub">Junte-se à maior rede de farmácias online em Portugal.</p>
-          <ul class="chips"><li>Rede de Farmácias Online</li><li>Diversos canais adicionais de vendas</li></ul>
-          <a class="link-arrow p-link" href="https://www.nossafarmacia.pt" rel="noopener">Visitar a Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/ecommerce.mp4" data-poster="media/proposta/ecommerce.webp"></video><p class="kw"><small>E-Commerce</small>rede de farmácias online</p></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-6" aria-labelledby="t-6" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>eDeliveries</h3></div>
-          <p class="p-sub">Parcerias com os principais players de entregas do mercado português.</p>
-          <div class="p-body"><p>O Grupo Nossa Farmácia tem parcerias com os principais players do mercado português — Glovo, Uber Eats e Bolt Food —, que permitem às farmácias do Grupo chegar a mais utentes com entregas ao domicílio.</p></div>
-          <ul class="chips"><li>Glovo</li><li>Uber Eats</li><li>Bolt Food</li></ul>
-        </div>
-        <div class="p-visual dl" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/edelivery.mp4" data-poster="media/proposta/edelivery.webp"></video>
-          <p class="kw"><small>eDeliveries</small>entrega ao domicílio</p>
-          <ul class="dl-logos">
-            <li><img src="img/edelivery/glovo.webp" alt="" width="279" height="96" loading="lazy" decoding="async"></li>
-            <li><img src="img/edelivery/bolt-food.webp" alt="" width="397" height="96" loading="lazy" decoding="async"></li>
-            <li class="wide"><img src="img/edelivery/uber-eats.webp" alt="" width="594" height="96" loading="lazy" decoding="async"></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-7" aria-labelledby="t-7" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>Completus®</h3></div>
-          <p class="p-sub">Produtos com elevada rentabilidade e diferenciação face ao mercado.</p>
-          <div class="p-body"><p>Acreditamos que ao criarmos produtos de marca própria, com foco na qualidade, diferenciação e inovação, estamos a conferir prestígio ao aconselhamento farmacêutico, fidelizando e atraindo novos utentes. Naturalmente, marcamos pela diferença!</p></div>
-          <a class="link-arrow p-link" href="completus/" data-local>Conhecer a Completus® <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/completus.mp4" data-poster="media/proposta/completus.webp"></video><p class="kw"><small class="brand">Completus®</small>marca própria</p></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-8" aria-labelledby="t-8" tabindex="0" hidden>
-        <div class="p-copy">
-          <div class="p-title"><h3>Customer Service</h3></div>
-          <p class="p-sub">Suporte através de linha telefónica dedicada às Farmácias e canais de venda online.</p>
-        </div>
-        <div class="p-visual" aria-hidden="true"><video class="p-media" muted playsinline loop preload="none" data-src="media/proposta/customerservice.mp4" data-poster="media/proposta/customerservice.webp"></video><p class="kw"><small>Customer Service</small>linha dedicada</p></div>
-      </div>
-    </div>
-    </div></div><!-- /.p-stage /.p-track -->
   </div>
 </section>
 
@@ -937,8 +803,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 <section class="section aderir mesh" id="aderir" aria-labelledby="aderir-title">
   <div class="wrap">
     <div class="center-head">
-      <p class="eyebrow rv">Aderir</p>
-      <h2 class="h2 rv" id="aderir-title" style="--d:.05s">Quatro passos <em class="s">até à adesão.</em></h2>
+      <p class="eyebrow rv">Como aderir</p>
+      <h2 class="h2 rv" id="aderir-title" style="--d:.05s">Adira <em class="s">em quatro passos.</em></h2>
     </div>
     <div class="adesao">
       <div class="ad-media" aria-hidden="true">
@@ -946,38 +812,69 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       </div>
     <ol class="timeline" id="timeline">
       <span class="fill" aria-hidden="true"></span>
-      <li class="step rv"><span class="sq" aria-hidden="true">01</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Envie o pedido</h3><p>Preencha o formulário ou ligue-nos. A equipa do Grupo entra em contacto para perceber as necessidades da sua farmácia.</p><a class="link-arrow" href="#pedido">Preencher o formulário <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div></li>
-      <li class="step rv"><span class="sq" aria-hidden="true">02</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Reunião de diagnóstico</h3><p>Reunimos consigo para conhecer a farmácia, apresentar o Grupo e esclarecer todas as dúvidas.</p></div></li>
-      <li class="step rv"><span class="sq" aria-hidden="true">03</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Proposta com números seus</h3><p>Preparamos uma proposta adaptada à sua farmácia, com condições claras e um plano de integração.</p></div></li>
-      <li class="step rv"><span class="sq" aria-hidden="true">04</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Adesão e integração</h3><p>Após a aceitação, iniciamos a integração com o acompanhamento da nossa equipa em todas as áreas.</p></div></li>
+      <li class="step rv"><span class="sq" aria-hidden="true">01</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Conte-nos sobre a sua farmácia</h3><p>Preencha o formulário em 2 minutos ou ligue-nos. Um consultor do Grupo contacta-o em 48 horas úteis.</p><a class="link-arrow" href="#pedido">Preencher o formulário <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div></li>
+      <li class="step rv"><span class="sq" aria-hidden="true">02</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Reunião de diagnóstico</h3><p>Reunimos consigo para conhecer a farmácia, perceber os seus objetivos e responder a todas as perguntas.</p></div></li>
+      <li class="step rv"><span class="sq" aria-hidden="true">03</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Uma proposta com os seus números</h3><p>Preparamos uma proposta feita para a sua farmácia, com condições claras e um plano de integração. Decide com tempo e com toda a informação.</p></div></li>
+      <li class="step rv"><span class="sq" aria-hidden="true">04</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Adesão e integração</h3><p>Depois de aceitar, a equipa do Grupo acompanha a integração em todas as áreas. A partir daqui, está com a Nossa.</p><a class="btn btn-primary" href="#pedido" data-track="aderir_passos">Começar pelo passo 1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
     </ol>
     </div>
 
     <div class="form-wrap" id="pedido">
       <div>
-        <p class="eyebrow rv">Pedido de adesão</p>
+        <p class="eyebrow rv">Passo 1</p>
         <h2 class="h2 rv" style="--d:.05s">Junte-se <em class="s">a nós.</em></h2>
-        <p class="lead rv" style="--d:.1s">Gostaria de receber mais informações? Preencha o pedido ou fale diretamente com a equipa do Grupo.</p>
+        <p class="lead rv" style="--d:.1s">Conte-nos o essencial. Um consultor do Grupo liga-lhe para marcar a reunião de diagnóstico, sem compromisso.</p>
         <ul class="facts rv" style="--d:.15s">
-          <li><span>Telefone</span><a href="tel:+351219250092">(+351) 219 250 092</a></li>
+          <li><span>Telefone</span><span class="fv"><a href="tel:+351219250092" data-track="ligar_formulario">(+351) 219 250 092</a><small>Chamada para a rede fixa nacional</small></span></li>
           <li><span>Email</span><a href="mailto:grupo@nossafarmacia.pt">grupo@nossafarmacia.pt</a></li>
         </ul>
+        <div class="form-seals rv" style="--d:.2s">
+          <img src="img/premios/pme-lider-2025.webp" width="200" height="240" loading="lazy" decoding="async" alt="Selo PME Líder 2025">
+          <img src="img/premios/pme-excelencia-2025.webp" width="189" height="240" loading="lazy" decoding="async" alt="Selo PME Excelência 2025">
+          <p>PME Líder e PME Excelência 2025, distinções do IAPMEI.</p>
+        </div>
       </div>
-      <form class="fcard rv" id="form" novalidate style="--d:.1s" aria-describedby="form-note">
-        <div class="fcard-head"><span>Formulário de adesão</span><span aria-hidden="true">GNF</span></div>
+      <form class="fcard rv" id="form" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="reuniao" data-endpoint="" data-email="grupo@nossafarmacia.pt" data-done="obrigado/" data-subject="Pedido de reunião" data-subject-field="farmacia">
+        <div class="fcard-head"><span id="form-title">Pedido de reunião</span><span aria-hidden="true">GNF</span></div>
+        <div class="hp" aria-hidden="true"><label for="f-hp">Deixe este campo vazio</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="fgrid">
           <div class="field"><label for="f-farmacia">Nome da farmácia <b aria-hidden="true">*</b></label><input id="f-farmacia" name="farmacia" required autocomplete="organization" placeholder="Farmácia …" aria-describedby="e-farmacia"><span class="err" id="e-farmacia"></span></div>
           <div class="field"><label for="f-local">Localidade <b aria-hidden="true">*</b></label><input id="f-local" name="localidade" required autocomplete="address-level2" placeholder="Lisboa, Porto, Évora…" aria-describedby="e-local"><span class="err" id="e-local"></span></div>
-          <div class="field"><label for="f-resp">Responsável / Direção técnica <b aria-hidden="true">*</b></label><input id="f-resp" name="responsavel" required autocomplete="name" placeholder="Nome e função" aria-describedby="e-resp"><span class="err" id="e-resp"></span></div>
+          <div class="field full"><label for="f-resp">O seu nome e função <b aria-hidden="true">*</b></label><input id="f-resp" name="responsavel" required autocomplete="name" placeholder="ex.: Ana Silva, diretora técnica" aria-describedby="e-resp"><span class="err" id="e-resp"></span></div>
           <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nome@farmacia.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-          <div class="field full"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" placeholder="+351" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
-          <div class="field full"><label for="f-msg">Mensagem (opcional)</label><textarea id="f-msg" name="mensagem" placeholder="Conte-nos um pouco sobre a sua farmácia."></textarea></div>
+          <div class="field"><label for="f-tel">Telefone <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+          <div class="field full"><label for="f-interesse">O que quer melhorar primeiro?</label>
+            <select id="f-interesse" name="interesse" data-pre="interesse">
+              <option value="">Escolha uma opção</option>
+              <option value="Compras e margem" data-k="compras">Compras e margem</option>
+              <option value="Gestão e dados" data-k="gestao">Gestão e dados</option>
+              <option value="Equipa e formação" data-k="formacao">Equipa e formação</option>
+              <option value="Venda online e entregas" data-k="digital">Venda online e entregas</option>
+              <option value="Serviços farmacêuticos" data-k="servicos">Serviços farmacêuticos</option>
+              <option value="Outro" data-k="outro">Outro</option>
+            </select></div>
+          <div class="field full"><label for="f-msg">Mensagem (opcional)</label><textarea id="f-msg" name="mensagem" placeholder="Há alguma coisa que devamos saber antes da reunião?"></textarea></div>
+          <div class="field full">
+            <label class="check" for="f-ok"><input id="f-ok" name="consentimento" type="checkbox" value="sim" required aria-describedby="e-ok"><span>Aceito ser contactado pelo Grupo Nossa Farmácia sobre este pedido. <b aria-hidden="true">*</b> <a href="privacidade/" data-local>Política de privacidade</a></span></label>
+            <span class="err" id="e-ok"></span>
+          </div>
         </div>
         <div class="fsub">
-          <p id="form-note">Ao clicar em «Enviar pedido», o seu programa de email abre com a mensagem pronta a enviar para grupo@nossafarmacia.pt.</p>
-          <button class="btn btn-primary" type="submit">Enviar pedido <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p id="form-note" data-when="email">Ao clicar em «Pedir a minha reunião», o seu programa de email abre com o pedido pronto a enviar para grupo@nossafarmacia.pt.</p>
+          <p data-when="online" hidden>Um consultor do Grupo liga-lhe em 48 horas úteis.</p>
+          <button class="btn btn-primary" type="submit">Pedir a minha reunião <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
-        <p class="fstatus" id="fstatus" role="status" aria-live="polite"></p>
+        <p class="fstatus" role="status" aria-live="polite"></p>
+        <div class="msgs" hidden>
+          <span data-m="required">Campo obrigatório.</span>
+          <span data-m="email">Indique um email válido.</span>
+          <span data-m="tel">Indique um número de telefone válido.</span>
+          <span data-m="consent">Para tratarmos o pedido, precisamos da sua autorização.</span>
+          <span data-m="review">Reveja os campos assinalados.</span>
+          <span data-m="sending">A enviar…</span>
+          <span data-m="error">Não foi possível enviar o pedido. Tente de novo ou ligue-nos para o (+351) 219 250 092.</span>
+          <span data-m="email-opened">O seu programa de email foi aberto com o pedido preenchido. Só falta enviar.</span>
+        </div>
       </form>
     </div>
   </div>
@@ -989,12 +886,15 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <div>
       <p class="eyebrow rv">Parceiros</p>
       <h2 class="h2 rv" id="parceiros-title" style="--d:.05s">A indústria farmacêutica, <em class="s">lado a lado.</em></h2>
-      <p class="lead rv" style="--d:.1s">Laboratórios e marcas com quem o Grupo trabalha e que chegam, através da rede, a cerca de 400 farmácias.</p>
+      <p class="lead rv" style="--d:.1s">Laboratórios e marcas que trabalham com o Grupo e chegam, através da rede, a mais de 400 farmácias.</p>
     </div>
   </div>
   <div class="marquee" id="marquee">
     <div class="track" data-row="1" style="--dur:70s"></div>
     <div class="track rev" data-row="2" style="--dur:80s"></div>
+  </div>
+  <div class="wrap pc-cta">
+    <a class="btn btn-primary rv" href="parcerias/" data-local data-track="parceria_parceiros">Explore uma parceria <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -1006,7 +906,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <div>
         <p class="eyebrow">Emprego</p>
         <h2 class="h2" id="emprego-title">Cresça connosco <em class="s">nas nossas farmácias.</em></h2>
-        <p>Com o mundo em transformação cada vez mais rápido, ser capaz de acompanhar a evolução é fundamental.</p>
+        <p>Mais de 400 farmácias, formação contínua e planos de carreira para quem quer crescer na farmácia comunitária.</p>
       </div>
       <div class="job-cta">
         <a class="btn btn-light" href="emprego/" data-local>Ver ofertas de emprego <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1019,10 +919,18 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 <!-- ============ FOOTER ============ -->
 <footer class="footer" id="contactos" aria-labelledby="contactos-title">
   <div class="wrap">
+    <div class="f-cta">
+      <p class="f-cta-t">Mais de 400 farmácias já estão connosco. <em class="s">E a sua?</em></p>
+      <div class="f-cta-a">
+        <a class="btn btn-accent" href="#pedido" data-track="aderir_barra">Aderir <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost-dark" href="tel:+351219250092" data-track="ligar_barra"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Ligar (+351) 219 250 092</a>
+      </div>
+    </div>
     <h2 class="sr-only" id="contactos-title">Contactos</h2>
     <div class="f-grid">
       <div class="f-brand">
         <img src="img/logo/gnf-logo-principal-branco.svg" alt="Grupo Nossa Farmácia" width="202" height="84" loading="lazy">
+        <p class="f-sign">Estar com o Grupo Nossa Farmácia. <em class="s">É ter com quem contar.</em></p>
         <p>Queremos levar mais saúde a cada vez mais pessoas, para que estas possam viver mais e melhor.</p>
       </div>
       <div class="f-contact">
@@ -1032,32 +940,40 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
           <li><a href="mailto:grupo@nossafarmacia.pt"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>grupo@nossafarmacia.pt</a></li>
         </ul>
         <div class="social">
-          <a href="https://www.linkedin.com/company/gruponossafarmacia" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-          <a href="https://www.facebook.com/nossafarmaciapt/" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
-          <a href="https://www.instagram.com/gruponossafarmacia/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
-          <a href="https://www.youtube.com/channel/UCvp5JTkoJz8igfRs6YTGdQw" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+          <a href="https://www.linkedin.com/company/gruponossafarmacia" target="_blank" rel="noopener" aria-label="LinkedIn (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="https://www.facebook.com/nossafarmaciapt/" target="_blank" rel="noopener" aria-label="Facebook (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+          <a href="https://www.instagram.com/gruponossafarmacia/" target="_blank" rel="noopener" aria-label="Instagram (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCvp5JTkoJz8igfRs6YTGdQw" target="_blank" rel="noopener" aria-label="YouTube (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
         </div>
       </div>
       <nav aria-label="Grupo">
         <h2>Grupo</h2>
         <ul>
-          <li><a href="farmacias/" data-local>Nossas Farmácias</a></li>
-          <li><a href="completus/" data-local>Completus®</a></li>
+          <li><a href="farmacias/" data-local>Farmácias da rede</a></li>
           <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#parceiros">Parceiros</a></li>
           <li><a href="emprego/" data-local>Emprego</a></li>
+          <li><a href="completus/" data-local>Completus®</a></li>
         </ul>
       </nav>
       <nav aria-label="Acessos">
         <h2>Acessos</h2>
         <ul>
-          <li><a href="https://www.nossafarmacia.pt" rel="noopener">Farmácia Online</a></li>
-          <li><a href="https://portal.nossafarmacia.pt/Portal" rel="noopener">Portal</a></li>
-          <li><a href="#aderir">Aderir</a></li>
+          <li><a href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online<span class="sr-only"> (abre noutro separador)</span></a></li>
+          <li><a href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal<span class="sr-only"> (abre noutro separador)</span></a></li>
+          <li><a class="f-hl" href="#pedido" data-track="aderir_rodape">Aderir</a></li>
         </ul>
       </nav>
     </div>
     <div class="f-bottom">
-      <span>© <span id="year">2026</span> Grupo Nossa Farmácia</span>
+      <div class="f-copy">
+        <span>© <span id="year">2026</span> Grupo Nossa Farmácia</span>
+        <nav class="f-legal" aria-label="Informação legal">
+          <a href="privacidade/" data-local>Política de privacidade</a>
+          <a href="cookies/" data-local>Cookies</a>
+          <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações<span class="sr-only"> (abre noutro separador)</span></a>
+        </nav>
+      </div>
       <div class="f-awards" role="list" aria-label="Distinções">
         <span class="f-seal" role="listitem" tabindex="0"><img src="img/premios/pme-lider-2020.webp" width="204" height="240" loading="lazy" decoding="async" alt=""><span class="f-tip">PME Líder 2020, distinção atribuída pelo IAPMEI</span></span>
         <span class="f-seal" role="listitem" tabindex="0"><img src="img/premios/pme-lider-2022.webp" width="204" height="240" loading="lazy" decoding="async" alt=""><span class="f-tip">PME Líder 2022, distinção atribuída pelo IAPMEI</span></span>
@@ -1072,6 +988,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   </div>
 </footer>
 
+<script src="formulario.js" defer></script>
+<script src="medicao.js" defer></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1100,7 +1018,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   const srcText = new WeakMap(), srcAttr = new WeakMap(), srcTitle = document.title;
   const attrsOf = el => srcAttr.get(el) || (srcAttr.set(el, {}), srcAttr.get(el));
   const tAttr = (el, a, pt) => { attrsOf(el)[a] = pt; el.setAttribute(a, t(pt)); };   // attribute set from JS
-  const tText = (el, pt) => { el.dataset.i18n = pt; el.textContent = pt ? t(pt) : ''; }; // text set from JS
   const translate = () => {
     const skip = 'script,style,svg,[data-i18n]';
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(skip) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -1138,6 +1055,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   langSel.addEventListener('change', () => {
     const l = langSel.value, file = location.protocol === 'file:' ? 'index.html' : '';
     location.href = (ROOT || './') + (l === 'pt' ? '' : l + '/') + file + location.hash;
+  });
+  // narrow screens: the language is picked in the menu (PT/EN/ES buttons), which drive the same select
+  $$('.sheet-lang [data-lang]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === (document.documentElement.dataset.lang || 'pt')));
+    b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return; langSel.value = b.dataset.lang; langSel.dispatchEvent(new Event('change')); });
   });
 
   /* ---------- Hero video (scroll-scrubbed) ---------- */
@@ -1229,11 +1151,13 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
 
-  /* ---------- Counters (only site numbers: 400, 9000) ---------- */
+  /* ---------- Counters (only site numbers: 400, 9.000) ---------- */
+  // milhares: 9,000 (EN), 9000 (ES, regra da RAE para 4 algarismos), 9.000 (PT)
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, { en: ',', es: '' }[document.documentElement.dataset.lang] ?? '.');
   const count = el => {
-    const end = +el.dataset.count; if (reduce) { el.textContent = end; return; }
+    const end = +el.dataset.count; if (reduce) { el.textContent = fmt(end); return; }
     const t0 = performance.now(), dur = 1600;
-    const step = t => { const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(step); };
+    const step = t => { const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(end * e)); if (k < 1) requestAnimationFrame(step); };
     el.textContent = '0'; requestAnimationFrame(step);
   };
   const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); } }), { threshold: .6 });
@@ -1247,18 +1171,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true }); run();
   }
 
-  /* ---------- Proposta: looping clips; only the open tab plays, and only while the section is on screen ---------- */
-  const pMedia = $$('.p-media');
-  let pInView = false;
-  const syncMedia = () => pMedia.forEach(v => {
-    const on = pInView && !v.closest('.panel').hidden;
-    if (on && !v.getAttribute('poster')) v.poster = v.dataset.poster;
-    if (reduce) return; // reduced motion: poster only
-    if (on) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); }
-    else if (!v.paused) v.pause();
-  });
-  new IntersectionObserver(es => { pInView = es[0].isIntersecting; syncMedia(); }, { rootMargin: '200px 0px' }).observe($('.proposta'));
-
   /* ---------- Emprego: background loop plays only while the card is on screen ---------- */
   const jobV = $('.job-media');
   if (jobV) new IntersectionObserver(([e]) => {
@@ -1269,118 +1181,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       jobV.play().catch(() => {});
     } else if (!jobV.paused) jobV.pause();
   }, { rootMargin: '200px 0px' }).observe(jobV);
-
-  /* ---------- Tabs ---------- */
-  const tabs = $$('[role="tab"]');
-  const panelOf = t => $('#' + t.getAttribute('aria-controls'));
-  let cur = Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
-  const select = (tab, focus) => {
-    const i = tabs.indexOf(tab);
-    if (i === cur) { if (focus) tab.focus({ preventScroll: true }); return; }
-    const prev = panelOf(tabs[cur]), next = panelOf(tab), dir = i > cur ? 1 : -1;
-    cur = i;
-    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panelOf(t).hidden = !on; });
-    // horizontal slide: the old panel leaves to one side while the new one comes in from the other
-    if (!reduce) {
-      [prev, next].forEach(p => { clearTimeout(p._t); p.classList.remove('in', 'out'); p.style.setProperty('--dir', dir); });
-      void next.offsetWidth; // restart the keyframes if this panel was mid-animation
-      prev.classList.add('out'); next.classList.add('in');
-      prev._t = setTimeout(() => prev.classList.remove('out'), 650);
-      next._t = setTimeout(() => next.classList.remove('in'), 900);
-    }
-    syncMedia();
-    const fig = $('#' + tab.getAttribute('aria-controls') + ' .fig[data-count]'); if (fig) count(fig);
-    if (focus) tab.focus({ preventScroll: true });
-    // keep the active tab fully visible inside the horizontal scroller (mobile)
-    const bar = tab.parentElement;
-    if (bar.scrollWidth > bar.clientWidth) {
-      const left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
-      bar.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
-    }
-  };
-  /* drag-to-scroll the tab bar with a mouse (touch scrolls natively) */
-  const bar = $('.tabs');
-  if (bar) {
-    let x0 = 0, s0 = 0, down = false, moved = false;
-    bar.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || bar.scrollWidth <= bar.clientWidth) return; down = true; moved = false; x0 = e.clientX; s0 = bar.scrollLeft; });
-    window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (!moved && Math.abs(dx) > 5) { moved = true; bar.classList.add('dragging'); } if (moved) bar.scrollLeft = s0 - dx; });
-    window.addEventListener('pointerup', () => { if (!down) return; down = false; bar.classList.remove('dragging'); });
-    bar.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
-  }
-  /* scroll-driven tabs: the tab bar + panels pin under the nav and each slice of scroll advances one tab.
-     A panel taller than the room left on screen (phones) first scrolls its own content up, then hands over.
-     Slice i starts at anchors[i]; it spends extras[i] px reading the panel, then `step` px before the next. */
-  const pSec = $('.proposta'), track = $('.p-track'), stage = $('.p-stage'), panelsBox = $('.panels'), pBar = $('.p-progress span');
-  const pPanels = tabs.map(panelOf), N = tabs.length;
-  let scrolly = false, step = 0, pinTop = 0, target = null, unlockT = 0, pRaf = 0;
-  let anchors = [], extras = [], shifts = [];
-  // 100svh probe: stable on mobile while the URL bar shows/hides, so the layout doesn't jump mid-scroll
-  const vhProbe = document.createElement('div');
-  vhProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
-  document.body.append(vhProbe);
-  const pOffset = () => pinTop - track.getBoundingClientRect().top; // px scrolled since the stage pinned
-  const pSync = () => {
-    pRaf = 0;
-    if (!scrolly) return;
-    const off = pOffset(), end = anchors[N - 1] + extras[N - 1];
-    if (pBar) pBar.style.setProperty('--p', Math.max(0, Math.min(1, off / end)).toFixed(4));
-    pPanels.forEach((p, i) => {
-      const y = shifts[i] - Math.max(0, Math.min(extras[i], off - anchors[i]));
-      p.style.transform = y ? `translateY(${y.toFixed(1)}px)` : '';
-    });
-    if (target !== null) { if (Math.abs(scrollY - target) > 2) return; target = null; } // a tab click is scrolling us there
-    let i = 0; while (i < N - 1 && off >= anchors[i] + extras[i] + step / 2) i++;
-    if (i !== cur) select(tabs[i]);
-  };
-  const unlock = () => { target = null; clearTimeout(unlockT); pSync(); };
-  const pLayout = () => {
-    // never clear the track height here: shrinking the page, even for a moment, can clamp scrollY
-    pSec.classList.add('scrolly'); panelsBox.style.height = '';
-    pPanels.forEach(p => { p.style.transform = ''; });
-    const vh = vhProbe.offsetHeight || innerHeight, navH = $('#nav').offsetHeight;
-    const hs = pPanels.map(p => p.offsetHeight), maxH = Math.max(...hs);
-    const room = vh - navH - 24 - (stage.offsetHeight - panelsBox.offsetHeight); // panel height that fits under tabs
-    const V = Math.min(maxH, room);
-    scrolly = V >= 240;
-    if (!scrolly) { pSec.classList.remove('scrolly', 'tall'); track.style.height = ''; pPanels.forEach(p => { p.style.transform = ''; }); return; }
-    const tall = maxH > V;
-    pSec.classList.toggle('tall', tall);
-    panelsBox.style.height = V + 'px';
-    const h = stage.offsetHeight;
-    pinTop = navH + (tall ? 12 : Math.max(12, (vh - navH - h) / 2));
-    step = Math.max(320, vh * .55);
-    extras = hs.map(x => x > V ? x - V + 40 : 0); // +40: clear the bottom fade
-    shifts = hs.map(x => tall ? 0 : (V - x) / 2); // when all fit, centre each panel in the stage
-    anchors = []; let a = 0; extras.forEach((e, i) => { anchors[i] = a; a += e + step; });
-    pSec.style.setProperty('--pin-top', pinTop + 'px');
-    track.style.height = h + anchors[N - 1] + extras[N - 1] + step / 2 + 'px';
-    pSync();
-  };
-  const goTo = (t, focus) => {
-    select(t, focus);
-    if (!scrolly) return;
-    target = Math.round(scrollY - pOffset() + anchors[tabs.indexOf(t)]);
-    scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
-    clearTimeout(unlockT); unlockT = setTimeout(unlock, 1500);
-  };
-  if (pSec && track && stage) {
-    let lRaf = 0;
-    const relayout = () => { if (!lRaf) lRaf = requestAnimationFrame(() => { lRaf = 0; pLayout(); }); };
-    const ro = new ResizeObserver(relayout);
-    ro.observe(stage); pPanels.forEach(p => ro.observe(p)); // panel heights change with width, fonts, language
-    addEventListener('resize', relayout);
-    addEventListener('scroll', () => { if (!pRaf) pRaf = requestAnimationFrame(pSync); }, { passive: true });
-    addEventListener('scrollend', () => { if (target !== null) unlock(); });
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => goTo(t));
-    t.addEventListener('keydown', e => {
-      const k = e.key; let n = null;
-      if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length]; else if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (k === 'Home') n = tabs[0]; else if (k === 'End') n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); goTo(n, true); }
-    });
-  });
 
   /* ---------- Timeline progress ---------- */
   const tl = $('#timeline'), fill = $('.fill', tl), steps = $$('.step', tl);
@@ -1427,25 +1227,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     dup.innerHTML = set.map(p => card(p, true)).join(''); tr.append(...dup.children);
   });
   if (reduce) $$('.track').forEach(tr => $$('.logo-card', tr).slice(13).forEach(c => c.remove()));
-
-  /* ---------- Form (mailto) ---------- */
-  const form = $('#form'), status = $('#fstatus');
-  const msgs = { valueMissing: 'Campo obrigatório.', typeMismatch: 'Indique um email válido.' };
-  const check = inp => {
-    const f = inp.closest('.field'), err = f.querySelector('.err'); if (!err) return true;
-    let m = ''; if (inp.validity.valueMissing) m = msgs.valueMissing; else if (inp.validity.typeMismatch) m = msgs.typeMismatch;
-    f.classList.toggle('invalid', !!m); tText(err, m); inp.setAttribute('aria-invalid', m ? 'true' : 'false'); return !m;
-  };
-  $$('input', form).forEach(i => i.addEventListener('blur', () => { if (i.value || i.getAttribute('aria-invalid')) check(i); }));
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const inputs = $$('input', form); const bad = inputs.filter(i => !check(i));
-    if (bad.length) { bad[0].focus(); tText(status, 'Reveja os campos assinalados.'); return; }
-    const d = Object.fromEntries(new FormData(form));
-    const body = [`${t('Nome da farmácia')}: ${d.farmacia}`, `${t('Localidade')}: ${d.localidade}`, `${t('Responsável / Direção técnica')}: ${d.responsavel}`, `${t('Email')}: ${d.email}`, `${t('Telefone')}: ${d.telefone || '—'}`, '', d.mensagem || ''].join('\n');
-    location.href = `mailto:grupo@nossafarmacia.pt?subject=${encodeURIComponent(t('Pedido de adesão') + ' — ' + d.farmacia)}&body=${encodeURIComponent(body)}`;
-    tText(status, 'O seu programa de email foi aberto com o pedido preenchido. Só falta enviar.');
-  });
 
   $('#year').textContent = new Date().getFullYear();
 

@@ -1,0 +1,76 @@
+/* Páginas simples: parcerias/ (formulário da indústria), obrigado/, privacidade/ e cookies/.
+   A base, o menu, a língua e o rodapé vêm de servicos/servico.css, que estas páginas carregam antes deste ficheiro. */
+
+/* topo sem imagem */
+.p-hero .s-hero-copy{max-width:780px}
+
+/* parcerias: texto e logótipos ao lado do formulário */
+.p-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.p-types{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(24px,3vw,32px) 0 0;padding:0;list-style:none}
+.p-types li{padding:8px 14px;border-radius:999px;background:var(--paper-2);color:var(--deep);font-size:14.5px;font-weight:500}
+.p-logos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:clamp(28px,3.4vw,40px) 0 0;padding:0;list-style:none}
+.p-logos li{display:grid;place-items:center;height:72px;border-radius:14px;background:linear-gradient(150deg,#fff,rgba(255,255,255,.72));border:1px solid var(--glass-line);box-shadow:0 1px 2px rgba(11,39,32,.05),0 10px 24px -14px rgba(11,39,32,.18)}
+.p-logos img{width:88px;height:44px;object-fit:contain;mix-blend-mode:multiply}
+@media (max-width:900px){.p-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.p-logos{grid-template-columns:repeat(3,1fr)}}
+
+/* formulário (o mesmo desenho do pedido de reunião e da candidatura) */
+.fcard{padding:clamp(24px,3.4vw,44px);border-radius:var(--r-lg);background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,255,255,.8));border:1px solid var(--glass-line);box-shadow:var(--shadow)}
+.fcard-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.fcard h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;font-weight:600;line-height:1.1;margin-top:14px}
+.fcard .f-intro{color:var(--ink-2);font-size:15.5px;margin-top:10px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:12px}
+.field{display:flex;flex-direction:column;min-width:0}
+.field.full{grid-column:1/-1}
+.field > label,.field .flabel{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-2);padding-top:14px}
+.field label b,.field .flabel b{color:var(--emerald)}
+.field input:not([type="file"]):not([type="checkbox"]),.field textarea,.field select{width:100%;border:0;border-bottom:1px solid rgba(14,30,26,.18);background:transparent;padding:12px 0;font-size:17px;border-radius:0;transition:border-color .2s}
+.field select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300624A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center}
+.field select:invalid{color:#66756F}
+.field select option{color:var(--ink)}
+.field textarea{min-height:104px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#66756F}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--deep);box-shadow:0 1px 0 var(--deep)}
+.field .err{font-size:13.5px;color:#B3261E;min-height:20px;padding-top:4px}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-bottom-color:#B3261E}
+.field .hint{font-size:13px;color:var(--ink-3);padding-top:4px}
+
+
+/* consentimento */
+.field > label.check{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink-2);padding-top:0}
+.check{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--ink-2);cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid rgba(14,30,26,.3);border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.check input::after{content:"";width:11px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check input:checked{background:var(--deep);border-color:var(--deep)}
+.check input:checked::after{opacity:1}
+.check input:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+.field.invalid .check input{border-color:#B3261E}
+.privacy{font-size:13px;color:var(--ink-3);margin-top:10px;line-height:1.5}
+.privacy a{color:var(--deep)}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fsub{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:22px;padding-top:24px;border-top:1px solid var(--line)}
+.fsub .btn[disabled]{opacity:.7;cursor:progress}
+.fsub p{font-size:13.5px;color:var(--ink-3);line-height:1.5}
+.fstatus{margin-top:14px;font-size:15px;color:var(--deep);font-weight:500}
+.fstatus.bad{color:#B3261E}
+.fstatus:empty{display:none}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+/* texto legal (privacidade/ e cookies/) */
+.doc-sec{padding-top:clamp(56px,7vw,96px)}
+.doc{max-width:74ch}
+.doc h2{font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-top:clamp(36px,4vw,48px)}
+.doc p,.doc li{color:var(--ink-2)}
+.doc p{margin-top:14px}
+.doc ul{margin:14px 0 0;padding-left:22px;display:grid;gap:8px}
+.doc strong{color:var(--ink);font-weight:600}
+.doc a:not(.btn){color:var(--deep);font-weight:500}
+.doc .doc-date{margin-top:0;font-size:14px;color:var(--ink-3)}
+.doc-table{margin-top:18px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line)}
+.doc tr:last-child > *{border-bottom:0}
+.doc thead th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.doc tbody th{font-weight:600;color:var(--ink);width:30%}
+.doc td{color:var(--ink-2)}

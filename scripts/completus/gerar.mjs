@@ -90,7 +90,7 @@ const SPRITE = bloco('<svg width="0" height="0"', '</svg>').replace('</svg>', ` 
 </svg>`);
 const raiz = (html, R) => html
   .replace(/(href|src)="\.\.\/(?!\.)/g, `$1="${R}`)
-  .replace(' aria-current="page"', '')
+  .replaceAll(' aria-current="page"', '')
   .replace('href="https://portal.nossafarmacia.pt/MarcasProprias/" rel="noopener">Completus®', `href="${R}completus/" data-local>Completus®`);
 // no menu, a Completus® fica marcada como a página atual
 const HEADER = R => raiz(bloco('<header class="nav" id="nav">', '</header>'), R).replaceAll(`href="${R}completus/" data-local>Completus®`, `href="${R}completus/" data-local aria-current="page">Completus®`);
@@ -130,7 +130,7 @@ function head({ R, page, title, desc, ld, preload = '' }) {
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logótipo do Grupo Nossa Farmácia e a frase “Cerca de 400 farmácias, os mesmos valores.” sobre o balcão de uma farmácia do Grupo.">
+<meta property="og:image:alt" content="Logótipo do Grupo Nossa Farmácia e a frase “Estar com o Grupo. É ter com quem contar.” sobre o balcão de uma farmácia do Grupo, com a linha “Mais de 400 farmácias · O maior grupo de farmácias em Portugal”.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${R}fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="${R}servicos/servico.css">
@@ -154,12 +154,13 @@ ${FOOTER(R)}
 
 <script src="${R}servicos/servico.js" defer></script>
 <script src="${R}completus/completus.js" defer></script>
+<script src="${R}medicao.js" defer></script>
 </body>
 </html>
 `;
 const webPage = (page, title, desc, crumbs, extra = {}) => [
   { '@type': 'WebPage', '@id': SITE_URL + page + '#pagina', url: SITE_URL + page, name: title, inLanguage: 'pt-PT', description: desc,
-    isPartOf: { '@id': SITE_URL + '#website' }, breadcrumb: { '@id': SITE_URL + page + '#migalhas' }, ...extra },
+    isPartOf: { '@id': SITE_URL + '#site' }, breadcrumb: { '@id': SITE_URL + page + '#migalhas' }, ...extra },
   { '@type': 'BreadcrumbList', '@id': SITE_URL + page + '#migalhas',
     itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + p })) },
 ];
@@ -189,7 +190,7 @@ const cartao = (R, href, p, i) => `      <li class="cp rv" style="--d:${(i % 4) 
       <p class="lead">Acreditamos que ao criarmos produtos de marca própria, com foco na qualidade, diferenciação e inovação, estamos a conferir prestígio ao aconselhamento farmacêutico, fidelizando e atraindo novos utentes. Naturalmente, marcamos pela diferença!</p>
       <div class="s-ctas">
         <a class="btn btn-light" href="#gama">${pt('verGama')} <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
-        <a class="btn btn-ghost-dark" href="${LOJA}" rel="noopener">${pt('comprar')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn-ghost-dark" href="${LOJA}" target="_blank" rel="noopener">${pt('comprar')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       </div>
     </div>
     <figure class="gama-shot"><img src="${R}img/completus/gama-1000.webp" srcset="${R}img/completus/gama-1000.webp 1000w, ${R}img/completus/gama-2000.webp 2000w" sizes="(max-width:900px) 94vw, 780px" width="1000" height="438" alt="${pt('altGama')}" fetchpriority="high" decoding="async"></figure>
@@ -219,7 +220,7 @@ ${P.map((p, i) => cartao(R, `${p.slug}/`, p, i)).join('\n')}
         <p>${pt('ctaP')}</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-light" href="${LOJA}" rel="noopener">${pt('irLoja')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn-light" href="${LOJA}" target="_blank" rel="noopener">${pt('irLoja')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
         <a class="link-arrow on-dark" href="${R}farmacias/" data-local>${pt('encontrar')}</a>
       </div>
     </div>
@@ -282,7 +283,7 @@ for (const [idx, p] of P.entries()) {
         <li>CNP ${p.cnp}</li>
       </ul>
       <div class="s-ctas">
-        <a class="btn btn-light" href="${p.comprar}" rel="noopener">${pt('comprar')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn-light" href="${p.comprar}" target="_blank" rel="noopener">${pt('comprar')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
         <a class="btn btn-ghost-dark" href="../" data-local>${pt('verTodos')}</a>
       </div>
     </div>
