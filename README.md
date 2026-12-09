@@ -49,6 +49,7 @@ Dentro de `site/`:
 index.html        página principal (CSS e JS inline), com o texto em português
 servicos/         uma página por serviço (consultoria, analytics, marketing, academia, nutricao), em <nome>/index.html,
                   com servico.css e servico.js partilhados
+medicao.js        Google Analytics 4 com banner de cookies (ver Comportamento)
 emprego/          lista de vagas (index.html) e uma pasta por vaga (candidatura-espontanea/, …), com emprego.css e
                   emprego.js; usa também o servico.css e o servico.js
 completus/        a gama Completus® (index.html) e uma página por produto (<produto>/index.html), geradas por
@@ -141,6 +142,9 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
   - Gerado no Higgsfield: imagem com GPT Image 2.6 a partir da imagem de partilha (mesma farmácia e mesma luz) e animação com Seedance 2.5. O loop toca para a frente e para trás, por isso o foco de luz acende e apaga devagar. Originais e frames em `higgsfield/404/`.
 - **Vídeo institucional:** o YouTube (`youtube-nocookie.com`) só é carregado quando o visitante carrega em reproduzir.
 - **Formulário de adesão:** não envia dados para nenhum servidor. Ao submeter, abre o programa de email do utilizador com o pedido preenchido para `grupo@nossafarmacia.pt`. Para trocar por um endpoint próprio, alterem o handler `submit` no fim de `index.html`.
+- **Medição (Google Analytics 4) e cookies:** o `medicao.js` só carrega o GA4 depois de o visitante aceitar no banner de cookies (Aceitar e Recusar com o mesmo peso; a escolha fica no browser). O ID de medição (`G-…`) vem da variável `GA_MEASUREMENT_ID`: em local no `.env` e no GitHub em Settings → Secrets and variables → Actions → Variables (`gh variable set GA_MEASUREMENT_ID`). Sem ID não há medição nem banner.
+  - **Eventos:** `generate_lead` (pedido enviado, com `form` e `interesse`), `form_mailto` (abriu o email) e um clique em cada elemento com `data-track` (ex.: `aderir_menu`, `vantagens_hero`, `parceria_hero`, `aderir_barra`, `ligar_barra`, `diagnostico_tema`). No GA4, marquem `generate_lead` como evento-chave; as visitas a `/obrigado/` e `/parcerias/obrigado/` também servem de conversão.
+  - O botão «Alterar a escolha de cookies» (`data-cookies`, na página `cookies/`) volta a mostrar o banner.
 - **Idiomas (PT, EN, ES):** o seletor fica no menu e navega entre `/`, `/en/` e `/es/`. O português está no `index.html`; o `i18n.js` tem as traduções, com o texto em PT como chave. As páginas EN e ES são geradas pelo build e não se editam à mão.
   - **Para alterar um texto:** mudem-no no `index.html` e atualizem a mesma chave no `i18n.js`. Se a chave deixar de coincidir, esse texto fica em PT nas outras línguas. `npm run build:report` lista os textos sem tradução (hoje só nomes de marcas, emails e PT/EN/ES).
   - O título, a descrição e o texto alternativo da imagem de partilha (`og:image:alt`) também se traduzem pelo `i18n.js`.

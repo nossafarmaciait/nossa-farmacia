@@ -44,6 +44,9 @@ jobs:
           # de websites e de API na consola da Google. Está nos secrets só para não ficar no código.
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           GOOGLE_MAP_ID: ${{ vars.GOOGLE_MAP_ID }}
+          # Google Analytics 4 (ID de medição G-…), em Settings → Secrets and variables → Actions → Variables.
+          # Vazio: o site não mede nada nem mostra o banner de cookies.
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

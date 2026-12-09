@@ -15,6 +15,9 @@
  * Google Maps (página farmacias/): a chave e o Map ID vêm das variáveis GOOGLE_API_KEY e GOOGLE_MAP_ID,
  * lidas do .env na raiz (local, fora do git) ou do ambiente (no GitHub: secret GOOGLE_API_KEY e variável
  * GOOGLE_MAP_ID). O build escreve-as no HTML publicado (dist/); no código-fonte ficam vazias.
+ *
+ * Google Analytics 4: o ID de medição (G-…) vem da variável GA_MEASUREMENT_ID (do .env ou, no GitHub, da variável
+ * GA_MEASUREMENT_ID) e o build escreve-o no medicao.js publicado. Sem ID não há medição nem banner de cookies.
  */
 import { JSDOM } from 'jsdom';
 import { execSync } from 'node:child_process';
@@ -161,6 +164,12 @@ const GOOGLE = { key: attr(process.env.GOOGLE_API_KEY), mapId: attr(process.env.
 const comGoogle = html => html
   .replace('data-google-key=""', `data-google-key="${GOOGLE.key}"`)
   .replace('data-google-map-id=""', `data-google-map-id="${GOOGLE.mapId}"`);
+/* Google Analytics: o ID entra só no medicao.js publicado */
+const GA_ID = (process.env.GA_MEASUREMENT_ID || '').trim();
+if (GA_ID && !/^G-[A-Z0-9]+$/.test(GA_ID)) throw new Error(`GA_MEASUREMENT_ID inválido: "${GA_ID}" (esperado G-XXXXXXXXXX)`);
+const gaFile = path.join(OUT, 'medicao.js');
+await fs.writeFile(gaFile, (await fs.readFile(gaFile, 'utf8')).replace("const GA_ID = '';", `const GA_ID = '${GA_ID}';`));
+
 const missingAll = new Map(Object.keys(LANGS).filter(l => l !== 'pt').map(l => [l, new Set()]));
 
 for (const page of PAGES) {
@@ -211,6 +220,7 @@ await fs.writeFile(path.join(OUT, 'robots.txt'), PRODUCTION
 /* resumo */
 console.log(`Build em dist/ para ${DEPLOY_URL}${PRODUCTION ? ' (produção, indexável)' : ' (não é produção: noindex)'}`);
 console.log(`  ${PAGES.length} página(s) × ${Object.keys(LANGS).length} línguas: ${PAGES.map(p => '/' + p).join(', ')}`);
+if (!GA_ID) console.log('  AVISO: sem GA_MEASUREMENT_ID (no .env ou no ambiente): o site não mede visitas nem mostra o banner de cookies');
 if (!GOOGLE.key) console.log('  AVISO: sem GOOGLE_API_KEY (no .env ou no ambiente): a página farmacias/ mostra a lista sem o mapa');
 else if (!GOOGLE.mapId) console.log('  AVISO: sem GOOGLE_MAP_ID: o mapa usa o DEMO_MAP_ID da Google (só para testes, sem o estilo do site)');
 for (const [lang, missing] of missingAll) {
