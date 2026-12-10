@@ -213,14 +213,14 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .menu-open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
 .menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 .sheet{display:none}
-/* menu completo (8 entradas + acessos + língua + Aderir) precisa de ~1412px: logo acima do ponto de recolha fica mais compacto */
-@media (min-width:1481px) and (max-width:1560px){
+/* menu completo (6 entradas + acessos + língua + Aderir) precisa de ~1250px compacto e ~1300px normal (EN é a língua mais larga): recolhe a 1320px e, logo acima, fica mais compacto */
+@media (min-width:1321px) and (max-width:1390px){
   .nav-in{gap:14px}
   .nav-links{gap:2px}
   .nav-links a{padding:10px 8px}
   .nav-ext{padding:10px 6px}
 }
-@media (max-width:1480px){
+@media (max-width:1320px){
   .nav-links,.nav-ext{display:none}
   .menu-btn{display:inline-flex}
   .sheet{display:block;position:fixed;inset:76px 12px auto;max-height:calc(100svh - 88px);overflow-y:auto;z-index:49;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
@@ -621,8 +621,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
             <li><a href="servicos/canais-digitais/" data-local>Canais digitais</a></li>
           </ul>
         </li>
-        <li><a href="#aderir">Como aderir</a></li>
-        <li><a href="#parceiros">Parceiros</a></li>
         <li><a href="completus/" data-local>Completus®</a></li>
         <li><a href="farmacias/" data-local>Farmácias da rede</a></li>
         <li><a href="emprego/" data-local>Emprego</a></li>
@@ -648,8 +646,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <a class="sub" href="servicos/compras-e-vendas/" data-local>Compras e vendas</a>
     <a class="sub" href="servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a>
     <a class="sub" href="servicos/canais-digitais/" data-local>Canais digitais</a>
-    <a href="#aderir">Como aderir</a>
-    <a href="#parceiros">Parceiros</a>
     <a href="completus/" data-local>Completus®</a>
     <a href="farmacias/" data-local>Farmácias da rede</a>
     <a href="emprego/" data-local>Emprego</a>
