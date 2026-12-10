@@ -92,11 +92,11 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
 
 ## Comportamento
 
-- **Vídeo da hero:** não reproduz sozinho. Carrega depois do evento `load` e avança ou recua conforme o scroll.
-  - Em desktop a hero fica fixa durante o scroll da secção, e o texto aparece aos 70% do vídeo.
-  - Em mobile (≤ 767 px) usa a versão 4:5, com o MP4 em primeiro lugar. A hero não fica fixa e o texto está sempre visível.
-  - Os vídeos têm um keyframe a cada 6 frames, para o recuo ser fluido. Se forem substituídos, devem ser recodificados da mesma forma.
-  - Com `prefers-reduced-motion`, ou se o vídeo falhar, mostra apenas o poster.
+- **Vídeo da hero:** toca uma vez, a 2x (cerca de 4 s), depois do evento `load`. Ao centro, o símbolo da Nossa Farmácia enche-se de baixo para cima e a percentagem conta de 0 a 100% pelo tempo do próprio vídeo. No fim, o símbolo sai e entra o texto da hero.
+  - Só começa quando o vídeo está todo carregado (`canplaythrough`), para a contagem não parar a meio. Se ao fim de 8 s ainda não estiver, toca o que já chegou; se não chegou nada, mostra o poster final com o texto.
+  - A velocidade é a constante `SPEED` no script do `index.html`.
+  - Em mobile (≤ 767 px) usa a versão 4:5, com o MP4 em primeiro lugar. O símbolo fica no centro do vídeo e o texto entra por baixo.
+  - Quem chega aos botões da hero com o teclado vê logo o texto. Com `prefers-reduced-motion`, se o vídeo falhar ou se o browser recusar o autoplay, mostra apenas o poster final com o texto.
   - O letreiro "FARMÁCIA" (fonte Hanken Grotesk) e a cruz branca do logótipo na parede verde foram aplicados por composição, seguindo o movimento da câmara frame a frame; o resto do vídeo não foi alterado. Scripts e elementos em `higgsfield/hero-letreiro/`; o master editado é `higgsfield/video/final_1080p_master-letreiro.mp4` e a versão anterior está em `higgsfield/deliverables/sem-letreiro/`.
 - **Clips das páginas de tema** (antes, da Proposta de valor): o poster e o clip de cada secção só carregam perto do ecrã, e o clip só toca enquanto se vê. Com `prefers-reduced-motion` mostra só o poster.
   - **Nossa AI:** o ecrã do tablet no clip é abstrato, sem texto. O número «Em mais de 100 farmácias» (em `servicos/canais-digitais/`) deve ser atualizado, com o `i18n.js`, no dia da publicação e sempre que mudar.
