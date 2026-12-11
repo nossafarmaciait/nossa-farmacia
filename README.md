@@ -6,16 +6,24 @@ O código-fonte está em `site/`. Um build curto (`npm run build`) gera em `dist
 
 ## Publicação
 
-- **GitHub Pages (automático):** cada push na `main` que mexa em `site/`, `scripts/` ou `package*.json` corre o workflow `.github/workflows/pages.yml`, que faz o build e publica o `dist/`. Também se pode correr à mão em Actions → "Publicar site no GitHub Pages" → Run workflow.
-- **Outro servidor:** `npm ci && npm run build` (Node 20 ou mais recente) e copiar o conteúdo de `dist/` para a raiz de `grupo.nossafarmacia.pt`. Configurem a página de erro 404 para `404.html`.
-- **Fora do domínio de produção** (ex.: `nossafarmaciait.github.io/nossa-farmacia/`), o build marca todas as páginas como `noindex`, para o Google não indexar a cópia de testes. Nesse caso o `og:url` e o `og:image` passam a apontar para o endereço publicado, para a pré-visualização dos links funcionar enquanto `grupo.nossafarmacia.pt` ainda serve o site antigo. Para testar localmente: `DEPLOY_URL=http://localhost:8765/ npm run build` e `python3 -m http.server 8765 -d dist`.
+O site corre nos clusters Kubernetes do Grupo: uma imagem com `nginx` que serve o `dist/` (`Dockerfile` e `deploy/nginx.conf`). Os manifestos estão em `IT-NOSSA-FARMACIA/platform-gitops` (`apps/site-institucional/`) e o Argo CD aplica-os.
+
+| Branch | Ambiente | Endereço |
+|---|---|---|
+| `develop` | dev | <https://site-grupodev.nossafarmacia.pt/> |
+| `main` | prod | <https://site-grupo.nossafarmacia.pt/> (provisório; `grupo.nossafarmacia.pt` ainda serve o site antigo) |
+
+- **Fluxo:** os PRs vão para a `develop`. Cada push na `develop` publica em dev e abre ou atualiza o PR `develop → main` (`.github/workflows/release-pr.yml`) com a lista do que entrou. O merge desse PR publica em prod. Tudo corre no `.github/workflows/ci.yml`: build da imagem (GHCR `it-nossa-farmacia/site-institucional`) e atualização da tag no platform-gitops.
+- **Uma imagem por ambiente:** o endereço entra no build (`DEPLOY_URL`), por isso dev usa a tag `dev-<sha>` e prod `<sha>`. O Google Analytics (`GA_MEASUREMENT_ID`) só entra no build de prod.
+- **Fora do domínio de produção** (hoje, os dois endereços acima), o build marca todas as páginas como `noindex` e o `robots.txt` bloqueia tudo, para o Google não indexar as cópias. O `og:url` e o `og:image` passam a apontar para o endereço publicado, para a pré-visualização dos links funcionar.
+- **Testar localmente:** `DEPLOY_URL=http://localhost:8765/ npm run build` e `python3 -m http.server 8765 -d dist`. Para testar a imagem tal como no cluster: `docker build --build-arg DEPLOY_URL=http://localhost:8080/ -t site-institucional .` e `docker run --rm -p 8080:8080 site-institucional`.
 - **Para mudar o domínio:** troquem `https://grupo.nossafarmacia.pt/` no `<head>` do `site/index.html` (canonical, hreflang, Open Graph e dados estruturados) e na constante `SITE_URL` de `scripts/build.mjs`.
 
-### Pôr o domínio no ar no GitHub Pages
+### Passar a `grupo.nossafarmacia.pt`
 
-1. **DNS** (no fornecedor do domínio `nossafarmacia.pt`): registo `CNAME` de `grupo` para `nossafarmaciait.github.io`. Hoje `grupo.nossafarmacia.pt` ainda serve o site antigo; as páginas dele já existem em `portal.nossafarmacia.pt`.
-2. **GitHub** (conta com acesso de administração): Settings → Pages → Custom domain → `grupo.nossafarmacia.pt` → Save, e ativar **Enforce HTTPS** quando ficar disponível.
-3. Correr o workflow outra vez. O build passa a reconhecer o domínio de produção e retira o `noindex`.
+1. No `ci.yml`, o endereço de prod passa a `https://grupo.nossafarmacia.pt/`. O build reconhece o domínio de produção e retira o `noindex`.
+2. No platform-gitops, o host do Ingress de prod passa a `grupo.nossafarmacia.pt`.
+3. DNS interno e público e a ACL do HAProxy para o novo host.
 
 ## SEO
 
@@ -23,7 +31,7 @@ O código-fonte está em `site/`. Um build curto (`npm run build`) gera em `dist
 - **Dados estruturados (JSON-LD no `<head>`):** `Organization` (nome legal Addo Pharm, S.A., contactos, redes sociais e prémios IAPMEI), `WebSite`, `WebPage` e `VideoObject` do vídeo institucional. Ao mudar contactos, redes sociais ou prémios no rodapé, atualizem também este bloco.
 - **Idiomas:** `/`, `/en/` e `/es/` são páginas estáticas, cada uma no seu URL, e entram no `sitemap.xml`; o mesmo para cada página de tema dos serviços (`/servicos/<tema>/`, `/en/servicos/<tema>/`, `/es/servicos/<tema>/`), de emprego (`/emprego/`, `/emprego/<vaga>/`), da Completus (`/completus/`, `/completus/<produto>/`), das farmácias (`/farmacias/`) e das parcerias (`/parcerias/`). As páginas com `noindex` (agradecimento e rascunhos legais) não entram no sitemap. Os links antigos com `?lang=en` ou `?lang=es` redirecionam para `/en/` e `/es/`.
 - **404 e URLs antigos:** em `grupo.nossafarmacia.pt`, os caminhos do site antigo (começam por maiúscula: `/Portal`, `/Emprego/`, …) seguem para o mesmo caminho em `portal.nossafarmacia.pt`, exceto a antiga Completus (`/MarcasProprias/` vai para `/completus/` e `/MarcasProprias/<CNP>` para a página do produto) e as Nossas Farmácias (`/NossasFarmacias/` vai para o mapa em `/farmacias/`). Os outros mostram a página 404 (ver Comportamento).
-- **Páginas de serviço antigas:** `/servicos/analytics/`, `/servicos/marketing/`, `/servicos/academia/` e `/servicos/nutricao/` passaram a secções das páginas de tema. O build deixa nesses endereços (e nos `/en/` e `/es/`) uma página `noindex` com `canonical` e `meta refresh` para a secção nova (ex.: `/servicos/consultoria/#analytics`), porque o GitHub Pages não faz 301. A lista está em `REDIRECTS`, no `scripts/build.mjs`. Num servidor próprio, troquem-nas por redirecionamentos 301.
+- **Páginas de serviço antigas:** `/servicos/analytics/`, `/servicos/marketing/`, `/servicos/academia/` e `/servicos/nutricao/` passaram a secções das páginas de tema. O build deixa nesses endereços (e nos `/en/` e `/es/`) uma página `noindex` com `canonical` e `meta refresh` para a secção nova (ex.: `/servicos/consultoria/#analytics`), porque o site é só ficheiros estáticos. A lista está em `REDIRECTS`, no `scripts/build.mjs`. Podem passar a redirecionamentos 301 no `deploy/nginx.conf`.
 - **Ícones:** `favicon.ico` (48 px), `favicon.svg`, `apple-touch-icon.png` (180 px) e `site.webmanifest` com ícones 192/512 em `img/icons/`.
 - **Depois de o domínio estar no ar (Google Search Console):**
   1. Adicionar a propriedade do domínio `nossafarmacia.pt` (verificação por registo TXT no DNS) ou o prefixo `https://grupo.nossafarmacia.pt/`.
@@ -88,7 +96,7 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
 - **Cache:**
   - `fonts/`, `img/` e `media/`: `Cache-Control: public, max-age=31536000, immutable`. Se substituírem um ficheiro, mudem-lhe o nome.
   - `index.html`, `en/`, `es/`, `sitemap.xml` e `robots.txt`: `no-cache` ou um `max-age` curto.
-  - No GitHub Pages a cache é fixa (10 minutos) e não se pode mudar. É o único ponto que o Lighthouse ainda assinala; para cache longa nas imagens e vídeos é preciso um CDN à frente (ex.: Cloudflare) ou outro servidor.
+  - Tudo isto está no `deploy/nginx.conf` (o 404 também: `error_page 404 /404.html`).
 
 ## Comportamento
 
@@ -135,8 +143,8 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
   - **Horário:** o campo `horario` tem um campo por dia (`seg`, `ter`, `qua`, `qui`, `sex`, `sab`, `dom`) com os períodos em que a farmácia está aberta, ex. `"seg": ["09:00-13:00", "14:30-19:30"]`; `[]` = encerrada nesse dia, `"00:00-24:00"` = 24 horas, dia em falta = sem informação ("—"). Nos detalhes aparece cada dia da semana, com o intervalo em que fecha entre os períodos ("09:00 – 13:00 · Fechada 13:00 – 14:30 · 14:30 – 19:30"), o dia de hoje em destaque e, por cima, se está aberta agora ("Aberta agora · fecha às 19:30" / "Fechada agora · abre amanhã às 09:00"), na hora local da farmácia (os Açores têm menos uma hora). A página também aceita os dias em inglês (`mon`…`sun`) e cada período como `["09:00", "13:00"]` ou `{ "abre": "09:00", "fecha": "13:00" }`. Períodos que passam da meia-noite (ex. 22:00–02:00) não são suportados: dividam-nos pelos dois dias. A API tem de responder com CORS para `grupo.nossafarmacia.pt` (`Access-Control-Allow-Origin`). Com a API ligada, o aviso de exemplo desaparece sozinho e o `farmacias-exemplo.json` pode ser apagado.
   - **Mapa (Google Maps):** a página usa a Maps JavaScript API. A chave e o Map ID **não estão no código**: em `site/farmacias/index.html` os atributos `data-google-key` e `data-google-map-id` ficam vazios e o build preenche-os com as variáveis `GOOGLE_API_KEY` e `GOOGLE_MAP_ID`:
     - **em local**, do ficheiro `.env` na raiz (fora do git): `GOOGLE_API_KEY=AIza…` e `GOOGLE_MAP_ID=…`;
-    - **no GitHub Pages**, do secret `GOOGLE_API_KEY` e da variável `GOOGLE_MAP_ID` (Settings → Secrets and variables → Actions). Para copiar do `.env`: `gh secret set GOOGLE_API_KEY` e `gh variable set GOOGLE_MAP_ID`.
-    - A chave fica visível no HTML publicado (é sempre assim no Google Maps). Protegem-na as restrições na consola da Google (projeto do Grupo no Google Cloud): só os sites `grupo.nossafarmacia.pt`, `nossafarmaciait.github.io/nossa-farmacia` e `localhost:8765`, e só a Maps JavaScript API. Um domínio novo tem de ser acrescentado lá.
+    - **na CI**, do secret `GOOGLE_API_KEY` e da variável `GOOGLE_MAP_ID` (Settings → Secrets and variables → Actions), que o `ci.yml` passa ao `docker build`. Para copiar do `.env`: `gh secret set GOOGLE_API_KEY` e `gh variable set GOOGLE_MAP_ID`.
+    - A chave fica visível no HTML publicado (é sempre assim no Google Maps). Protegem-na as restrições na consola da Google (projeto do Grupo no Google Cloud): só os sites `grupo.nossafarmacia.pt`, `nossafarmaciait.github.io/nossa-farmacia` e `localhost:8765`, e só a Maps JavaScript API. Um domínio novo tem de ser acrescentado lá: falta acrescentar `site-grupodev.nossafarmacia.pt` e `site-grupo.nossafarmacia.pt`.
     - O **Map ID** (Google Maps Platform → Map Management) dá o estilo do mapa (Map Styles; "Silver", em cinzento, combina com o site) e é obrigatório para os marcadores personalizados. Sem ele o build avisa e o mapa usa o `DEMO_MAP_ID` da Google, só para testes.
     - **Sem chave**, ou se a Google a recusar (domínio não autorizado, faturação parada), a página mostra um aviso no lugar do mapa e a pesquisa, a lista e os detalhes continuam a funcionar.
     - **Custo:** o Google Maps tem uma quota mensal gratuita de carregamentos do mapa; acima dela é pago. Convém um limite diário na consola (Quotas) e um alerta de orçamento (Billing).

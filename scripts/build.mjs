@@ -5,7 +5,7 @@
  *  - gera dist/en/index.html e dist/es/index.html a partir do i18n.js, já traduzidas, para o
  *    Google indexar cada língua no seu URL (com canonical, hreflang e og:locale próprios);
  *  - gera sitemap.xml e robots.txt para o domínio de produção;
- *  - fora do domínio de produção (ex.: nossafarmaciait.github.io), marca tudo como noindex,
+ *  - fora do domínio de produção (ex.: site-grupodev.nossafarmacia.pt), marca tudo como noindex,
  *    para o Google não indexar a cópia de testes.
  *
  * Uso:  npm run build                 (produção: SITE_URL)
@@ -13,13 +13,13 @@
  *       npm run build:report          (lista também os textos sem tradução)
  *
  * Google Maps (página farmacias/): a chave e o Map ID vêm das variáveis GOOGLE_API_KEY e GOOGLE_MAP_ID,
- * lidas do .env na raiz (local, fora do git) ou do ambiente (no GitHub: secret GOOGLE_API_KEY e variável
- * GOOGLE_MAP_ID). O build escreve-as no HTML publicado (dist/); no código-fonte ficam vazias.
+ * lidas do .env na raiz (local, fora do git) ou do ambiente (na CI: secret GOOGLE_API_KEY e variável
+ * GOOGLE_MAP_ID, passados ao docker build). O build escreve-as no HTML publicado (dist/); no código-fonte ficam vazias.
  *
  * Google Analytics 4: o ID de medição (G-…) vem da variável GA_MEASUREMENT_ID (do .env ou, no GitHub, da variável
  * GA_MEASUREMENT_ID) e o build escreve-o no medicao.js publicado. Sem ID não há medição nem banner de cookies.
  *
- * Endereços antigos das páginas de serviço (REDIRECTS): o GitHub Pages não faz redirecionamentos 301, por isso o build
+ * Endereços antigos das páginas de serviço (REDIRECTS): o site é só ficheiros estáticos (sem 301), por isso o build
  * deixa em cada um uma página que reencaminha para a secção certa da página de tema nova (meta refresh + canonical,
  * noindex), em PT, EN e ES. As páginas com noindex (agradecimento, rascunhos legais) não entram no sitemap.
  */
@@ -238,7 +238,7 @@ const base = new URL(DEPLOY_URL).pathname;
 await fs.writeFile(p404, (await fs.readFile(p404, 'utf8')).replace('<head>', `<head>\n<base href="${base}">`));
 
 /* sitemap.xml */
-let lastmod = new Date().toISOString().slice(0, 10);
+let lastmod = (process.env.SITE_LASTMOD || '').trim() || new Date().toISOString().slice(0, 10); // sem .git (ex.: Docker)
 try { lastmod = execSync('git log -1 --format=%cs -- site', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || lastmod; } catch {}
 const urls = PAGES.filter(page => !NOINDEX.has(page)).map(page => {
   const alternates = Object.values(LANGS).map(o => `    <xhtml:link rel="alternate" hreflang="${o.html}" href="${SITE_URL + o.dir + page}"/>`).join('\n')
