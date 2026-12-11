@@ -301,9 +301,9 @@ window.GNF_I18N = {
     en: "Your details and CV go straight to the Group's team.",
     es: "Sus datos y el CV llegan directamente al equipo del Grupo."
   },
-  "Ao clicar em «Enviar candidatura», o seu programa de email abre com os dados preenchidos para grupo@nossafarmacia.pt. Só tem de anexar o CV e enviar.": {
-    en: "When you click “Send application”, your email app opens with your details filled in, addressed to grupo@nossafarmacia.pt. Just attach your CV and send it.",
-    es: "Al hacer clic en «Enviar candidatura», su programa de correo se abrirá con los datos rellenados para grupo@nossafarmacia.pt. Solo tiene que adjuntar el CV y enviarlo."
+  "Ao clicar em «Enviar candidatura», o seu programa de email abre com os dados preenchidos para geral@nossafarmacia.pt. Só tem de anexar o CV e enviar.": {
+    en: "When you click “Send application”, your email app opens with your details filled in, addressed to geral@nossafarmacia.pt. Just attach your CV and send it.",
+    es: "Al hacer clic en «Enviar candidatura», su programa de correo se abrirá con los datos rellenados para geral@nossafarmacia.pt. Solo tiene que adjuntar el CV y enviarlo."
   },
   "Obrigado,": { en: "Thank you,", es: "Gracias," },
   "Recebemos a sua candidatura. Vamos analisar o seu perfil e entramos em contacto quando surgir uma oportunidade adequada.": {
@@ -317,9 +317,9 @@ window.GNF_I18N = {
   "O CV tem mais de 5 MB. Envie um ficheiro mais pequeno.": { en: "Your CV is larger than 5 MB. Please send a smaller file.", es: "El CV ocupa más de 5 MB. Envíe un archivo más pequeño." },
   "Para enviar a candidatura, autorize o tratamento dos seus dados.": { en: "To send your application, please authorise the processing of your data.", es: "Para enviar la candidatura, autorice el tratamiento de sus datos." },
   "A enviar…": { en: "Sending…", es: "Enviando…" },
-  "Não foi possível enviar a candidatura. Tente de novo ou envie o CV para grupo@nossafarmacia.pt.": {
-    en: "We couldn't send your application. Please try again or email your CV to grupo@nossafarmacia.pt.",
-    es: "No se ha podido enviar la candidatura. Inténtelo de nuevo o envíe el CV a grupo@nossafarmacia.pt."
+  "Não foi possível enviar a candidatura. Tente de novo ou envie o CV para geral@nossafarmacia.pt.": {
+    en: "We couldn't send your application. Please try again or email your CV to geral@nossafarmacia.pt.",
+    es: "No se ha podido enviar la candidatura. Inténtelo de nuevo o envíe el CV a geral@nossafarmacia.pt."
   },
   "anexar ao email": { en: "attach to the email", es: "adjuntar al correo" },
   "O seu programa de email foi aberto com a candidatura preenchida. Anexe o CV e envie.": {
@@ -447,7 +447,7 @@ window.GNF_I18N = {
   "Outro": { en: "Other", es: "Otro" },
   "Aceito ser contactado pelo Grupo Nossa Farmácia sobre este pedido.": { en: "I agree to be contacted by Grupo Nossa Farmácia about this request.", es: "Acepto que el Grupo Nossa Farmácia se ponga en contacto conmigo sobre esta solicitud." },
   "Política de privacidade": { en: "Privacy policy", es: "Política de privacidad" },
-  "Ao clicar em «Pedir a minha reunião», o seu programa de email abre com o pedido pronto a enviar para grupo@nossafarmacia.pt.": { en: "When you click “Request my meeting”, your email app opens with the request ready to send to grupo@nossafarmacia.pt.", es: "Al hacer clic en «Solicitar mi reunión», su programa de correo se abrirá con la solicitud lista para enviar a grupo@nossafarmacia.pt." },
+  "Ao clicar em «Pedir a minha reunião», o seu programa de email abre com o pedido pronto a enviar para geral@nossafarmacia.pt.": { en: "When you click “Request my meeting”, your email app opens with the request ready to send to geral@nossafarmacia.pt.", es: "Al hacer clic en «Solicitar mi reunión», su programa de correo se abrirá con la solicitud lista para enviar a geral@nossafarmacia.pt." },
   "Um consultor do Grupo liga-lhe em 48 horas úteis.": { en: "A Group consultant will call you within 48 working hours.", es: "Un consultor del Grupo le llamará en un plazo de 48 horas hábiles." },
   "Pedir a minha reunião": { en: "Request my meeting", es: "Solicitar mi reunión" },
   "Para tratarmos o pedido, precisamos da sua autorização.": { en: "We need your consent to handle your request.", es: "Para tramitar la solicitud, necesitamos su autorización." },
@@ -683,7 +683,7 @@ window.GNF_I18N = {
   "Tipo de parceria": { en: "Type of partnership", es: "Tipo de colaboración" },
   "Mensagem": { en: "Message", es: "Mensaje" },
   "Aceito ser contactado pelo Grupo Nossa Farmácia sobre esta proposta.": { en: "I agree to be contacted by Grupo Nossa Farmácia about this proposal.", es: "Acepto que el Grupo Nossa Farmácia se ponga en contacto conmigo sobre esta propuesta." },
-  "Ao clicar em «Enviar proposta de parceria», o seu programa de email abre com a proposta pronta a enviar para grupo@nossafarmacia.pt.": { en: "When you click “Send partnership proposal”, your email app opens with the proposal ready to send to grupo@nossafarmacia.pt.", es: "Al hacer clic en «Enviar propuesta de colaboración», su programa de correo se abrirá con la propuesta lista para enviar a grupo@nossafarmacia.pt." },
+  "Ao clicar em «Enviar proposta de parceria», o seu programa de email abre com a proposta pronta a enviar para geral@nossafarmacia.pt.": { en: "When you click “Send partnership proposal”, your email app opens with the proposal ready to send to geral@nossafarmacia.pt.", es: "Al hacer clic en «Enviar propuesta de colaboración», su programa de correo se abrirá con la propuesta lista para enviar a geral@nossafarmacia.pt." },
   "A equipa de Marketing do Grupo responde em 5 dias úteis.": { en: "The Group's Marketing team will reply within 5 working days.", es: "El equipo de Marketing del Grupo responde en un plazo de 5 días hábiles." },
   "Colaboração, ativação de marcas e projetos com uma rede de mais de 400 farmácias. Conte-nos quem é e o que tem em mente.": { en: "Collaboration, brand activation and projects with a network of more than 400 pharmacies. Tell us who you are and what you have in mind.", es: "Colaboración, activación de marcas y proyectos con una red de más de 400 farmacias. Cuéntenos quién es y qué tiene en mente." },
   "Parcerias com a indústria farmacêutica | Grupo Nossa Farmácia": { en: "Partnerships with the pharmaceutical industry | Grupo Nossa Farmácia", es: "Alianzas con la industria farmacéutica | Grupo Nossa Farmácia" },

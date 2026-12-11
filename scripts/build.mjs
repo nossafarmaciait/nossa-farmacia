@@ -305,7 +305,7 @@ else if (farmacias === 'proxy') console.log(`  farmácias: /${FARMACIAS} servido
 else console.log('  AVISO: sem PORTAL_API_URL e PORTAL_API_KEY (nem PORTAL_PROXY=1): a página farmacias/ mostra os dados de exemplo');
 console.log(API_FORMULARIOS
   ? `  formulários: para o CRM do Portal, em ${API_FORMULARIOS} (PORTAL_PROXY=1, proxy do servidor do site)`
-  : '  formulários: sem servidor (PORTAL_PROXY vazio): abrem o email preenchido para grupo@nossafarmacia.pt');
+  : '  formulários: sem servidor (PORTAL_PROXY vazio): abrem o email preenchido para geral@nossafarmacia.pt');
 if (!GOOGLE.key) console.log('  AVISO: sem GOOGLE_API_KEY (no .env ou no ambiente): a página farmacias/ mostra a lista sem o mapa');
 else if (!GOOGLE.mapId) console.log('  AVISO: sem GOOGLE_MAP_ID: o mapa usa o DEMO_MAP_ID da Google (só para testes, sem o estilo do site)');
 for (const [lang, missing] of missingAll) {
