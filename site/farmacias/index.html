@@ -204,8 +204,10 @@
 
     <div class="f-layout">
       <div class="f-map-box">
-        <!-- data-google-key e data-google-map-id ficam vazios aqui: o build preenche-os com GOOGLE_API_KEY e GOOGLE_MAP_ID
-             (do .env ou dos secrets do GitHub), para a chave não ir para o git. data-api: ver farmacias.js -->
+        <!-- data-api, data-google-key e data-google-map-id ficam vazios aqui: o build preenche-os. data-api com
+             farmacias/farmacias.json quando as farmácias vêm do Portal (PORTAL_API_URL + PORTAL_API_KEY, ou
+             PORTAL_PROXY=1); a chave e o Map ID com GOOGLE_API_KEY e GOOGLE_MAP_ID (do .env ou dos secrets do
+             GitHub), para não irem para o git. Ver scripts/build.mjs e farmacias.js -->
         <div class="f-map" id="f-map" data-api="" data-google-key="" data-google-map-id=""></div>
         <p class="f-map-msg" hidden></p>
       </div>
