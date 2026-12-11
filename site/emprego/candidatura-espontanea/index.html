@@ -245,26 +245,27 @@
 
     <div class="c-form" id="candidatura">
       <div class="fcard">
-        <!-- data-endpoint: o URL que recebe a candidatura (multipart/form-data, com o CV no campo "cv").
-             Vazio: o botão abre o email com os dados para data-email, e o candidato anexa o CV. -->
-        <form id="cv-form" novalidate data-endpoint="" data-email="geral@nossafarmacia.pt" aria-labelledby="form-title" aria-describedby="form-note">
+        <!-- A candidatura vai para o CRM do Portal (espaço do RH), com o CV (ver emprego.js e README, «Formulários»).
+             data-endpoint fica vazio aqui: o build põe lá /api/formularios/ficheiros quando o site tem servidor
+             (PORTAL_PROXY=1). Vazio: o botão abre o email com os dados para data-email, e o candidato anexa o CV. -->
+        <form id="cv-form" novalidate data-crm="careers" data-kind="Candidatura" enctype="multipart/form-data" data-endpoint="" data-email="geral@nossafarmacia.pt" aria-labelledby="form-title" aria-describedby="form-note">
           <div class="fcard-head"><span>Formulário de candidatura</span><span aria-hidden="true">GNF</span></div>
           <h2 id="form-title">Candidate-se</h2>
           <p class="f-intro">Os campos com <b aria-hidden="true">*</b> são obrigatórios.</p>
-          <input type="hidden" name="vaga" value="Candidatura espontânea">
+          <input type="hidden" name="vaga" data-campo="Vaga" value="Candidatura espontânea">
           <div class="hp" aria-hidden="true"><label for="f-hp">Deixe este campo vazio</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
           <div class="fgrid">
-            <div class="field full"><label for="f-nome">Nome completo <b aria-hidden="true">*</b></label><input id="f-nome" name="nome" required autocomplete="name" aria-describedby="e-nome"><span class="err" id="e-nome"></span></div>
-            <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nome@exemplo.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-            <div class="field"><label for="f-tel">Telemóvel <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+            <div class="field full"><label for="f-nome">Nome completo <b aria-hidden="true">*</b></label><input id="f-nome" name="nome" data-lead="contact_name" required autocomplete="name" aria-describedby="e-nome"><span class="err" id="e-nome"></span></div>
+            <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" data-lead="email" type="email" required autocomplete="email" placeholder="nome@exemplo.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+            <div class="field"><label for="f-tel">Telemóvel <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" data-lead="phone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
             <div class="field"><label for="f-distrito">Distrito de residência <b aria-hidden="true">*</b></label>
-              <select id="f-distrito" name="distrito" required autocomplete="address-level1" aria-describedby="e-distrito">
+              <select id="f-distrito" name="distrito" data-lead="district" required autocomplete="address-level1" aria-describedby="e-distrito">
                 <option value="">Escolha…</option>
-                <option>Aveiro</option><option>Beja</option><option>Braga</option><option>Bragança</option><option>Castelo Branco</option><option>Coimbra</option><option>Évora</option><option>Faro</option><option>Guarda</option><option>Leiria</option><option>Lisboa</option><option>Portalegre</option><option>Porto</option><option>Santarém</option><option>Setúbal</option><option>Viana do Castelo</option><option>Vila Real</option><option>Viseu</option><option>Região Autónoma dos Açores</option><option>Região Autónoma da Madeira</option>
+                <option value="Aveiro">Aveiro</option><option value="Beja">Beja</option><option value="Braga">Braga</option><option value="Bragança">Bragança</option><option value="Castelo Branco">Castelo Branco</option><option value="Coimbra">Coimbra</option><option value="Évora">Évora</option><option value="Faro">Faro</option><option value="Guarda">Guarda</option><option value="Leiria">Leiria</option><option value="Lisboa">Lisboa</option><option value="Portalegre">Portalegre</option><option value="Porto">Porto</option><option value="Santarém">Santarém</option><option value="Setúbal">Setúbal</option><option value="Viana do Castelo">Viana do Castelo</option><option value="Vila Real">Vila Real</option><option value="Viseu">Viseu</option><option value="Região Autónoma dos Açores">Região Autónoma dos Açores</option><option value="Região Autónoma da Madeira">Região Autónoma da Madeira</option>
                 <option value="Fora de Portugal">Fora de Portugal</option>
               </select><span class="err" id="e-distrito"></span></div>
             <div class="field"><label for="f-area">Área de interesse <b aria-hidden="true">*</b></label>
-              <select id="f-area" name="area" required aria-describedby="e-area">
+              <select id="f-area" name="area" data-campo="Área de interesse" required aria-describedby="e-area">
                 <option value="">Escolha…</option>
                 <optgroup label="Nas farmácias">
                   <option value="Farmacêutico(a)">Farmacêutico(a)</option>
@@ -280,8 +281,8 @@
                 </optgroup>
                 <option value="Outra">Outra área</option>
               </select><span class="err" id="e-area"></span></div>
-            <div class="field full"><label for="f-linkedin">LinkedIn (opcional)</label><input id="f-linkedin" name="linkedin" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/…"></div>
-            <div class="field full"><label for="f-msg">Apresentação (opcional)</label><textarea id="f-msg" name="mensagem" placeholder="Conte-nos um pouco sobre si, a sua experiência e o que procura."></textarea></div>
+            <div class="field full"><label for="f-linkedin">LinkedIn (opcional)</label><input id="f-linkedin" name="linkedin" data-campo="LinkedIn" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/…"></div>
+            <div class="field full"><label for="f-msg">Apresentação (opcional)</label><textarea id="f-msg" name="mensagem" data-lead="message" placeholder="Conte-nos um pouco sobre si, a sua experiência e o que procura."></textarea></div>
             <div class="field full">
               <label for="f-cv">Currículo (CV) <b aria-hidden="true">*</b></label>
               <div class="drop">
@@ -295,7 +296,7 @@
               <span class="err" id="e-cv"></span>
             </div>
             <div class="field full">
-              <label class="check" for="f-rgpd"><input id="f-rgpd" name="consentimento" type="checkbox" value="sim" required aria-describedby="e-rgpd"><span>Autorizo o Grupo Nossa Farmácia (Addo Pharm, S.A.) a tratar os meus dados pessoais para fins de recrutamento, incluindo esta e futuras oportunidades. <b aria-hidden="true">*</b></span></label>
+              <label class="check" for="f-rgpd"><input id="f-rgpd" name="consentimento" data-campo="Consentimento" type="checkbox" value="sim" required aria-describedby="e-rgpd"><span>Autorizo o Grupo Nossa Farmácia (Addo Pharm, S.A.) a tratar os meus dados pessoais para fins de recrutamento, incluindo esta e futuras oportunidades. <b aria-hidden="true">*</b></span></label>
               <span class="err" id="e-rgpd"></span>
               <p class="privacy">Pode pedir a qualquer momento o acesso, a correção ou a eliminação dos seus dados através de <a href="mailto:geral@nossafarmacia.pt">geral@nossafarmacia.pt</a>.</p>
             </div>

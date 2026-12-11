@@ -25,9 +25,11 @@
  *    só aponta a página para lá;
  *  - nenhuma das duas: a página usa os dados de exemplo (farmacias/farmacias-exemplo.json) e mostra o aviso.
  *
- * Formulários (pedido de reunião e proposta de parceria): vão para o CRM do Portal (POST /internal/api/v1/crm/intake/forms),
- * sempre pelo servidor do site, que acrescenta a chave. Com PORTAL_PROXY=1 o build põe /api/formularios no data-endpoint
- * dos <form data-crm>; sem servidor (GitHub Pages) o data-endpoint fica vazio e o formulário abre o email preenchido.
+ * Formulários (pedido de reunião, proposta de parceria e candidatura): vão para o CRM do Portal (POST
+ * /internal/api/v1/crm/intake/forms; a candidatura, com o CV, para /forms/with-files), sempre pelo servidor do site, que
+ * acrescenta a chave. Com PORTAL_PROXY=1 o build põe no data-endpoint dos <form data-crm> /api/formularios, ou
+ * /api/formularios/ficheiros nos que levam ficheiros (enctype="multipart/form-data"); sem servidor (GitHub Pages) o
+ * data-endpoint fica vazio e o formulário abre o email preenchido.
  *
  * Google Analytics 4: o ID de medição (G-…) vem da variável GA_MEASUREMENT_ID (do .env ou, no GitHub, da variável
  * GA_MEASUREMENT_ID) e o build escreve-o no medicao.js publicado. Sem ID não há medição nem banner de cookies.
@@ -204,10 +206,12 @@ const API_FARMACIAS = farmacias === 'exemplo' ? '' : FARMACIAS;
 
 /* Formulários: a entrada do CRM do Portal, pelo proxy do servidor do site (sem ele, email preenchido) */
 const API_FORMULARIOS = PROXY ? '/api/formularios' : '';
+const endpointCrm = (m, attrs) =>
+  `${attrs} data-endpoint="${API_FORMULARIOS && (attrs.includes('multipart/form-data') ? API_FORMULARIOS + '/ficheiros' : API_FORMULARIOS)}"`;
 
 const comGoogle = html => html
   .replace('data-api=""', `data-api="${API_FARMACIAS}"`)
-  .replace(/(data-crm="[\w-]+"[^>]*?) data-endpoint=""/g, `$1 data-endpoint="${API_FORMULARIOS}"`)
+  .replace(/(data-crm="[\w-]+"[^>]*?) data-endpoint=""/g, endpointCrm)
   .replace('data-google-key=""', `data-google-key="${GOOGLE.key}"`)
   .replace('data-google-map-id=""', `data-google-map-id="${GOOGLE.mapId}"`);
 /* Google Analytics: o ID entra só no medicao.js publicado */
@@ -304,7 +308,7 @@ if (farmacias === 'portal') console.log(`  farmácias: ${nFarmacias} do Portal (
 else if (farmacias === 'proxy') console.log(`  farmácias: /${FARMACIAS} servido pelo servidor do site (PORTAL_PROXY=1, proxy para o Portal)`);
 else console.log('  AVISO: sem PORTAL_API_URL e PORTAL_API_KEY (nem PORTAL_PROXY=1): a página farmacias/ mostra os dados de exemplo');
 console.log(API_FORMULARIOS
-  ? `  formulários: para o CRM do Portal, em ${API_FORMULARIOS} (PORTAL_PROXY=1, proxy do servidor do site)`
+  ? `  formulários: para o CRM do Portal, em ${API_FORMULARIOS} e ${API_FORMULARIOS}/ficheiros (PORTAL_PROXY=1, proxy do servidor do site)`
   : '  formulários: sem servidor (PORTAL_PROXY vazio): abrem o email preenchido para geral@nossafarmacia.pt');
 if (!GOOGLE.key) console.log('  AVISO: sem GOOGLE_API_KEY (no .env ou no ambiente): a página farmacias/ mostra a lista sem o mapa');
 else if (!GOOGLE.mapId) console.log('  AVISO: sem GOOGLE_MAP_ID: o mapa usa o DEMO_MAP_ID da Google (só para testes, sem o estilo do site)');
