@@ -268,6 +268,7 @@ window.GNF_I18N = {
   "Nome completo": { en: "Full name", es: "Nombre completo" },
   "Telemóvel": { en: "Mobile phone", es: "Teléfono móvil" },
   "Distrito de residência": { en: "District of residence", es: "Distrito de residencia" },
+  "Distrito": { en: "District", es: "Distrito" },
   "Escolha…": { en: "Choose…", es: "Elija…" },
   "Região Autónoma dos Açores": { en: "Azores Autonomous Region", es: "Región Autónoma de las Azores" },
   "Região Autónoma da Madeira": { en: "Madeira Autonomous Region", es: "Región Autónoma de Madeira" },

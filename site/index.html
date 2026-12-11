@@ -876,17 +876,22 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
           <p>PME Líder e PME Excelência 2025, distinções do IAPMEI.</p>
         </div>
       </div>
-      <form class="fcard rv" id="form" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="reuniao" data-endpoint="" data-email="grupo@nossafarmacia.pt" data-done="obrigado/" data-subject="Pedido de reunião" data-subject-field="farmacia">
+      <form class="fcard rv" id="form" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="reuniao" data-crm="join" data-kind="Farmácia" data-endpoint="" data-email="grupo@nossafarmacia.pt" data-done="obrigado/" data-subject="Pedido de reunião" data-subject-field="farmacia">
         <div class="fcard-head"><span id="form-title">Pedido de reunião</span><span aria-hidden="true">GNF</span></div>
         <div class="hp" aria-hidden="true"><label for="f-hp">Deixe este campo vazio</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="fgrid">
-          <div class="field"><label for="f-farmacia">Nome da farmácia <b aria-hidden="true">*</b></label><input id="f-farmacia" name="farmacia" required autocomplete="organization" placeholder="Farmácia …" aria-describedby="e-farmacia"><span class="err" id="e-farmacia"></span></div>
-          <div class="field"><label for="f-local">Localidade <b aria-hidden="true">*</b></label><input id="f-local" name="localidade" required autocomplete="address-level2" placeholder="Lisboa, Porto, Évora…" aria-describedby="e-local"><span class="err" id="e-local"></span></div>
-          <div class="field full"><label for="f-resp">O seu nome e função <b aria-hidden="true">*</b></label><input id="f-resp" name="responsavel" required autocomplete="name" placeholder="ex.: Ana Silva, diretora técnica" aria-describedby="e-resp"><span class="err" id="e-resp"></span></div>
-          <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nome@farmacia.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-          <div class="field"><label for="f-tel">Telefone <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+          <div class="field full"><label for="f-farmacia">Nome da farmácia <b aria-hidden="true">*</b></label><input id="f-farmacia" name="farmacia" data-lead="organization" required autocomplete="organization" placeholder="Farmácia …" aria-describedby="e-farmacia"><span class="err" id="e-farmacia"></span></div>
+          <div class="field"><label for="f-local">Localidade <b aria-hidden="true">*</b></label><input id="f-local" name="localidade" data-lead="city" required autocomplete="address-level2" placeholder="Lisboa, Porto, Évora…" aria-describedby="e-local"><span class="err" id="e-local"></span></div>
+          <div class="field"><label for="f-distrito">Distrito <b aria-hidden="true">*</b></label>
+            <select id="f-distrito" name="distrito" data-lead="district" required autocomplete="address-level1" aria-describedby="e-distrito">
+              <option value="">Escolha…</option>
+              <option value="Aveiro">Aveiro</option><option value="Beja">Beja</option><option value="Braga">Braga</option><option value="Bragança">Bragança</option><option value="Castelo Branco">Castelo Branco</option><option value="Coimbra">Coimbra</option><option value="Évora">Évora</option><option value="Faro">Faro</option><option value="Guarda">Guarda</option><option value="Leiria">Leiria</option><option value="Lisboa">Lisboa</option><option value="Portalegre">Portalegre</option><option value="Porto">Porto</option><option value="Santarém">Santarém</option><option value="Setúbal">Setúbal</option><option value="Viana do Castelo">Viana do Castelo</option><option value="Vila Real">Vila Real</option><option value="Viseu">Viseu</option><option value="Região Autónoma dos Açores">Região Autónoma dos Açores</option><option value="Região Autónoma da Madeira">Região Autónoma da Madeira</option><option value="Fora de Portugal">Fora de Portugal</option>
+            </select><span class="err" id="e-distrito"></span></div>
+          <div class="field full"><label for="f-resp">O seu nome e função <b aria-hidden="true">*</b></label><input id="f-resp" name="responsavel" data-lead="contact_name" required autocomplete="name" placeholder="ex.: Ana Silva, diretora técnica" aria-describedby="e-resp"><span class="err" id="e-resp"></span></div>
+          <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" data-lead="email" type="email" required autocomplete="email" placeholder="nome@farmacia.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+          <div class="field"><label for="f-tel">Telefone <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" data-lead="phone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
           <div class="field full"><label for="f-interesse">O que quer melhorar primeiro?</label>
-            <select id="f-interesse" name="interesse" data-pre="interesse">
+            <select id="f-interesse" name="interesse" data-pre="interesse" data-campo="O que quer melhorar primeiro">
               <option value="">Escolha uma opção</option>
               <option value="Compras e margem" data-k="compras">Compras e margem</option>
               <option value="Gestão e dados" data-k="gestao">Gestão e dados</option>
@@ -895,9 +900,9 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
               <option value="Serviços farmacêuticos" data-k="servicos">Serviços farmacêuticos</option>
               <option value="Outro" data-k="outro">Outro</option>
             </select></div>
-          <div class="field full"><label for="f-msg">Mensagem (opcional)</label><textarea id="f-msg" name="mensagem" placeholder="Há alguma coisa que devamos saber antes da reunião?"></textarea></div>
+          <div class="field full"><label for="f-msg">Mensagem (opcional)</label><textarea id="f-msg" name="mensagem" data-lead="message" placeholder="Há alguma coisa que devamos saber antes da reunião?"></textarea></div>
           <div class="field full">
-            <label class="check" for="f-ok"><input id="f-ok" name="consentimento" type="checkbox" value="sim" required aria-describedby="e-ok"><span>Aceito ser contactado pelo Grupo Nossa Farmácia sobre este pedido. <b aria-hidden="true">*</b> <a href="privacidade/" data-local>Política de privacidade</a></span></label>
+            <label class="check" for="f-ok"><input id="f-ok" name="consentimento" data-campo="Consentimento" type="checkbox" value="sim" required aria-describedby="e-ok"><span>Aceito ser contactado pelo Grupo Nossa Farmácia sobre este pedido. <b aria-hidden="true">*</b> <a href="privacidade/" data-local>Política de privacidade</a></span></label>
             <span class="err" id="e-ok"></span>
           </div>
         </div>

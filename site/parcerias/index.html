@@ -182,17 +182,17 @@
       <ul class="p-types rv" style="--d:.14s"><li>Colaboração comercial</li><li>Ativação de marca</li><li>Formação das equipas</li><li>Projeto com a rede</li></ul>
       <ul class="p-logos rv" style="--d:.18s" aria-label="Alguns parceiros do Grupo"><li><img src="../img/parceiros/Bial.webp" alt="Bial" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/GSK.webp" alt="GSK" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Pfizer.webp" alt="Pfizer" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Sanofi.webp" alt="Sanofi" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Teva.webp" alt="Teva" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Sandoz.webp" alt="Sandoz" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/P_G.webp" alt="P&amp;G" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/ReckittBenckiser.webp" alt="Reckitt" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Viatris.webp" alt="Viatris" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Perrigo.webp" alt="Perrigo" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Arkopharma.webp" alt="Arkopharma" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Medinfar.webp" alt="Medinfar" width="120" height="60" loading="lazy" decoding="async"></li></ul>
     </div>
-    <form class="fcard rv" id="proposta" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="parceria" data-endpoint="" data-email="grupo@nossafarmacia.pt" data-done="obrigado/" data-subject="Proposta de parceria" data-subject-field="empresa">
+    <form class="fcard rv" id="proposta" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="parceria" data-crm="industry" data-kind="Indústria farmacêutica" data-endpoint="" data-email="grupo@nossafarmacia.pt" data-done="obrigado/" data-subject="Proposta de parceria" data-subject-field="empresa">
       <div class="fcard-head"><span id="form-title">Proposta de parceria</span><span aria-hidden="true">GNF</span></div>
       <div class="hp" aria-hidden="true"><label for="f-hp">Deixe este campo vazio</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <div class="fgrid">
-        <div class="field full"><label for="f-empresa">Empresa <b aria-hidden="true">*</b></label><input id="f-empresa" name="empresa" required autocomplete="organization" aria-describedby="e-empresa"><span class="err" id="e-empresa"></span></div>
-        <div class="field"><label for="f-nome">Nome <b aria-hidden="true">*</b></label><input id="f-nome" name="nome" required autocomplete="name" aria-describedby="e-nome"><span class="err" id="e-nome"></span></div>
-        <div class="field"><label for="f-cargo">Cargo <b aria-hidden="true">*</b></label><input id="f-cargo" name="cargo" required autocomplete="organization-title" aria-describedby="e-cargo"><span class="err" id="e-cargo"></span></div>
-        <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nome@empresa.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-        <div class="field"><label for="f-tel">Telefone <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+        <div class="field full"><label for="f-empresa">Empresa <b aria-hidden="true">*</b></label><input id="f-empresa" name="empresa" data-lead="organization" required autocomplete="organization" aria-describedby="e-empresa"><span class="err" id="e-empresa"></span></div>
+        <div class="field"><label for="f-nome">Nome <b aria-hidden="true">*</b></label><input id="f-nome" name="nome" data-lead="contact_name" required autocomplete="name" aria-describedby="e-nome"><span class="err" id="e-nome"></span></div>
+        <div class="field"><label for="f-cargo">Cargo <b aria-hidden="true">*</b></label><input id="f-cargo" name="cargo" data-campo="Cargo" required autocomplete="organization-title" aria-describedby="e-cargo"><span class="err" id="e-cargo"></span></div>
+        <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" data-lead="email" type="email" required autocomplete="email" placeholder="nome@empresa.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        <div class="field"><label for="f-tel">Telefone <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" data-lead="phone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
         <div class="field full"><label for="f-tipo">Tipo de parceria</label>
-          <select id="f-tipo" name="tipo">
+          <select id="f-tipo" name="tipo" data-campo="Tipo de parceria">
             <option value="">Escolha uma opção</option>
             <option value="Colaboração comercial">Colaboração comercial</option>
             <option value="Ativação de marca">Ativação de marca</option>
@@ -200,9 +200,9 @@
             <option value="Projeto com a rede">Projeto com a rede</option>
             <option value="Outro">Outro</option>
           </select></div>
-        <div class="field full"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" placeholder="O que gostaria de fazer com a rede de farmácias?"></textarea></div>
+        <div class="field full"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" data-lead="message" placeholder="O que gostaria de fazer com a rede de farmácias?"></textarea></div>
         <div class="field full">
-          <label class="check" for="f-ok"><input id="f-ok" name="consentimento" type="checkbox" value="sim" required aria-describedby="e-ok"><span>Aceito ser contactado pelo Grupo Nossa Farmácia sobre esta proposta. <b aria-hidden="true">*</b> <a href="../privacidade/" data-local>Política de privacidade</a></span></label>
+          <label class="check" for="f-ok"><input id="f-ok" name="consentimento" data-campo="Consentimento" type="checkbox" value="sim" required aria-describedby="e-ok"><span>Aceito ser contactado pelo Grupo Nossa Farmácia sobre esta proposta. <b aria-hidden="true">*</b> <a href="../privacidade/" data-local>Política de privacidade</a></span></label>
           <span class="err" id="e-ok"></span>
         </div>
       </div>
