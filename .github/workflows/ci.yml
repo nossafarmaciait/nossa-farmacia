@@ -35,6 +35,7 @@ jobs:
     name: Build do site
     if: github.repository_owner == 'IT-NOSSA-FARMACIA' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
@@ -52,6 +53,7 @@ jobs:
       github.repository_owner == 'IT-NOSSA-FARMACIA' && github.event_name != 'pull_request' &&
       (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
@@ -108,6 +110,7 @@ jobs:
     needs: image
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     concurrency:
       group: gitops-dev-site-institucional
       cancel-in-progress: false
@@ -137,6 +140,7 @@ jobs:
     needs: image
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     concurrency:
       group: gitops-prod-site-institucional
       cancel-in-progress: false
