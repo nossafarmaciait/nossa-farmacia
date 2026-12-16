@@ -24,6 +24,7 @@ for (const p of P) {
   const vp8x = b.toString('ascii', 12, 16) === 'VP8X';
   p.recorte = vp8x ? [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
 }
+// a gama Completus na Farmácia Online: também é o destino do botão "Comprar" dos produtos sem "comprar" no produtos.json
 const LOJA = 'https://www.nossafarmacia.pt/completus?_q=completus&map=ft';
 
 /* ---------- textos das páginas (PT → EN, ES) ---------- */
@@ -283,7 +284,7 @@ for (const [idx, p] of P.entries()) {
         <li>CNP ${p.cnp}</li>
       </ul>
       <div class="s-ctas">
-        <a class="btn btn-light" href="${p.comprar}" target="_blank" rel="noopener">${pt('comprar')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
+        <a class="btn btn-light" href="${p.comprar || LOJA}" target="_blank" rel="noopener">${pt('comprar')} <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
         <a class="btn btn-ghost-dark" href="../" data-local>${pt('verTodos')}</a>
       </div>
     </div>
