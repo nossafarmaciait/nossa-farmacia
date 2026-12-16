@@ -388,7 +388,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .svc-list{grid-template-columns:1fr}
   .svc:last-child figure{aspect-ratio:5/3}
 }
-/* quatro temas, 2 × 2: frase, «Inclui» e «Saber mais» */
+/* quatro temas, 2 × 2: frase, «Inclui» e «Saber mais»; a Nossa AI fecha a lista a toda a largura */
 .svc-list.temas{grid-template-columns:repeat(2,1fr)}
 .temas .svc,.temas .svc:nth-child(n+4),.temas .svc:last-child{grid-column:auto}
 .temas .svc figure,.temas .svc:nth-child(n+4) figure,.temas .svc:last-child figure{aspect-ratio:2/1}
@@ -402,7 +402,12 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .svc-start p{color:var(--on-dark-2);margin-top:8px;max-width:52ch}
 .svc-start .btn-primary{background:#fff;color:var(--dark);box-shadow:none}
 .svc-start .btn-primary:hover{background:var(--paper-2)}
+.temas .svc.wide{grid-column:1/-1;flex-direction:row}
+.temas .svc.wide figure{flex:0 0 50%;aspect-ratio:auto;min-height:340px}
+.temas .svc.wide .svc-body{justify-content:center}
+.temas .svc.wide .btn-more{margin-top:0}
 @media (max-width:600px){.svc-list.temas{grid-template-columns:1fr}.temas .svc figure,.temas .svc:nth-child(n+4) figure,.temas .svc:last-child figure{aspect-ratio:5/3}}
+@media (max-width:600px){.temas .svc.wide{flex-direction:column}.temas .svc.wide figure{flex:none;aspect-ratio:5/3;min-height:0}}
 
 /* ============ ADERIR ============ */
 .aderir{background:var(--paper)}
@@ -635,6 +640,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
             <li><a href="servicos/compras-e-vendas/" data-local>Compras e vendas</a></li>
             <li><a href="servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a></li>
             <li><a href="servicos/canais-digitais/" data-local>Canais digitais</a></li>
+            <li><a href="servicos/nossa-ai/" data-local>Nossa AI</a></li>
           </ul>
         </li>
         <li><a href="completus/" data-local>Completus®</a></li>
@@ -665,6 +671,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <a class="sub" href="servicos/compras-e-vendas/" data-local>Compras e vendas</a>
     <a class="sub" href="servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a>
     <a class="sub" href="servicos/canais-digitais/" data-local>Canais digitais</a>
+    <a class="sub" href="servicos/nossa-ai/" data-local>Nossa AI</a>
     <a href="completus/" data-local>Completus®</a>
     <a href="farmacias/" data-local>Farmácias da rede</a>
     <a href="emprego/" data-local>Emprego</a>
@@ -788,7 +795,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
         <p class="eyebrow rv">Serviços</p>
         <h2 class="h2 rv" id="servicos-title" style="--d:.05s">Serviços que dão <em class="s">vantagem competitiva.</em></h2>
       </div>
-      <p class="lead rv" style="--d:.1s">Quatro áreas, uma só equipa. Da compra ao balcão, da gestão às pessoas, cada área resolve uma parte do dia a dia da farmácia.</p>
+      <p class="lead rv" style="--d:.1s">Quatro áreas e um assistente digital, uma só equipa. Da compra ao balcão, da gestão às pessoas, cada área resolve uma parte do dia a dia da farmácia.</p>
     </div>
     <ul class="svc-list temas">
       <li class="svc rv">
@@ -805,7 +812,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       </li>
       <li class="svc rv" style="--d:0.18s">
         <figure><img src="media/proposta/ecommerce.webp" alt="Farmacêutica de bata branca a preparar uma encomenda online numa caixa de cartão, ao balcão da farmácia, com um tablet ao lado." width="960" height="720" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3 id="tema-canais-digitais">Canais digitais</h3><p>Venda online no nossafarmacia.pt, entregas com a Glovo, a Uber Eats e a Bolt Food, e a Nossa AI ao balcão.</p><p class="inc-label" id="inc-canais-digitais">Inclui</p><ul class="inc" aria-labelledby="inc-canais-digitais"><li>Farmácia Online</li><li>Entregas ao domicílio</li><li>Nossa AI</li></ul><a class="btn-more" href="servicos/canais-digitais/" data-local aria-describedby="tema-canais-digitais">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3 id="tema-canais-digitais">Canais digitais</h3><p>Venda online no nossafarmacia.pt e entregas com a Glovo, a Uber Eats e a Bolt Food.</p><p class="inc-label" id="inc-canais-digitais">Inclui</p><ul class="inc" aria-labelledby="inc-canais-digitais"><li>Farmácia Online</li><li>Entregas ao domicílio</li></ul><a class="btn-more" href="servicos/canais-digitais/" data-local aria-describedby="tema-canais-digitais">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </li>
+      <li class="svc wide rv" style="--d:0.24s">
+        <figure><img src="media/proposta/ia.webp" alt="Farmacêutica de bata branca, ao balcão, a consultar um tablet com uma conversa no ecrã enquanto atende uma utente." width="960" height="720" loading="lazy" decoding="async"></figure>
+        <div class="svc-body"><span class="idx" aria-hidden="true">05</span><h3 id="tema-nossa-ai">Nossa AI</h3><p>O assistente digital das farmácias do Grupo: basta perguntar. Menos tempo à procura, mais tempo para o utente.</p><p class="inc-label" id="inc-nossa-ai">Inclui</p><ul class="inc" aria-labelledby="inc-nossa-ai"><li>Informação de referência</li><li>Stock da própria farmácia</li><li>Números da gestão em gráficos e tabelas</li></ul><a class="btn-more" href="servicos/nossa-ai/" data-local aria-describedby="tema-nossa-ai">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
     </ul>
     <div class="svc-start rv">
