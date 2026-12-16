@@ -53,9 +53,11 @@ servicos/         quatro páginas de tema (consultoria, compras-e-vendas, pessoa
 parcerias/        formulário de proposta de parceria para a indústria (index.html) e o agradecimento (obrigado/)
 obrigado/         agradecimento do pedido de reunião (noindex): é a página de conversão no Google Analytics
 privacidade/, cookies/  política de privacidade e de cookies (RASCUNHOS, noindex, para validação do DPO)
-paginas.css       estilos das páginas parcerias/, obrigado/, privacidade/ e cookies/ (formulário e texto legal)
+acessibilidade/   declaração de acessibilidade (RASCUNHO, noindex, para validação; ver Acessibilidade)
+paginas.css       estilos das páginas parcerias/, obrigado/, privacidade/, cookies/ e acessibilidade/ (formulário e texto legal)
 formulario.js     envio dos formulários de pedido de reunião e de parceria (ver Comportamento)
 medicao.js        Google Analytics 4 com banner de cookies (ver Comportamento)
+movimento.js      botão para pausar o carrossel dos parceiros e os vídeos em loop (ver Acessibilidade)
 emprego/          lista de vagas (index.html) e uma pasta por vaga (candidatura-espontanea/, …), com emprego.css e
                   emprego.js; usa também o servico.css e o servico.js
 completus/        a gama Completus® (index.html) e uma página por produto (<produto>/index.html), geradas por
@@ -158,12 +160,27 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
   - **Eventos:** `generate_lead` (pedido enviado, com `form` e `interesse`), `form_mailto` (abriu o email) e um clique em cada elemento com `data-track` (ex.: `aderir_menu`, `vantagens_hero`, `parceria_hero`, `aderir_barra`, `ligar_barra`, `diagnostico_tema`). No GA4, marquem `generate_lead` como evento-chave; as visitas a `/obrigado/` e `/parcerias/obrigado/` também servem de conversão.
   - O botão «Alterar a escolha de cookies» (`data-cookies`, na página `cookies/`) volta a mostrar o banner.
 - **Páginas legais:** `privacidade/` e `cookies/` são **rascunhos** (com `noindex` e um comentário no `<head>` com o que falta: morada e NIPC, contacto do DPO, prazos e prestadores). Depois de validadas, troquem o `robots` para `index, follow`. O Livro de Reclamações liga a `https://www.livroreclamacoes.pt/`.
-- **Idiomas (PT, EN, ES):** o seletor fica no menu e navega entre `/`, `/en/` e `/es/`. O português está no `index.html`; o `i18n.js` tem as traduções, com o texto em PT como chave. As páginas EN e ES são geradas pelo build e não se editam à mão.
-  - **Para alterar um texto:** mudem-no no `index.html` e atualizem a mesma chave no `i18n.js`. Se a chave deixar de coincidir, esse texto fica em PT nas outras línguas. `npm run build:report` lista os textos sem tradução (hoje só nomes de marcas e de produtos, distritos, CNP, emails e PT/EN/ES).
+- **Idiomas (PT, EN, ES):** o seletor fica no menu: um botão abre a lista das línguas, e cada uma é uma ligação para a mesma página em `/`, `/en/` ou `/es/` (o `servico.js` e o `index.html` acertam o endereço pela página; sem JavaScript levam à página inicial da língua). O português está no `index.html`; o `i18n.js` tem as traduções, com o texto em PT como chave. As páginas EN e ES são geradas pelo build e não se editam à mão.
+  - **Para alterar um texto:** mudem-no no `index.html` e atualizem a mesma chave no `i18n.js`. Se a chave deixar de coincidir, esse texto fica em PT nas outras línguas. `npm run build:report` lista os textos sem tradução (hoje só nomes de marcas e de produtos, distritos, CNP, emails, PT/EN/ES e os nomes das línguas).
   - O título, a descrição e o texto alternativo da imagem de partilha (`og:image:alt`) também se traduzem pelo `i18n.js`.
   - **Para acrescentar um texto:** escrevam-no em PT no `index.html` e acrescentem uma entrada no `i18n.js` com `en` e `es`.
   - Os títulos com uma parte em itálico (`<em class="s">`) são traduzidos por partes: cada lado do `<em>` tem a sua entrada.
 - **Links externos:** Farmácia Online, Portal, Nossa AI, a loja Completus®, as redes sociais e o Livro de Reclamações abrem noutro separador, com o ícone de link externo e o aviso «(abre noutro separador)» para leitores de ecrã. As páginas do próprio site (incluindo a Completus® e as Farmácias da rede, `farmacias/`) abrem no mesmo separador.
+
+## Acessibilidade
+
+A referência é a WCAG 2.2, nível AA. O que o site faz de propósito, para não se perder numa alteração:
+
+- **Movimento:** o que se mexe sozinho sem parar tem um botão de pausa (`movimento.js`): o carrossel dos parceiros e os vídeos em loop das páginas de tema, do Emprego e do cartão Emprego da página principal. Carregar num pausa todos os da página. A 404 tem o seu próprio botão (vídeo de fundo e cruz). Com `prefers-reduced-motion` nada disto se mexe e os botões não aparecem. Uma página nova com vídeos em loop tem de carregar o `movimento.js`.
+- **Língua:** as línguas são ligações, e não um `<select>` que muda de página ao escolher (com o teclado, em Windows, a primeira seta já navegava).
+- **Menu móvel:** com o menu aberto, o `<main>` e o rodapé ficam `inert`; Escape ou um toque fora fecham-no.
+- **Foco:** contorno de 3 px em tudo o que recebe foco; nos campos dos formulários, a linha de baixo passa a 3 px verde-escuro.
+- **Contraste:** o texto sobre vídeo ou imagem leva o seu próprio fundo quando sai da zona escurecida (etiquetas das figuras das páginas de tema). O verde `--emerald` não chega a 4,5:1 sobre branco: para texto usa-se o `--deep`.
+- **Alvos:** ligações e botões com 24 px de altura ou mais (rodapé e caminho de navegação incluídos).
+- **Tabelas largas** (`.doc-table`): a zona com scroll horizontal recebe foco (`tabindex="0"`) e tem nome.
+- **Nome dos botões:** quando um botão tem `aria-label`, este começa pelo texto que se vê (ex.: «Ver o vídeo…»), em cada língua.
+- **Declaração de acessibilidade:** `acessibilidade/` é um **rascunho** (`noindex`), com ligação no rodapé. Falta validar o estado de conformidade declarado, as legendas do vídeo no YouTube e o contacto, e depois trocar o `robots` para `index, follow`.
+- **Por testar:** leitores de ecrã (VoiceOver, NVDA), o banner de cookies com teclado e o mapa do Google.
 
 ## Testes
 
@@ -172,4 +189,4 @@ Lighthouse 12.6 de 23/11/2026, no site publicado no GitHub Pages:
 - Mobile: desempenho 99 (LCP 1,8 s, CLS 0), acessibilidade 97, boas práticas 100, SEO 100.
 - Desktop: desempenho 100, acessibilidade 97, boas práticas 100, SEO 100.
 - As páginas `/en/` e `/es/` geradas foram testadas localmente: sem pedidos falhados nem erros na consola, desempenho 96–98.
-- Pontos que ficam: a cache curta do GitHub Pages (ver Requisitos do servidor) e o contraste dos passos de adesão ainda não ativos (texto esbatido até o scroll chegar a cada passo).
+- Ponto que fica: a cache curta do GitHub Pages (ver Requisitos do servidor). O contraste dos passos de adesão ainda não ativos ficou resolvido em dezembro de 2026 (opacidade .8 em vez de .4: 4,5:1 ou mais).
