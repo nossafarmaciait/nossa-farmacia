@@ -1,4 +1,4 @@
-/* Páginas simples: parcerias/ (formulário da indústria), obrigado/, privacidade/ e cookies/.
+/* Páginas simples: parcerias/ (formulário da indústria), obrigado/, privacidade/, cookies/ e acessibilidade/.
    A base, o menu, a língua e o rodapé vêm de servicos/servico.css, que estas páginas carregam antes deste ficheiro. */
 
 /* topo sem imagem */
@@ -57,7 +57,7 @@
 .fstatus:empty{display:none}
 @media (max-width:560px){.fgrid{grid-template-columns:1fr}}
 
-/* texto legal (privacidade/ e cookies/) */
+/* texto legal (privacidade/, cookies/ e acessibilidade/) */
 .doc-sec{padding-top:clamp(56px,7vw,96px)}
 .doc{max-width:74ch}
 .doc h2{font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-top:clamp(36px,4vw,48px)}

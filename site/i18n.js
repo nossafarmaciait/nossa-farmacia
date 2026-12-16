@@ -659,6 +659,86 @@ window.GNF_I18N = {
   "Que cookies usa o site do Grupo Nossa Farmácia, para que servem e como aceitar ou recusar os cookies de medição.": { en: "Which cookies the Grupo Nossa Farmácia website uses, what they are for and how to accept or decline the measurement cookies.", es: "Qué cookies usa el sitio web del Grupo Nossa Farmácia, para qué sirven y cómo aceptar o rechazar las cookies de medición." },
   "Política de cookies | Grupo Nossa Farmácia": { en: "Cookie policy | Grupo Nossa Farmácia", es: "Política de cookies | Grupo Nossa Farmácia" },
   "15.000": { en: "15,000", es: "15\u00a0000" },
+
+  /* ---------- Declara\u00e7\u00e3o de acessibilidade (acessibilidade/) ---------- */
+  "Acessibilidade": { en: "Accessibility", es: "Accesibilidad" },
+  "Declara\u00e7\u00e3o de acessibilidade | Grupo Nossa Farm\u00e1cia": { en: "Accessibility statement | Grupo Nossa Farm\u00e1cia", es: "Declaraci\u00f3n de accesibilidad | Grupo Nossa Farm\u00e1cia" },
+  "O que o Grupo Nossa Farm\u00e1cia faz para que este site possa ser usado por todas as pessoas, o que ainda falta e como reportar um problema de acessibilidade.": {
+    en: "What Grupo Nossa Farm\u00e1cia does so that everyone can use this website, what is still missing and how to report an accessibility problem.",
+    es: "Lo que hace el Grupo Nossa Farm\u00e1cia para que todas las personas puedan usar este sitio, lo que a\u00fan falta y c\u00f3mo comunicar un problema de accesibilidad."
+  },
+  "Declara\u00e7\u00e3o de": { en: "Accessibility", es: "Declaraci\u00f3n de" },
+  "acessibilidade.": { en: "statement.", es: "accesibilidad." },
+  "O que fazemos para que este site possa ser usado por todas as pessoas, e o que ainda falta.": {
+    en: "What we do so that everyone can use this website, and what is still missing.",
+    es: "Lo que hacemos para que todas las personas puedan usar este sitio, y lo que a\u00fan falta."
+  },
+  "O nosso compromisso": { en: "Our commitment", es: "Nuestro compromiso" },
+  "O Grupo Nossa Farm\u00e1cia quer que este site possa ser usado por todas as pessoas, incluindo quem usa um leitor de ecr\u00e3, navega s\u00f3 com o teclado, amplia o texto ou prefere menos movimento no ecr\u00e3.": {
+    en: "Grupo Nossa Farm\u00e1cia wants everyone to be able to use this website, including people who use a screen reader, navigate with the keyboard only, enlarge the text or prefer less motion on screen.",
+    es: "El Grupo Nossa Farm\u00e1cia quiere que todas las personas puedan usar este sitio, incluidas las que usan un lector de pantalla, navegan solo con el teclado, ampl\u00edan el texto o prefieren menos movimiento en la pantalla."
+  },
+  "A refer\u00eancia que seguimos s\u00e3o as Diretrizes de Acessibilidade para Conte\u00fado Web (WCAG) 2.2, n\u00edvel AA.": {
+    en: "The standard we follow is the Web Content Accessibility Guidelines (WCAG) 2.2, level AA.",
+    es: "La referencia que seguimos son las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA."
+  },
+  "Estado de conformidade": { en: "Conformance status", es: "Estado de conformidad" },
+  "Este site est\u00e1 parcialmente conforme com as WCAG 2.2, n\u00edvel AA: cumpre a maior parte dos crit\u00e9rios, com as limita\u00e7\u00f5es indicadas abaixo.": {
+    en: "This website is partially conformant with WCAG 2.2, level AA: it meets most of the criteria, with the limitations listed below.",
+    es: "Este sitio es parcialmente conforme con las WCAG 2.2, nivel AA: cumple la mayor parte de los criterios, con las limitaciones indicadas a continuaci\u00f3n."
+  },
+  "O que j\u00e1 fazemos": { en: "What we already do", es: "Lo que ya hacemos" },
+  "Todas as p\u00e1ginas se usam s\u00f3 com o teclado, com o foco sempre vis\u00edvel e uma liga\u00e7\u00e3o para saltar para o conte\u00fado.": {
+    en: "Every page can be used with the keyboard alone, with focus always visible and a link to skip to the content.",
+    es: "Todas las p\u00e1ginas se pueden usar solo con el teclado, con el foco siempre visible y un enlace para saltar al contenido."
+  },
+  "As imagens t\u00eam texto alternativo, os t\u00edtulos seguem uma ordem e os formul\u00e1rios t\u00eam etiquetas e mensagens de erro ligadas a cada campo.": {
+    en: "Images have alternative text, headings follow an order, and forms have labels and error messages linked to each field.",
+    es: "Las im\u00e1genes tienen texto alternativo, los t\u00edtulos siguen un orden y los formularios tienen etiquetas y mensajes de error vinculados a cada campo."
+  },
+  "O texto tem contraste suficiente e l\u00ea-se num ecr\u00e3 estreito ou ampliado sem scroll horizontal.": {
+    en: "Text has sufficient contrast and can be read on a narrow or zoomed screen without horizontal scrolling.",
+    es: "El texto tiene contraste suficiente y se lee en una pantalla estrecha o ampliada sin desplazamiento horizontal."
+  },
+  "Os v\u00eddeos e as anima\u00e7\u00f5es podem ser pausados, e n\u00e3o arrancam se tiver a op\u00e7\u00e3o \u00abreduzir movimento\u00bb ligada no seu dispositivo.": {
+    en: "Videos and animations can be paused, and they do not start if \u201creduce motion\u201d is turned on in your device.",
+    es: "Los v\u00eddeos y las animaciones se pueden pausar, y no se inician si tiene activada la opci\u00f3n \u00abreducir movimiento\u00bb en su dispositivo."
+  },
+  "O site existe em portugu\u00eas, ingl\u00eas e espanhol, e cada p\u00e1gina identifica a l\u00edngua em que est\u00e1 escrita.": {
+    en: "The website is available in Portuguese, English and Spanish, and each page identifies the language it is written in.",
+    es: "El sitio est\u00e1 disponible en portugu\u00e9s, ingl\u00e9s y espa\u00f1ol, y cada p\u00e1gina identifica el idioma en el que est\u00e1 escrita."
+  },
+  "O que ainda falta": { en: "What is still missing", es: "Lo que a\u00fan falta" },
+  "Mapa das farm\u00e1cias:": { en: "Pharmacy map:", es: "Mapa de las farmacias:" },
+  "o mapa \u00e9 do Google Maps e pode ser dif\u00edcil de usar com um leitor de ecr\u00e3 ou com o teclado. A lista ao lado do mapa tem as mesmas farm\u00e1cias e os mesmos contactos.": {
+    en: "the map comes from Google Maps and can be hard to use with a screen reader or the keyboard. The list next to the map has the same pharmacies and the same contact details.",
+    es: "el mapa es de Google Maps y puede ser dif\u00edcil de usar con un lector de pantalla o con el teclado. La lista junto al mapa tiene las mismas farmacias y los mismos contactos."
+  },
+  "V\u00eddeo institucional:": { en: "Corporate video:", es: "V\u00eddeo institucional:" },
+  "\u00e9 reproduzido pelo YouTube, e as legendas dependem das que l\u00e1 estiverem dispon\u00edveis.": {
+    en: "it is played by YouTube, and captions depend on those available there.",
+    es: "lo reproduce YouTube, y los subt\u00edtulos dependen de los que est\u00e9n disponibles all\u00ed."
+  },
+  "Leitores de ecr\u00e3:": { en: "Screen readers:", es: "Lectores de pantalla:" },
+  "ainda n\u00e3o test\u00e1mos o site com pessoas que usam tecnologias de apoio.": {
+    en: "we have not yet tested the website with people who use assistive technologies.",
+    es: "todav\u00eda no hemos probado el sitio con personas que usan tecnolog\u00edas de apoyo."
+  },
+  "Como avali\u00e1mos": { en: "How we assessed it", es: "C\u00f3mo lo evaluamos" },
+  "Fizemos uma avalia\u00e7\u00e3o interna em dezembro de 2026, em todas as p\u00e1ginas e nas tr\u00eas l\u00ednguas: verifica\u00e7\u00e3o autom\u00e1tica com o axe-core, medi\u00e7\u00e3o do contraste do texto e testes manuais com o teclado, em ecr\u00e3 de computador e de telem\u00f3vel.": {
+    en: "We carried out an internal assessment in December 2026, on every page and in all three languages: automated checks with axe-core, text contrast measurement and manual keyboard testing, on desktop and mobile screens.",
+    es: "Hicimos una evaluaci\u00f3n interna en diciembre de 2026, en todas las p\u00e1ginas y en los tres idiomas: comprobaci\u00f3n autom\u00e1tica con axe-core, medici\u00f3n del contraste del texto y pruebas manuales con el teclado, en pantalla de ordenador y de m\u00f3vil."
+  },
+  "Encontrou um problema?": { en: "Found a problem?", es: "\u00bfHa encontrado un problema?" },
+  "Se alguma parte do site n\u00e3o funcionar consigo, ou se precisar da informa\u00e7\u00e3o noutro formato, escreva para": {
+    en: "If any part of the website does not work for you, or if you need the information in another format, write to",
+    es: "Si alguna parte del sitio no le funciona, o si necesita la informaci\u00f3n en otro formato, escriba a"
+  },
+  "ou ligue para o": { en: "or call", es: "o llame al" },
+  ". Diga-nos a p\u00e1gina e o que aconteceu, para o corrigirmos.": {
+    en: ". Tell us the page and what happened, so we can fix it.",
+    es: ". D\u00edganos la p\u00e1gina y lo que ocurri\u00f3, para corregirlo."
+  },
   /* ---------- Completus (gerado por scripts/completus/gerar.mjs a partir de produtos.json: não editar à mão) ---------- */
   "Completus®, a marca própria do Grupo Nossa Farmácia: suplementos alimentares para a imunidade, o sono, as articulações, o intestino e muito mais. Conheça a gama.": { en: "Completus®, Grupo Nossa Farmácia’s own brand: food supplements for immunity, sleep, joints, gut health and more. Discover the range.", es: "Completus®, la marca propia del Grupo Nossa Farmácia: complementos alimenticios para la inmunidad, el sueño, las articulaciones, el intestino y mucho más. Conozca la gama." },
   "a marca própria do Grupo.": { en: "the Group’s own brand.", es: "la marca propia del Grupo." },
