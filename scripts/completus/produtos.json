@@ -1,5 +1,5 @@
 {
-  "_leia-me": "Produtos da página Completus (site/completus/). Depois de alterar, correr: npm run completus. Cada texto tem pt, en e es; o gerador escreve as páginas PT e as traduções no i18n.js. Fonte: folha «Descrição de produtos_2026» do Marketing (dezembro de 2026), com as gralhas evidentes corrigidas; os resumos dos cartões são do site. Um produto sem \"comprar\" não está à venda na Farmácia Online: o botão leva à gama Completus da loja. Imagens: assets/3D_<produto>/ (ver scripts/completus/imagens.py).",
+  "_leia-me": "Produtos da página Completus (site/completus/). Depois de alterar, correr: npm run completus. Cada texto tem pt, en e es; o gerador escreve as páginas PT e as traduções no i18n.js. Fonte: folha «Descrição de produtos_2026» do Marketing (dezembro de 2026), com as gralhas evidentes corrigidas; os resumos dos cartões são do site. Um produto sem \"comprar\" não está à venda na Farmácia Online: o botão leva à gama Completus da loja. Imagens: assets/3D_<produto>/, ou assets/Loja_<produto>/ nos produtos sem render 3D (ver scripts/completus/imagens.py).",
   "produtos": [
     {
       "slug": "articulacoes",
@@ -134,6 +134,69 @@
         { "pt": "Não recomendado em pessoas que sofram de hipertensão, hipocalemia, doença renal, cardiovascular ou hepática.", "en": "Not recommended for people with hypertension, hypokalaemia, or kidney, cardiovascular or liver disease.", "es": "No recomendado en personas con hipertensión, hipopotasemia o enfermedad renal, cardiovascular o hepática." },
         { "pt": "Deve ter especial atenção e informar o seu profissional de saúde em caso de associação deste produto a anticoagulantes ou antiagregantes plaquetários.", "en": "Take particular care and tell your healthcare professional if you take this product with anticoagulants or antiplatelet agents.", "es": "Preste especial atención e informe a su profesional sanitario si asocia este producto a anticoagulantes o antiagregantes plaquetarios." },
         { "pt": "Não recomendado em idade inferior a 18 anos.", "en": "Not recommended for under-18s.", "es": "No recomendado en menores de 18 años." }
+      ]
+    },
+    {
+      "slug": "detox-burn",
+      "nome": "Completus Detox Burn",
+      "cnp": "6621227",
+      "comprar": "https://www.nossafarmacia.pt/detox-burn-sol-oral-ananas-500ml/p",
+      "imagens": { "angulos": 0 },
+      "embalagem": { "pt": "500 ml", "en": "500 ml", "es": "500 ml" },
+      "resumo": { "pt": "Para a retenção de líquidos e a gordura acumulada.", "en": "For fluid retention and accumulated fat.", "es": "Para la retención de líquidos y la grasa acumulada." },
+      "descricao": [
+        { "pt": "Indicado para o excesso de retenção de líquidos e os depósitos de gordura acumulados. Apresenta propriedades antioxidantes e diuréticas e promove a perda de peso.",
+          "en": "For excess fluid retention and accumulated fat deposits. It has antioxidant and diuretic properties and promotes weight loss.",
+          "es": "Indicado para el exceso de retención de líquidos y los depósitos de grasa acumulados. Presenta propiedades antioxidantes y diuréticas y favorece la pérdida de peso." },
+        { "pt": "Sabor a ananás.",
+          "en": "Pineapple flavour.",
+          "es": "Sabor a piña." }
+      ],
+      "composicao": { "pt": "Água purificada; agente de volume: xarope de sorbitol; L-carnitina 900 mg; Orthosiphon stamineus, chá de Java 300 mg (folhas); Centella asiatica, centelha asiática 300 mg (partes aéreas); Garcinia cambogia, garcínia 200 mg (fruto); Curcuma longa, açafrão-da-índia 200 mg (rizoma); regulador de acidez: ácido cítrico; Carica papaya, papaia 100 mg (sumo concentrado do fruto); Coffea arabica, café verde 100 mg (sementes); bromelaína; aromas; conservantes: sorbato de potássio, benzoato de sódio; corante: caramelo sulfítico de amónia; edulcorante: sucralose. Quantidades por dose diária (20 ml).",
+        "en": "Purified water; bulking agent: sorbitol syrup; L-carnitine 900 mg; Orthosiphon stamineus, Java tea 300 mg (leaves); Centella asiatica, gotu kola 300 mg (aerial parts); Garcinia cambogia, garcinia 200 mg (fruit); Curcuma longa, turmeric 200 mg (rhizome); acidity regulator: citric acid; Carica papaya, papaya 100 mg (concentrated fruit juice); Coffea arabica, green coffee 100 mg (seeds); bromelain; flavourings; preservatives: potassium sorbate, sodium benzoate; colour: ammonia sulphite caramel; sweetener: sucralose. Amounts per daily dose (20 ml).",
+        "es": "Agua purificada; agente de carga: jarabe de sorbitol; L-carnitina 900 mg; Orthosiphon stamineus, té de Java 300 mg (hojas); Centella asiatica, centella asiática 300 mg (partes aéreas); Garcinia cambogia, garcinia 200 mg (fruto); Curcuma longa, cúrcuma 200 mg (rizoma); corrector de acidez: ácido cítrico; Carica papaya, papaya 100 mg (zumo concentrado del fruto); Coffea arabica, café verde 100 mg (semillas); bromelaína; aromas; conservantes: sorbato potásico, benzoato sódico; colorante: caramelo de sulfito amónico; edulcorante: sucralosa. Cantidades por dosis diaria (20 ml)." },
+      "modo": [
+        { "pt": "Adultos: dissolver 20 ml em 1 litro de água e beber ao longo do dia.", "en": "Adults: dissolve 20 ml in 1 litre of water and drink throughout the day.", "es": "Adultos: disolver 20 ml en 1 litro de agua y beber a lo largo del día." }
+      ],
+      "precaucoes": [
+        { "pt": "Não indicado em caso de gravidez ou amamentação.", "en": "Not suitable during pregnancy or breastfeeding.", "es": "No indicado en caso de embarazo o lactancia." },
+        { "pt": "Não recomendado a crianças e adolescentes com idade inferior a 18 anos.", "en": "Not recommended for children and adolescents under 18.", "es": "No recomendado para niños y adolescentes menores de 18 años." },
+        { "pt": "Não recomendado em caso de hipersensibilidade a plantas das famílias Asteraceae (Compositae) e Apiaceae (Umbelliferae).", "en": "Not recommended in case of hypersensitivity to plants of the Asteraceae (Compositae) and Apiaceae (Umbelliferae) families.", "es": "No recomendado en caso de hipersensibilidad a plantas de las familias Asteraceae (Compositae) y Apiaceae (Umbelliferae)." },
+        { "pt": "Não recomendado no caso de problemas hepáticos ou biliares.", "en": "Not recommended in case of liver or biliary problems.", "es": "No recomendado en caso de problemas hepáticos o biliares." },
+        { "pt": "Não recomendado no caso de hipersensibilidade e alergia a qualquer um dos constituintes da formulação.", "en": "Not recommended in case of hypersensitivity or allergy to any of the ingredients.", "es": "No recomendado en caso de hipersensibilidad o alergia a cualquiera de los componentes de la fórmula." },
+        { "pt": "No caso de toma de medicamentos anticoagulantes, consulte o seu médico antes da toma deste suplemento.", "en": "If you are taking anticoagulant medicines, consult your doctor before taking this supplement.", "es": "Si toma medicamentos anticoagulantes, consulte a su médico antes de tomar este complemento." },
+        { "pt": "Depois de aberto, consumir no prazo de 1 mês.", "en": "Once opened, use within 1 month.", "es": "Una vez abierto, consumir en el plazo de 1 mes." }
+      ]
+    },
+    {
+      "slug": "detox-depur",
+      "nome": "Completus Detox Depur",
+      "cnp": "6618777",
+      "comprar": "https://www.nossafarmacia.pt/detox-depur-sol-oral-frutos-vermelhos-500ml/p",
+      "imagens": { "angulos": 0 },
+      "embalagem": { "pt": "500 ml", "en": "500 ml", "es": "500 ml" },
+      "resumo": { "pt": "Ação diurética e drenante.", "en": "Diuretic and draining action.", "es": "Acción diurética y drenante." },
+      "descricao": [
+        { "pt": "Ação diurética e drenante, que promove a redução de volume e a diminuição do peso. Melhora a função digestiva e promove a eliminação de líquidos em excesso.",
+          "en": "Diuretic and draining action that promotes volume reduction and weight loss. It improves digestive function and promotes the elimination of excess fluids.",
+          "es": "Acción diurética y drenante, que favorece la reducción de volumen y la disminución del peso. Mejora la función digestiva y favorece la eliminación del exceso de líquidos." },
+        { "pt": "Sabor a frutos vermelhos.",
+          "en": "Red berry flavour.",
+          "es": "Sabor a frutos rojos." }
+      ],
+      "composicao": { "pt": "Água purificada; agente de volume: xarope de sorbitol; Silybum marianum, cardo-mariano 450 mg (fruto); Equisetum arvense, cavalinha 300 mg (partes aéreas); Fumaria officinalis, fumária 200 mg (partes aéreas); extrato seco concentrado de Cynara scolymus, alcachofra 175 mg (folha); aromas; Chlorella vulgaris, clorela 125 mg; cloreto de colina 82,5 mg; extrato seco concentrado de Aesculus hippocastanum, castanha-da-índia 50 mg (semente); conservantes: sorbato de potássio, benzoato de sódio; regulador de acidez: ácido cítrico; corante: carmina; edulcorante: sucralose. Quantidades por dose diária (20 ml).",
+        "en": "Purified water; bulking agent: sorbitol syrup; Silybum marianum, milk thistle 450 mg (fruit); Equisetum arvense, horsetail 300 mg (aerial parts); Fumaria officinalis, fumitory 200 mg (aerial parts); concentrated dry extract of Cynara scolymus, artichoke 175 mg (leaf); flavourings; Chlorella vulgaris, chlorella 125 mg; choline chloride 82.5 mg; concentrated dry extract of Aesculus hippocastanum, horse chestnut 50 mg (seed); preservatives: potassium sorbate, sodium benzoate; acidity regulator: citric acid; colour: carmine; sweetener: sucralose. Amounts per daily dose (20 ml).",
+        "es": "Agua purificada; agente de carga: jarabe de sorbitol; Silybum marianum, cardo mariano 450 mg (fruto); Equisetum arvense, cola de caballo 300 mg (partes aéreas); Fumaria officinalis, fumaria 200 mg (partes aéreas); extracto seco concentrado de Cynara scolymus, alcachofa 175 mg (hoja); aromas; Chlorella vulgaris, clorela 125 mg; cloruro de colina 82,5 mg; extracto seco concentrado de Aesculus hippocastanum, castaño de Indias 50 mg (semilla); conservantes: sorbato potásico, benzoato sódico; corrector de acidez: ácido cítrico; colorante: carmín; edulcorante: sucralosa. Cantidades por dosis diaria (20 ml)." },
+      "modo": [
+        { "pt": "Adultos: dissolver 20 ml em 1 litro de água e beber ao longo do dia.", "en": "Adults: dissolve 20 ml in 1 litre of water and drink throughout the day.", "es": "Adultos: disolver 20 ml en 1 litro de agua y beber a lo largo del día." }
+      ],
+      "precaucoes": [
+        { "pt": "Não indicado em caso de gravidez ou amamentação.", "en": "Not suitable during pregnancy or breastfeeding.", "es": "No indicado en caso de embarazo o lactancia." },
+        { "pt": "Não recomendado a crianças e adolescentes com idade inferior a 18 anos.", "en": "Not recommended for children and adolescents under 18.", "es": "No recomendado para niños y adolescentes menores de 18 años." },
+        { "pt": "Não recomendado em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Not recommended in case of hypersensitivity to plants of the Asteraceae (Compositae) family.", "es": "No recomendado en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
+        { "pt": "Não recomendado no caso de problemas hepáticos ou biliares.", "en": "Not recommended in case of liver or biliary problems.", "es": "No recomendado en caso de problemas hepáticos o biliares." },
+        { "pt": "Não recomendado no caso de hipersensibilidade e alergia a qualquer um dos constituintes da formulação.", "en": "Not recommended in case of hypersensitivity or allergy to any of the ingredients.", "es": "No recomendado en caso de hipersensibilidad o alergia a cualquiera de los componentes de la fórmula." },
+        { "pt": "Depois de aberto, consumir no prazo de 1 mês.", "en": "Once opened, use within 1 month.", "es": "Una vez abierto, consumir en el plazo de 1 mes." }
       ]
     },
     {

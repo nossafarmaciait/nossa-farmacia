@@ -42,7 +42,7 @@ const T = {
   leadGama: ['Escolha um produto para ver o que contém, como se toma e a embalagem de todos os ângulos.',
     'Choose a product to see what it contains, how to take it and the pack from every angle.',
     'Elija un producto para ver qué contiene, cómo se toma y el envase desde todos los ángulos.'],
-  altGama: ['As 12 embalagens da gama Completus®, lado a lado.', 'The 12 packs of the Completus® range, side by side.', 'Los 12 envases de la gama Completus®, uno al lado del otro.'],
+  altGama: ['Embalagens da gama Completus®, lado a lado.', 'Packs from the Completus® range, side by side.', 'Envases de la gama Completus®, uno al lado del otro.'],
   verProduto: ['Ver produto', 'View product', 'Ver producto'],
   ctaA: ['Disponível nas farmácias', 'Available in the Group’s', 'Disponible en las farmacias'],
   ctaB: ['do Grupo.', 'pharmacies.', 'del Grupo.'],
