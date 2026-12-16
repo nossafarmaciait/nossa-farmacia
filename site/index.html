@@ -438,7 +438,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .ad-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 6%,#000 20%,#000 80%,rgba(0,0,0,.35) 94%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 5%,#000 17%,#000 83%,rgba(0,0,0,.35) 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 6%,#000 20%,#000 80%,rgba(0,0,0,.35) 94%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 5%,#000 17%,#000 83%,rgba(0,0,0,.35) 95%,transparent 100%);mask-composite:intersect}
 .adesao .timeline{margin:0;max-width:none;padding-block:4vh 18vh}
 .adesao .timeline::before,.adesao .timeline .fill{left:35px}
-.adesao .step{grid-template-columns:72px 1fr;gap:28px;align-items:start;min-height:clamp(220px,40vh,420px);padding-block:0;opacity:.4;transition:opacity .45s var(--ease)}
+.adesao .step{grid-template-columns:72px 1fr;gap:28px;align-items:start;min-height:clamp(220px,40vh,420px);padding-block:0;opacity:.8;transition:opacity .45s var(--ease)} /* .8: o passo ainda não ativo mantém 4,5:1 */
 .adesao .step.on{opacity:1}
 .adesao .step .sq,.adesao .step:nth-child(odd of .step) .sq{grid-column:1;grid-row:1;justify-self:start;margin:0}
 .adesao .step .txt,.adesao .step:nth-child(odd of .step) .txt{grid-column:2;grid-row:1;text-align:left;padding:14px 0 0}
@@ -469,11 +469,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .field{display:flex;flex-direction:column}
 .field.full{grid-column:1/-1}
 .field label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-2);padding-top:14px}
-.field label b{color:var(--emerald)}
+.field label b{color:var(--deep)}
 .field input:not([type="checkbox"]),.field textarea,.field select{width:100%;border:0;border-bottom:1px solid rgba(14,30,26,.18);background:transparent;padding:12px 0 12px;font-size:17px;border-radius:0;transition:border-color .2s}
 .field textarea{min-height:104px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#66756F}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--deep);box-shadow:0 1px 0 var(--deep)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--deep);box-shadow:0 2px 0 var(--deep)}
 .field input:focus-visible,.field textarea:focus-visible{outline:none}
 .field .err{font-size:13.5px;color:#B3261E;min-height:20px;padding-top:4px}
 .field.invalid input,.field.invalid textarea,.field.invalid select{border-bottom-color:#B3261E}
@@ -481,9 +481,9 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .field select option{color:var(--ink)}
 /* consentimento */
 .field > label.check{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink-2);padding-top:0}
-.check{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--ink-2);cursor:pointer}
-.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid rgba(14,30,26,.3);border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
-.check input::after{content:"";width:11px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--ink-2);cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid rgba(14,30,26,.3);border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.check input::after{content:"";width:12px;height:7px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg);opacity:0}
 .check input:checked{background:var(--deep);border-color:var(--deep)}
 .check input:checked::after{opacity:1}
 .check input:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
@@ -559,6 +559,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .footer .f-hl{color:var(--mint);font-weight:600}
 .f-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .f-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.f-legal a,.f-bottom > a{display:inline-flex;align-items:center;min-height:24px}
 .footer .f-legal a{color:var(--on-dark-2)}
 .footer .f-legal a:hover{color:#fff}
 .f-bottom{margin-top:clamp(48px,6vw,72px);padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
@@ -770,7 +771,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <p class="lead rv" style="--d:.08s">De farmácias para farmácias. Veja como trabalha a equipa que acompanha mais de 400 farmácias, no continente e nas ilhas.</p>
     </div>
     <div class="film rv" style="--d:.1s" data-yt="1x9cvfmSB90">
-      <button type="button" aria-label="Reproduzir o vídeo institucional do Grupo Nossa Farmácia (YouTube)">
+      <button type="button" aria-label="Ver o vídeo institucional do Grupo Nossa Farmácia (YouTube)">
         <picture><source type="image/webp" srcset="https://i.ytimg.com/vi_webp/1x9cvfmSB90/maxresdefault.webp"><img src="https://i.ytimg.com/vi/1x9cvfmSB90/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
         <span class="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Ver o vídeo</span>
       </button>
