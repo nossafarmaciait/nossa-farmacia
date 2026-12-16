@@ -52,9 +52,16 @@ a{color:inherit}
   linear-gradient(90deg,rgba(6,26,21,.92) 0%,rgba(6,26,21,.78) 30%,rgba(6,26,21,.2) 62%,rgba(6,26,21,0) 78%),
   linear-gradient(0deg,rgba(6,26,21,.6) 0%,rgba(6,26,21,0) 35%)}
 
-.top{padding:clamp(20px,3vw,32px) var(--gutter)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(20px,3vw,32px) var(--gutter)}
 .top a{display:inline-flex}
 .top img{width:187px;height:auto}
+/* pausa o vídeo de fundo e a cruz (só aparece quando há movimento: ver o script) */
+.pause{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,26,21,.66);color:#fff;cursor:pointer;transition:background-color .2s}
+.pause[hidden]{display:none}
+.pause:hover{background:rgba(6,26,21,.86)}
+.pause svg{width:20px;height:20px;fill:currentColor}
+.pause .i-play,.motion-paused .pause .i-pause{display:none}
+.motion-paused .pause .i-play{display:block}
 
 main{min-height:calc(100svh - 96px);display:flex;align-items:center;padding:0 var(--gutter) clamp(48px,8vh,96px)}
 .copy{width:100%;min-width:0;max-width:640px}
@@ -64,6 +71,7 @@ main{min-height:calc(100svh - 96px);display:flex;align-items:center;padding:0 va
 .code .mark{width:.78em;height:.78em;margin:0 .04em;flex:none;filter:drop-shadow(0 0 28px rgba(107,191,163,.35))}
 .code .mark g{transform-origin:500px 500px;animation:turn 3.2s var(--ease) infinite}
 @keyframes turn{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(90deg)}}
+.motion-paused .code .mark g{animation-play-state:paused}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 h1{margin-top:clamp(24px,3vw,36px);font-size:clamp(36px,4.8vw,62px);line-height:1.02;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
@@ -78,7 +86,7 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;f
 .more{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .more a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);font-size:15px;font-weight:500;text-decoration:none;transition:border-color .2s,background-color .2s}
 .more a:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
-a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 
 /* entrada */
 .copy>*{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0) * .09s + .1s)}
@@ -106,6 +114,7 @@ a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 
 <header class="top">
   <a href="./" data-home aria-label="Grupo Nossa Farmácia — página inicial"><img src="img/logo/gnf-logo_branco.svg" alt="Grupo Nossa Farmácia" width="187" height="36"></a>
+  <button class="pause" type="button" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 </header>
 
 <main>
@@ -161,13 +170,29 @@ a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
     document.querySelectorAll('[data-sec]').forEach(a => { a.href = lang + '/#' + a.dataset.sec; });
   }
 
-  /* vídeo: só depois do load e sem prefers-reduced-motion; até lá fica o poster */
-  const v = document.querySelector('.stage video');
+  /* movimento (o vídeo de fundo e a cruz que roda): só sem prefers-reduced-motion, e com um botão para o pausar (WCAG 2.2.2) */
+  const v = document.querySelector('.stage video'), pauseBtn = document.querySelector('.pause');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !v) return;
+  const MOTION = {
+    pt: { pause: 'Pausar animações', resume: 'Retomar animações' },
+    en: { pause: 'Pause animations', resume: 'Resume animations' },
+    es: { pause: 'Pausar animaciones', resume: 'Reanudar animaciones' },
+  };
+  const labels = MOTION[lang] || MOTION.pt;
+  let paused = false;
+  const apply = () => {
+    document.documentElement.classList.toggle('motion-paused', paused);
+    const label = paused ? labels.resume : labels.pause;
+    pauseBtn.setAttribute('aria-label', label); pauseBtn.title = label;
+    if (paused) v.pause(); else if (v.currentSrc) v.play().catch(() => {});
+  };
+  pauseBtn.addEventListener('click', () => { paused = !paused; apply(); });
+  pauseBtn.hidden = false; apply();
+  // o vídeo só carrega depois do load; até lá fica o poster
   addEventListener('load', () => {
     v.innerHTML = `<source src="${v.dataset.src}.webm" type="video/webm"><source src="${v.dataset.src}.mp4" type="video/mp4">`;
     v.addEventListener('playing', () => v.classList.add('on'), { once: true });
-    v.load(); v.play().catch(() => {});
+    v.load(); if (!paused) v.play().catch(() => {});
   });
 })();
 </script>
