@@ -121,7 +121,11 @@ function setMeta(doc, lang, t, page = '') {
   $('meta[property="og:locale"]').content = L.og;
   const alts = [...doc.querySelectorAll('meta[property="og:locale:alternate"]')];
   Object.entries(LANGS).filter(([k]) => k !== lang).forEach(([, o], i) => { if (alts[i]) alts[i].content = o.og; });
-  for (const o of doc.querySelectorAll('#lang option')) o.selected = o.value === lang;
+  // seletor de língua: o botão mostra a língua desta página e a ligação dela fica marcada como a atual
+  $('.lang-now').textContent = lang.toUpperCase();
+  for (const link of doc.querySelectorAll('a[data-lang]')) {
+    if (link.dataset.lang === lang) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+  }
 
   const ld = $('script[type="application/ld+json"]');
   const data = JSON.parse(ld.textContent);
@@ -151,10 +155,10 @@ await fs.cp(SRC, OUT, { recursive: true, filter: s => !s.endsWith('.DS_Store') }
 /* páginas: a principal (''), as dos temas de serviços (site/servicos/<tema>/index.html → 'servicos/<tema>/'),
    o emprego e a Completus (a página da secção, emprego/ e completus/, e uma pasta por vaga ou produto),
    o mapa das farmácias (farmacias/), as parcerias (parcerias/ e parcerias/obrigado/), o agradecimento do pedido
-   de reunião (obrigado/) e as páginas legais (privacidade/ e cookies/) */
+   de reunião (obrigado/) e as páginas legais (privacidade/, cookies/ e acessibilidade/) */
 const exists = p => fs.access(path.join(SRC, p)).then(() => true, () => false);
 const PAGES = [''];
-for (const dir of ['servicos', 'emprego', 'completus', 'farmacias', 'parcerias', 'obrigado', 'privacidade', 'cookies']) {
+for (const dir of ['servicos', 'emprego', 'completus', 'farmacias', 'parcerias', 'obrigado', 'privacidade', 'cookies', 'acessibilidade']) {
   if (await exists(`${dir}/index.html`)) PAGES.push(`${dir}/`);
   for (const d of await fs.readdir(path.join(SRC, dir), { withFileTypes: true }).catch(() => [])) {
     if (d.isDirectory() && await exists(`${dir}/${d.name}/index.html`)) PAGES.push(`${dir}/${d.name}/`);

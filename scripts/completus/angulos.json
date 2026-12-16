@@ -1,5 +1,5 @@
 {
- "_leia-me": "Imagens da Completus a partir de assets/3D_<produto>/. capa: imagem do cartão (a frente da embalagem; Frente_Pack* quando existe). angulos: as vistas pela ordem em que a embalagem roda (frente, frente+lateral direita, lateral+verso, verso+lateral, lateral+frente); vazio = só a capa. Correr: python3 scripts/completus/imagens.py recorte: a embalagem sem fundo (PNG transparente) para a composição da gama no topo da página: o nome de um ficheiro da pasta, ou um caminho a partir da raiz do repositório (os recortes feitos no Higgsfield, com o Image Background Remover, estão em higgsfield/completus/recortes/).",
+ "_leia-me": "Imagens da Completus a partir de assets/3D_<produto>/ (ou assets/Loja_<produto>/ nos produtos sem render 3D, cujos originais são feitos por scripts/completus/foto_loja.py a partir da fotografia da Farmácia Online). capa: imagem do cartão (a frente da embalagem; Frente_Pack* quando existe). angulos: as vistas pela ordem em que a embalagem roda (frente, frente+lateral direita, lateral+verso, verso+lateral, lateral+frente); vazio = só a capa. Correr: python3 scripts/completus/imagens.py recorte: a embalagem sem fundo (PNG transparente) para a composição da gama no topo da página: o nome de um ficheiro da pasta, ou um caminho a partir da raiz do repositório (os recortes feitos no Higgsfield, com o Image Background Remover, estão em higgsfield/completus/recortes/).",
  "articulacoes": {
   "pasta": "3D_Articulações",
   "capa": "Frente_Pack Articulacoes.png",
@@ -43,6 +43,18 @@
    "Verso_Lateral1_Pack_Conforto Urinario.png"
   ],
   "recorte": "higgsfield/completus/recortes/conforto-urinario.png"
+ },
+ "detox-burn": {
+  "pasta": "Loja_Detox_Burn",
+  "capa": "estudio.png",
+  "angulos": [],
+  "recorte": "recorte.png"
+ },
+ "detox-depur": {
+  "pasta": "Loja_Detox_Depur",
+  "capa": "estudio.png",
+  "angulos": [],
+  "recorte": "recorte.png"
  },
  "imunidade": {
   "pasta": "3D_Imunidade",

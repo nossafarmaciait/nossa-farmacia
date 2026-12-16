@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Venda Online e Entregas para Farmácias | Grupo Nossa Farmácia</title>
-<meta name="description" content="Venda online, entregas ao domicílio e inteligência artificial ao balcão. Ferramentas que reforçam a farmácia, em vez de a substituir.">
+<meta name="description" content="Venda online e entregas ao domicílio. Ferramentas que reforçam a farmácia, em vez de a substituir.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <!-- Página de tema: o texto PT está aqui; as versões /en/ e /es/ são geradas no build a partir do i18n.js. -->
 <link rel="canonical" href="https://grupo.nossafarmacia.pt/servicos/canais-digitais/">
@@ -24,7 +24,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:url" content="https://grupo.nossafarmacia.pt/servicos/canais-digitais/">
 <meta property="og:title" content="Venda Online e Entregas para Farmácias | Grupo Nossa Farmácia">
-<meta property="og:description" content="Venda online, entregas ao domicílio e inteligência artificial ao balcão. Ferramentas que reforçam a farmácia, em vez de a substituir.">
+<meta property="og:description" content="Venda online e entregas ao domicílio. Ferramentas que reforçam a farmácia, em vez de a substituir.">
 <meta property="og:image" content="https://grupo.nossafarmacia.pt/media/og-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
       "url": "https://grupo.nossafarmacia.pt/servicos/canais-digitais/",
       "name": "Venda Online e Entregas para Farmácias | Grupo Nossa Farmácia",
       "inLanguage": "pt-PT",
-      "description": "Venda online, entregas ao domicílio e inteligência artificial ao balcão. Ferramentas que reforçam a farmácia, em vez de a substituir.",
+      "description": "Venda online e entregas ao domicílio. Ferramentas que reforçam a farmácia, em vez de a substituir.",
       "isPartOf": {
         "@id": "https://grupo.nossafarmacia.pt/#site"
       },
@@ -60,7 +60,7 @@
       "@type": "Service",
       "@id": "https://grupo.nossafarmacia.pt/servicos/canais-digitais/#servico",
       "name": "Canais digitais",
-      "description": "Venda online, entregas ao domicílio e inteligência artificial ao balcão. Ferramentas que reforçam a farmácia, em vez de a substituir.",
+      "description": "Venda online e entregas ao domicílio. Ferramentas que reforçam a farmácia, em vez de a substituir.",
       "provider": {
         "@id": "https://grupo.nossafarmacia.pt/#organizacao"
       },
@@ -139,6 +139,7 @@
             <li><a href="../../servicos/compras-e-vendas/" data-local>Compras e vendas</a></li>
             <li><a href="../../servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a></li>
             <li><a href="../../servicos/canais-digitais/" data-local aria-current="page">Canais digitais</a></li>
+            <li><a href="../../servicos/nossa-ai/" data-local>Nossa AI</a></li>
           </ul>
         </li>
         <li><a href="../../completus/" data-local>Completus®</a></li>
@@ -151,9 +152,12 @@
       <a class="nav-ext" href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <a class="nav-ext" href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <div class="lang">
-        <label class="sr-only" for="lang">Idioma</label>
-        <select id="lang"><option value="pt" lang="pt">PT</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option></select>
-        <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><span class="sr-only">Idioma</span> <span class="lang-now">PT</span> <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="lang-list" id="lang-list">
+          <li><a href="../../" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">Português</a></li>
+          <li><a href="../../en/" data-lang="en" lang="en" hreflang="en">English</a></li>
+          <li><a href="../../es/" data-lang="es" lang="es" hreflang="es">Español</a></li>
+        </ul>
       </div>
       <a class="btn btn-accent" href="../../#pedido" data-local data-track="aderir_menu">Aderir</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menu"><span></span></button>
@@ -166,6 +170,7 @@
     <a class="sub" href="../../servicos/compras-e-vendas/" data-local>Compras e vendas</a>
     <a class="sub" href="../../servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a>
     <a class="sub" href="../../servicos/canais-digitais/" data-local aria-current="page">Canais digitais</a>
+    <a class="sub" href="../../servicos/nossa-ai/" data-local>Nossa AI</a>
     <a href="../../completus/" data-local>Completus®</a>
     <a href="../../farmacias/" data-local>Farmácias da rede</a>
     <a href="../../emprego/" data-local>Emprego</a>
@@ -174,7 +179,7 @@
     <hr>
     <a href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
     <a href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
-    <div class="sheet-lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
+    <div class="sheet-lang" role="group" aria-label="Idioma"><a href="../../" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">PT</a><a href="../../en/" data-lang="en" lang="en" hreflang="en">EN</a><a href="../../es/" data-lang="es" lang="es" hreflang="es">ES</a></div>
   </div>
 </header>
 
@@ -186,7 +191,7 @@
         <nav class="crumbs" aria-label="Localização"><a href="../../" data-local>Início</a><span aria-hidden="true">/</span><a href="../../#servicos" data-local>Serviços</a><span aria-hidden="true">/</span><span aria-current="page">Canais digitais</span></nav>
         <p class="eyebrow">Canais digitais</p>
         <h1 id="s-title">A sua farmácia, <em class="s">para lá do balcão.</em></h1>
-        <p class="lead">Venda online, entregas ao domicílio e inteligência artificial ao balcão. Ferramentas que reforçam a farmácia, em vez de a substituir.</p>
+        <p class="lead">Venda online e entregas ao domicílio. Ferramentas que reforçam a farmácia, em vez de a substituir.</p>
         <div class="s-ctas">
           <a class="btn btn-light" href="../../?interesse=digital#pedido" data-local data-track="pedido_tema_topo">Quero vender online <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -198,20 +203,45 @@
     </div>
     <nav class="t-index" aria-label="Nesta página">
       <p>Nesta página</p>
-      <ul><li><a href="#farmacia-online">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li><li><a href="#entregas">Entregas ao domicílio <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li><li><a href="#nossa-ai">Nossa AI <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li></ul>
+      <ul><li><a href="#farmacia-online">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li><li><a href="#entregas">Entregas ao domicílio <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li></ul>
     </nav>
   </div>
 </section>
 
 <section class="t-sec section" id="farmacia-online" aria-labelledby="farmacia-online-title">
-  <div class="wrap t-grid solo">
-    <div>
-      <p class="eyebrow rv">Farmácia Online</p>
-      <h2 class="h2 rv" id="farmacia-online-title" style="--d:.05s">Venda online <em class="s">sem loja própria.</em></h2>
+  <div class="wrap">
+    <div class="t-grid solo">
+      <div>
+        <p class="eyebrow rv">Farmácia Online</p>
+        <h2 class="h2 rv" id="farmacia-online-title" style="--d:.05s">Venda online <em class="s">sem loja própria.</em></h2>
+      </div>
+      <div class="t-copy">
+        <div class="s-text rv" style="--d:.1s"><p>Venda online sem ter de criar a sua própria loja. O Grupo tem dois canais online e a sua farmácia pode estar nos dois: a loja nossafarmacia.pt, onde o cliente compra e paga, e o canal de receitas médicas, que lhe traz pedidos com receita.</p><p>Nos dois, a venda é da sua farmácia.</p></div>
+      </div>
     </div>
-    <div class="t-copy">
-      <div class="s-text rv" style="--d:.1s"><p>Venda online sem ter de criar a sua própria loja. O nossafarmacia.pt é a plataforma das farmácias do Grupo e a sua farmácia faz parte da operação de venda.</p></div>
-    </div>
+    <ul class="ch-list">
+      <li class="ch ch-main rv">
+        <p class="ch-tag">Loja online</p>
+        <h3>nossafarmacia.pt</h3>
+        <p>A loja online das farmácias do Grupo. O cliente indica o código postal, escolhe a farmácia e paga no site. A venda e a entrega são da sua farmácia.</p>
+        <ul class="ch-stats"><li><span>Mais de</span><b>20.000</b><span>produtos à venda</span></li><li><span>Mais de</span><b>100</b><span>farmácias aderentes</span></li></ul>
+        <p class="t-label">O que a sua farmácia ganha</p>
+        <ul class="t-items"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Uma montra online com o stock da sua farmácia, sem criar nem manter uma loja</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Pagamento cobrado pela loja: MB WAY, Multibanco ou cartão</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Entrega em casa, entrega pela farmácia ou recolha ao balcão</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Recolha na farmácia, que traz o cliente online até ao seu balcão</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cliente avisado por SMS em cada passo da encomenda</span></li></ul>
+        <dl class="ch-facts"><div><dt>O que se vende</dt><dd>Produtos de saúde, bebé, beleza e suplementação</dd></div><div><dt>Como se fecha a venda</dt><dd>O cliente paga online. A farmácia prepara, fatura e entrega.</dd></div></dl>
+        <a class="link-arrow on-dark" href="https://www.nossafarmacia.pt" target="_blank" rel="noopener" data-track="ver_loja_online">Ver o nossafarmacia.pt <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
+      </li>
+      <li class="ch rv" style="--d:.08s">
+        <p class="ch-tag">Receitas médicas</p>
+        <h3>rmf.nossafarmacia.pt</h3>
+        <p>O canal de receitas médicas. O utente escolhe a farmácia, deixa os seus dados e junta a receita. O pedido chega à sua farmácia, que o valida e conclui.</p>
+        <p class="t-label">O que a sua farmácia ganha</p>
+        <ul class="t-items"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Pedidos com receita de utentes do seu concelho e dos concelhos vizinhos</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Aviso imediato quando entra um pedido</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Receita eletrónica ou em fotografia, já com os dados do utente</span></li></ul>
+        <dl class="ch-facts"><div><dt>O que se vende</dt><dd>Medicamentos sujeitos a receita médica</dd></div><div><dt>Como se fecha a venda</dt><dd>A farmácia valida a receita, confirma o preço e faz a dispensa.</dd></div></dl>
+        <a class="link-arrow" href="https://rmf.nossafarmacia.pt" target="_blank" rel="noopener" data-track="ver_receitas_medicas">Ver o canal de receitas médicas <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
+      </li>
+    </ul>
+    <p class="ch-note rv">Os pedidos dos dois canais chegam ao mesmo sítio: o Portal do associado.</p>
+    <div class="t-acts rv" style="--d:.1s"><a class="btn btn-primary" href="../../?interesse=digital#pedido" data-local data-track="vender_online_farmacia_online">Quero vender online <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 <section class="t-sec section flip" id="entregas" aria-labelledby="entregas-title">
@@ -224,18 +254,6 @@
       <div class="t-acts rv" style="--d:.15s"><a class="btn btn-primary" href="../../?interesse=digital#pedido" data-local data-track="vender_online_entregas">Quero vender online <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
     <figure class="t-visual rv" style="--d:.1s" aria-hidden="true"><video muted playsinline loop preload="none" tabindex="-1" data-src="../../media/proposta/edelivery.mp4" data-poster="../../media/proposta/edelivery.webp"></video><p class="kw"><small>Entregas</small>ao domicílio</p></figure>
-  </div>
-</section>
-<section class="t-sec section" id="nossa-ai" aria-labelledby="nossa-ai-title">
-  <div class="wrap t-grid">
-    <div class="t-copy">
-      <p class="eyebrow rv">Nossa AI</p>
-      <h2 class="h2 rv" id="nossa-ai-title" style="--d:.05s">Nossa AI: <em class="s">respostas rápidas ao farmacêutico.</em></h2>
-      <div class="s-text rv" style="--d:.1s"><p>Inteligência artificial que ajuda a equipa no atendimento: esclarece dúvidas sobre medicamentos e produtos com base nos folhetos informativos do Infarmed, sugere produtos complementares e alternativas de valor acrescentado e mostra a margem de cada sugestão.</p></div>
-      <p class="t-stat rv" style="--d:.12s"><span>Em mais de</span><b>100</b><span>farmácias</span></p>
-      <div class="t-acts rv" style="--d:.15s"><a class="btn btn-primary" href="../../?interesse=digital#pedido" data-local data-track="demo_nossa_ai">Ver a Nossa AI na reunião de diagnóstico <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="https://ai.nossafarmacia.pt" target="_blank" rel="noopener" data-track="entrar_nossa_ai">Entrar na Nossa AI (associados) <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a></div>
-    </div>
-    <figure class="t-visual rv" style="--d:.1s" aria-hidden="true"><video muted playsinline loop preload="none" tabindex="-1" data-src="../../media/proposta/ia.mp4" data-poster="../../media/proposta/ia.webp"></video><p class="kw"><small>Nossa AI</small>ao balcão</p></figure>
   </div>
 </section>
 
@@ -257,7 +275,7 @@
   <div class="wrap">
     <p class="eyebrow rv">Outros temas</p>
     <h2 class="h2 rv" id="mais-title" style="--d:.05s">Mais formas de <em class="s">apoiar a farmácia.</em></h2>
-    <ul class="svc-list n3">
+    <ul class="svc-list">
       <li class="svc rv">
         <a href="../../servicos/consultoria/" data-local>
           <figure><img src="../../img/servicos/comercial-760.webp" width="760" height="507" alt="" loading="lazy" decoding="async"></figure>
@@ -267,13 +285,19 @@
       <li class="svc rv" style="--d:0.06s">
         <a href="../../servicos/compras-e-vendas/" data-local>
           <figure><img src="../../img/servicos/marketing-760.webp" width="760" height="507" alt="" loading="lazy" decoding="async"></figure>
-          <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3>Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 9.000 referências, o Marketing Plus e a marca própria Completus®.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3>Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 15.000 referências, o Marketing Plus e a marca própria Completus®.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
       <li class="svc rv" style="--d:0.12s">
         <a href="../../servicos/pessoas-e-saude/" data-local>
           <figure><img src="../../img/servicos/academy-760.webp" width="760" height="507" alt="" loading="lazy" decoding="async"></figure>
           <div class="svc-body"><span class="idx" aria-hidden="true">03</span><h3>Pessoas e saúde</h3><p>Formação para a sua equipa e novos serviços para os seus utentes, como as consultas de nutrição, rastreios e podologia.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </li>
+      <li class="svc rv" style="--d:0.18s">
+        <a href="../../servicos/nossa-ai/" data-local>
+          <figure><img src="../../media/proposta/ia.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></figure>
+          <div class="svc-body"><span class="idx" aria-hidden="true">05</span><h3>Nossa AI</h3><p>O assistente digital das farmácias do Grupo: informação de referência, stock da farmácia e números da gestão.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
     </ul>
@@ -328,6 +352,7 @@
         <nav class="f-legal" aria-label="Informação legal">
           <a href="../../privacidade/" data-local>Política de privacidade</a>
           <a href="../../cookies/" data-local>Cookies</a>
+          <a href="../../acessibilidade/" data-local>Acessibilidade</a>
           <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações<span class="sr-only"> (abre noutro separador)</span></a>
         </nav>
       </div>
@@ -346,6 +371,7 @@
 </footer>
 
 <script src="../../servicos/servico.js" defer></script>
+<script src="../../movimento.js" defer></script>
 <script src="../../medicao.js" defer></script>
 </body>
 </html>
