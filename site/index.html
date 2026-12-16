@@ -718,7 +718,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <p class="lead rv" style="--d:.1s">Juntamos farmácias comunitárias que partilham valores e políticas de gestão. Cada uma mantém a sua identidade e a relação com a sua comunidade. Juntas, ganham escala para negociar, especialistas para apoiar nas decisões e ferramentas que uma farmácia sozinha dificilmente teria.</p>
       <div class="stats rv" style="--d:.15s">
         <div class="stat"><small>Mais de</small><b data-count="400">400</b><span>farmácias associadas</span></div>
-        <div class="stat"><small>Mais de</small><b data-count="9000">9.000</b><span>referências disponíveis</span></div>
+        <div class="stat"><small>Mais de</small><b data-count="15000">15.000</b><span>referências disponíveis</span></div>
       </div>
       <a class="link-arrow rv" style="--d:.18s" href="#servicos">Ver o que muda na minha farmácia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <figure class="photo rv" style="--d:.2s;margin-inline:0;margin-bottom:0">
@@ -788,7 +788,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       </li>
       <li class="svc rv" style="--d:0.06s">
         <figure><img src="img/servicos/marketing-760.webp" srcset="img/servicos/marketing-760.webp 760w, img/servicos/marketing-1200.webp 1200w" sizes="(max-width:600px) 92vw, 600px" alt="Ilha de dermocosmética com produtos bem expostos e uma farmacêutica a ajustar a montra." width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3 id="tema-compras-e-vendas">Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 9.000 referências, o Marketing Plus e a marca própria Completus®.</p><p class="inc-label" id="inc-compras-e-vendas">Inclui</p><ul class="inc" aria-labelledby="inc-compras-e-vendas"><li>Condições negociadas</li><li>Portefólio com mais de 9.000 referências</li><li>Marketing Plus</li><li>Completus®</li></ul><a class="btn-more" href="servicos/compras-e-vendas/" data-local aria-describedby="tema-compras-e-vendas">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3 id="tema-compras-e-vendas">Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 15.000 referências, o Marketing Plus e a marca própria Completus®.</p><p class="inc-label" id="inc-compras-e-vendas">Inclui</p><ul class="inc" aria-labelledby="inc-compras-e-vendas"><li>Condições negociadas</li><li>Portefólio com mais de 15.000 referências</li><li>Marketing Plus</li><li>Completus®</li></ul><a class="btn-more" href="servicos/compras-e-vendas/" data-local aria-describedby="tema-compras-e-vendas">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
       <li class="svc rv" style="--d:0.12s">
         <figure><img src="img/servicos/academy-760.webp" srcset="img/servicos/academy-760.webp 760w, img/servicos/academy-1200.webp 1200w" sizes="(max-width:600px) 92vw, 600px" alt="Formadora a apresentar uma sessão a um grupo de profissionais de farmácia de bata branca." width="1200" height="800" loading="lazy" decoding="async"></figure>
@@ -1165,9 +1165,10 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
 
-  /* ---------- Counters (only site numbers: 400, 9.000) ---------- */
-  // milhares: 9,000 (EN), 9000 (ES, regra da RAE para 4 algarismos), 9.000 (PT)
-  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, { en: ',', es: '' }[document.documentElement.dataset.lang] ?? '.');
+  /* ---------- Counters (only site numbers: 400, 15.000) ---------- */
+  // milhares: 15,000 (EN), 15.000 (PT); em ES a RAE pede espaço a partir de 5 algarismos (15 000) e nada até 4 (9000)
+  const sep = n => ({ en: ',', es: n < 1e4 ? '' : '\u00a0' }[document.documentElement.dataset.lang] ?? '.');
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep(n));
   const count = el => {
     const end = +el.dataset.count; if (reduce) { el.textContent = fmt(end); return; }
     const t0 = performance.now(), dur = 1600;
