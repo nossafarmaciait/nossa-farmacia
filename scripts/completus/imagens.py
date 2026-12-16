@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Imagens da página Completus a partir dos renders em assets/3D_<produto>/ (os originais não vão para o git).
+Os produtos sem render 3D usam assets/Loja_<produto>/, feita pelo foto_loja.py a partir da fotografia da Farmácia Online.
 
 Para cada produto de scripts/completus/angulos.json escreve em site/img/completus/<slug>/:
   capa-640.webp e capa-1200.webp   a imagem do cartão e do topo da página (quadrada)

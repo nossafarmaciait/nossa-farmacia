@@ -16,7 +16,7 @@
   // passou para /completus/ neste site, e as Nossas Farmácias (/NossasFarmacias/) para o mapa em /farmacias/.
   const mp = location.pathname.match(/^\/MarcasProprias(?:\/(\d+))?/i);
   // Microbiota e Vitamina D têm dois CNP: o da embalagem antiga (7100404, 7100362) e o da nova (7609354, 7609362)
-  const CNP = { 7579656: 'articulacoes', 6740159: 'cerebro', 7107243: 'colesterol', 7123554: 'conforto-urinario',
+  const CNP = { 7579656: 'articulacoes', 6740159: 'cerebro', 7107243: 'colesterol', 7123554: 'conforto-urinario', 6621227: 'detox-burn', 6618777: 'detox-depur',
     7073668: 'imunidade', 7074971: 'magnesio', 7100404: 'microbiota', 7609354: 'microbiota', 7063305: 'propolis', 6677237: 'sono', 6634618: 'transito-intestinal',
     7077784: 'vitamina-c', 7100362: 'vitamina-d', 7609362: 'vitamina-d' };
   if (location.hostname === 'grupo.nossafarmacia.pt' && mp) {
