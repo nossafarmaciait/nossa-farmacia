@@ -88,9 +88,10 @@ window.GNF_I18N = {
 
   /* ---------- Vídeo institucional ---------- */
   "Vídeo institucional": { en: "Corporate video", es: "Vídeo institucional" },
-  "Reproduzir o vídeo institucional do Grupo Nossa Farmácia (YouTube)": {
-    en: "Play the Grupo Nossa Farmácia corporate video (YouTube)",
-    es: "Reproducir el vídeo institucional del Grupo Nossa Farmácia (YouTube)"
+  // o nome do botão começa pelo texto que se vê nele («Ver o vídeo»), em cada língua: é o que o controlo por voz usa
+  "Ver o vídeo institucional do Grupo Nossa Farmácia (YouTube)": {
+    en: "Watch the video about Grupo Nossa Farmácia (YouTube)",
+    es: "Ver el vídeo institucional del Grupo Nossa Farmácia (YouTube)"
   },
   "Vídeo institucional do Grupo Nossa Farmácia": { en: "Grupo Nossa Farmácia corporate video", es: "Vídeo institucional del Grupo Nossa Farmácia" },
   "Ver o vídeo": { en: "Watch the video", es: "Ver el vídeo" },
@@ -596,6 +597,7 @@ window.GNF_I18N = {
   "Recebemos a sua proposta. A equipa de Marketing do Grupo responde em 5 dias úteis.": { en: "We have received your proposal. The Group's Marketing team will reply within 5 working days.", es: "Hemos recibido su propuesta. El equipo de Marketing del Grupo responderá en un plazo de 5 días hábiles." },
   "Voltar ao início": { en: "Back to the homepage", es: "Volver al inicio" },
   "Obrigado | Grupo Nossa Farmácia": { en: "Thank you | Grupo Nossa Farmácia", es: "Gracias | Grupo Nossa Farmácia" },
+  "Proposta enviada | Grupo Nossa Farmácia": { en: "Proposal sent | Grupo Nossa Farmácia", es: "Propuesta enviada | Grupo Nossa Farmácia" },
   "Recebemos o seu pedido e um consultor do Grupo liga-lhe em 48 horas úteis.": { en: "We have received your request and a Group consultant will call you within 48 working hours.", es: "Hemos recibido su solicitud y un consultor del Grupo le llamará en un plazo de 48 horas hábiles." },
   "Política de": { en: "Our policy on", es: "Política de" },
   "privacidade.": { en: "privacy.", es: "privacidad." },
