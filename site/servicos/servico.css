@@ -326,6 +326,30 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .t-visual .kw small{display:block;width:fit-content;padding:6px 12px;border-radius:999px;background:rgba(6,34,27,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#fff;margin-bottom:12px}
 .t-visual .kw small.brand{text-transform:none;font-size:15px;letter-spacing:.02em}
 .t-visual .fig{font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:-.05em;font-size:clamp(56px,6vw,96px);font-variant-numeric:tabular-nums}
+/* dois canais lado a lado: o principal é maior e tem fundo escuro */
+.ch-list{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:7fr 5fr;gap:var(--s4)}
+.ch{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(26px,3.4vw,44px);border-radius:var(--r-lg);background:#fff;border:1px solid var(--line)}
+.ch-main{background:linear-gradient(150deg,#0B2720 0%,#0F4B3B 100%);border-color:transparent;color:#fff}
+.ch-tag{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--deep)}
+.ch h3{font-size:clamp(26px,2.8vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:600;overflow-wrap:anywhere}
+.ch > p:not(.ch-tag):not(.t-label){font-size:17px;color:var(--ink-2);max-width:54ch}
+.ch .t-label,.ch .t-items{margin-top:0}
+.ch .t-label{padding-top:6px}
+.ch-stats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px 44px}
+.ch-stats li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ch-stats b{font-size:clamp(40px,4.2vw,56px);line-height:1;letter-spacing:-.04em;font-weight:600;font-variant-numeric:tabular-nums}
+.ch-stats span{font-size:15.5px;white-space:nowrap}
+.ch-facts{margin:auto 0 0;padding-top:18px;width:100%;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 28px}
+.ch-facts dt{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.ch-facts dd{margin:6px 0 0;font-size:16px;line-height:1.45}
+.ch-main .t-items .icon{color:var(--mint)}
+.ch-main .ch-tag{color:#9AD8C2} /* 6:1 sobre o verde mais claro do cartão (#0F4B3B); o --mint ficava em 4,6:1 */
+.ch-main > p:not(.ch-tag):not(.t-label),.ch-main .ch-stats span{color:var(--on-dark-2)}
+.ch-main .t-label,.ch-main .ch-facts dt{color:rgba(242,247,244,.74)}
+.ch-main .ch-facts{border-color:rgba(255,255,255,.16)}
+.ch-note{margin-top:clamp(24px,3vw,32px);text-align:center;font-size:17px;color:var(--ink-2)}
+.ch-note + .t-acts{justify-content:center;margin-top:20px}
+@media (max-width:900px){.ch-list{grid-template-columns:1fr}}
 /* logótipos das plataformas de entregas */
 .dl-logos{list-style:none;margin:clamp(24px,3vw,32px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .dl-logos li{display:grid;place-items:center;height:60px;padding:0 20px;border-radius:14px;background:#fff;border:1px solid var(--line)}
