@@ -155,10 +155,10 @@ await fs.cp(SRC, OUT, { recursive: true, filter: s => !s.endsWith('.DS_Store') }
 /* páginas: a principal (''), as dos temas de serviços (site/servicos/<tema>/index.html → 'servicos/<tema>/'),
    o emprego e a Completus (a página da secção, emprego/ e completus/, e uma pasta por vaga ou produto),
    o mapa das farmácias (farmacias/), as parcerias (parcerias/ e parcerias/obrigado/), o agradecimento do pedido
-   de reunião (obrigado/) e as páginas legais (privacidade/ e cookies/) */
+   de reunião (obrigado/) e as páginas legais (privacidade/, cookies/ e acessibilidade/) */
 const exists = p => fs.access(path.join(SRC, p)).then(() => true, () => false);
 const PAGES = [''];
-for (const dir of ['servicos', 'emprego', 'completus', 'farmacias', 'parcerias', 'obrigado', 'privacidade', 'cookies']) {
+for (const dir of ['servicos', 'emprego', 'completus', 'farmacias', 'parcerias', 'obrigado', 'privacidade', 'cookies', 'acessibilidade']) {
   if (await exists(`${dir}/index.html`)) PAGES.push(`${dir}/`);
   for (const d of await fs.readdir(path.join(SRC, dir), { withFileTypes: true }).catch(() => [])) {
     if (d.isDirectory() && await exists(`${dir}/${d.name}/index.html`)) PAGES.push(`${dir}/${d.name}/`);
