@@ -1,30 +1,39 @@
 {
-  "_leia-me": "Produtos da página Completus (site/completus/). Depois de alterar, correr: npm run completus. Cada texto tem pt, en e es; o gerador escreve as páginas PT e as traduções no i18n.js. Fonte: grupo.nossafarmacia.pt/MarcasProprias (serviço GetAllMarcasPropriasPublico), exceto Articulações (Farmácia Online). Imagens: assets/3D_<produto>/ (ver scripts/completus/imagens.py).",
+  "_leia-me": "Produtos da página Completus (site/completus/). Depois de alterar, correr: npm run completus. Cada texto tem pt, en e es; o gerador escreve as páginas PT e as traduções no i18n.js. Fonte: folha «Descrição de produtos_2026» do Marketing (dezembro de 2026), com as gralhas evidentes corrigidas; os resumos dos cartões são do site. Um produto sem \"comprar\" não está à venda na Farmácia Online: o botão leva à gama Completus da loja. Imagens: assets/3D_<produto>/ (ver scripts/completus/imagens.py).",
   "produtos": [
     {
       "slug": "articulacoes",
       "nome": "Completus Articulações",
       "cnp": "7579656",
-      "fonte": "Farmácia Online",
       "comprar": "https://www.nossafarmacia.pt/completus-articulacoes-20-saq-/p",
       "imagens": { "angulos": 5, "loop": true, "inicio": 0 },
       "embalagem": { "pt": "20 saquetas", "en": "20 sachets", "es": "20 sobres" },
       "resumo": { "pt": "Conforto, mobilidade e proteção da cartilagem.", "en": "Comfort, mobility and cartilage protection.", "es": "Confort, movilidad y protección del cartílago." },
       "descricao": [
-        { "pt": "Suplemento alimentar desenvolvido para apoiar a saúde das articulações, contribuindo para maior conforto, mobilidade e qualidade de vida no dia a dia. A fórmula ajuda a reduzir o desconforto, melhora a mobilidade e a flexibilidade e apoia a regeneração e a proteção da cartilagem.",
-          "en": "A food supplement developed to support joint health, contributing to greater comfort, mobility and quality of life every day. The formula helps reduce discomfort, improves mobility and flexibility, and supports cartilage regeneration and protection.",
-          "es": "Complemento alimenticio desarrollado para apoyar la salud de las articulaciones, contribuyendo a un mayor confort, movilidad y calidad de vida en el día a día. La fórmula ayuda a reducir las molestias, mejora la movilidad y la flexibilidad y apoya la regeneración y la protección del cartílago." },
-        { "pt": "Com glucosamina, condroitina, MSM e colagénio, que dão suporte estrutural às articulações, e ácido hialurónico, que contribui para uma melhor lubrificação articular. A vitamina C reforça a formação de colagénio. Uma saqueta por dia, com sabor a ananás.",
-          "en": "With glucosamine, chondroitin, MSM and collagen, which give the joints structural support, and hyaluronic acid, which contributes to better joint lubrication. Vitamin C supports collagen formation. One sachet a day, pineapple flavour.",
-          "es": "Con glucosamina, condroitina, MSM y colágeno, que dan soporte estructural a las articulaciones, y ácido hialurónico, que contribuye a una mejor lubricación articular. La vitamina C refuerza la formación de colágeno. Un sobre al día, con sabor a piña." }
+        { "pt": "Constituído por glucosamina, condroitina, MSM, colagénio e vitaminas C e D3.",
+          "en": "Made with glucosamine, chondroitin, MSM, collagen and vitamins C and D3.",
+          "es": "Compuesto por glucosamina, condroitina, MSM, colágeno y vitaminas C y D3." },
+        { "pt": "Alívio da sintomatologia associada a dores articulares, melhoria da mobilidade e da flexibilidade, fortalecimento das articulações e das cartilagens e contributo para a saúde óssea e muscular.",
+          "en": "Relief of the symptoms associated with joint pain, improved mobility and flexibility, stronger joints and cartilage, and a contribution to bone and muscle health.",
+          "es": "Alivio de los síntomas asociados al dolor articular, mejora de la movilidad y la flexibilidad, fortalecimiento de las articulaciones y los cartílagos y contribución a la salud ósea y muscular." },
+        { "pt": "Sabor a ananás.",
+          "en": "Pineapple flavour.",
+          "es": "Sabor a piña." }
       ],
-      "composicao": { "pt": "Sulfato de glucosamina 1500 mg; sulfato de condroitina 1200 mg; metilsulfonilmetano (MSM) 1000 mg; colagénio hidrolisado 150 mg; vitamina C 80 mg (100% VRN); ácido hialurónico 20 mg; vitamina D3 20 µg (400% VRN). Contém edulcorantes: sucralose e glicosídeos de esteviol.",
-        "en": "Glucosamine sulphate 1500 mg; chondroitin sulphate 1200 mg; methylsulfonylmethane (MSM) 1000 mg; hydrolysed collagen 150 mg; vitamin C 80 mg (100% NRV); hyaluronic acid 20 mg; vitamin D3 20 µg (400% NRV). Contains sweeteners: sucralose and steviol glycosides.",
-        "es": "Sulfato de glucosamina 1500 mg; sulfato de condroitina 1200 mg; metilsulfonilmetano (MSM) 1000 mg; colágeno hidrolizado 150 mg; vitamina C 80 mg (100% VRN); ácido hialurónico 20 mg; vitamina D3 20 µg (400% VRN). Contiene edulcorantes: sucralosa y glucósidos de esteviol." },
+      "composicao": { "pt": "Agentes de volume: maltodextrina, sorbitol; sulfato de glucosamina 1500 mg; sulfato de condroitina 1200 mg; metilsulfonilmetano (MSM) 1000 mg; colagénio hidrolisado 150 mg; aroma: ananás; vitamina C 80 mg (ácido L-ascórbico); regulador de acidez: ácido cítrico; estabilizador: dióxido de silício; ácido hialurónico 20 mg (hialuronato de sódio); edulcorantes: sucralose, glicosídeos de esteviol; vitamina D3 20 µg (colecalciferol).",
+        "en": "Bulking agents: maltodextrin, sorbitol; glucosamine sulphate 1500 mg; chondroitin sulphate 1200 mg; methylsulfonylmethane (MSM) 1000 mg; hydrolysed collagen 150 mg; flavouring: pineapple; vitamin C 80 mg (L-ascorbic acid); acidity regulator: citric acid; stabiliser: silicon dioxide; hyaluronic acid 20 mg (sodium hyaluronate); sweeteners: sucralose, steviol glycosides; vitamin D3 20 µg (cholecalciferol).",
+        "es": "Agentes de carga: maltodextrina, sorbitol; sulfato de glucosamina 1500 mg; sulfato de condroitina 1200 mg; metilsulfonilmetano (MSM) 1000 mg; colágeno hidrolizado 150 mg; aroma: piña; vitamina C 80 mg (ácido L-ascórbico); corrector de acidez: ácido cítrico; estabilizante: dióxido de silicio; ácido hialurónico 20 mg (hialuronato sódico); edulcorantes: sucralosa, glucósidos de esteviol; vitamina D3 20 µg (colecalciferol)." },
       "modo": [
-        { "pt": "Uma saqueta por dia, diluída num copo de água.", "en": "One sachet a day, dissolved in a glass of water.", "es": "Un sobre al día, diluido en un vaso de agua." }
+        { "pt": "Adultos: uma saqueta por dia, diluída em água.", "en": "Adults: one sachet a day, diluted in water.", "es": "Adultos: un sobre al día, diluido en agua." }
       ],
-      "precaucoes": []
+      "precaucoes": [
+        { "pt": "Não indicado em caso de gravidez ou amamentação.", "en": "Not suitable during pregnancy or breastfeeding.", "es": "No indicado en caso de embarazo o lactancia." },
+        { "pt": "Indicado apenas para adultos, salvo indicação médica.", "en": "For adults only, unless advised otherwise by a doctor.", "es": "Indicado solo para adultos, salvo indicación médica." },
+        { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
+        { "pt": "Recomenda-se precaução em indivíduos com diabetes, doença renal ou hepática.", "en": "Caution is advised in people with diabetes, kidney disease or liver disease.", "es": "Se recomienda precaución en personas con diabetes, enfermedad renal o hepática." },
+        { "pt": "Indivíduos medicados com anticoagulantes devem consultar o médico antes da utilização, devido ao potencial risco de interação e hemorragia.", "en": "People taking anticoagulants should consult their doctor before use, because of the potential risk of interaction and bleeding.", "es": "Las personas en tratamiento con anticoagulantes deben consultar al médico antes de utilizarlo, por el posible riesgo de interacción y hemorragia." },
+        { "pt": "Contém edulcorantes e açúcar.", "en": "Contains sweeteners and sugar.", "es": "Contiene edulcorantes y azúcar." }
+      ]
     },
     {
       "slug": "cerebro",
@@ -35,13 +44,16 @@
       "embalagem": { "pt": "20 ampolas", "en": "20 vials", "es": "20 ampollas" },
       "resumo": { "pt": "Desempenho mental, memória e concentração.", "en": "Mental performance, memory and concentration.", "es": "Rendimiento mental, memoria y concentración." },
       "descricao": [
-        { "pt": "Formulado com ginkgo biloba, guaraná, bacopa, ginseng e arginina. Melhora o desempenho mental, a memória e a concentração.",
-          "en": "Formulated with ginkgo biloba, guarana, bacopa, ginseng and arginine. Improves mental performance, memory and concentration.",
-          "es": "Formulado con ginkgo biloba, guaraná, bacopa, ginseng y arginina. Mejora el rendimiento mental, la memoria y la concentración." }
+        { "pt": "Formulado com ginkgo biloba, guaraná, bacopa, ginseng e arginina. Sem açúcar, com sabor a frutos tropicais.",
+          "en": "Formulated with ginkgo biloba, guarana, bacopa, ginseng and arginine. Sugar-free, with a tropical fruit flavour.",
+          "es": "Formulado con ginkgo biloba, guaraná, bacopa, ginseng y arginina. Sin azúcar, con sabor a frutas tropicales." },
+        { "pt": "Memória, concentração, energia e desempenho cognitivo.",
+          "en": "Memory, concentration, energy and cognitive performance.",
+          "es": "Memoria, concentración, energía y rendimiento cognitivo." }
       ],
-      "composicao": { "pt": "Água purificada; agente de volume: xarope de sorbitol; Ginkgo biloba (folhas); Paullinia cupana, guaraná (sementes); L-arginina-L-aspartato; extrato seco de Bacopa monnieri, bacopa; extrato seco concentrado de Panax ginseng, ginseng (folhas); regulador de acidez: ácido cítrico; aromas; vitamina C (ácido L-ascórbico); conservantes: sorbato de potássio, benzoato de sódio; niacina (nicotinamida); ácido pantoténico (D-pantotenato de cálcio); edulcorante: sucralose; corante: caramelo sulfítico de amónia; vitamina B12 (cianocobalamina); vitamina B2 (riboflavina-5’-fosfato de sódio); vitamina B6 (cloridrato de piridoxina); vitamina B1 (cloridrato de tiamina); ácido fólico (ácido pteroilmonoglutâmico); biotina (D-biotina).",
-        "en": "Purified water; bulking agent: sorbitol syrup; Ginkgo biloba (leaves); Paullinia cupana, guarana (seeds); L-arginine-L-aspartate; dry extract of Bacopa monnieri, bacopa; concentrated dry extract of Panax ginseng, ginseng (leaves); acidity regulator: citric acid; flavourings; vitamin C (L-ascorbic acid); preservatives: potassium sorbate, sodium benzoate; niacin (nicotinamide); pantothenic acid (calcium D-pantothenate); sweetener: sucralose; colour: ammonia sulphite caramel; vitamin B12 (cyanocobalamin); vitamin B2 (riboflavin-5’-phosphate sodium); vitamin B6 (pyridoxine hydrochloride); vitamin B1 (thiamine hydrochloride); folic acid (pteroylmonoglutamic acid); biotin (D-biotin).",
-        "es": "Agua purificada; agente de carga: jarabe de sorbitol; Ginkgo biloba (hojas); Paullinia cupana, guaraná (semillas); L-arginina-L-aspartato; extracto seco de Bacopa monnieri, bacopa; extracto seco concentrado de Panax ginseng, ginseng (hojas); corrector de acidez: ácido cítrico; aromas; vitamina C (ácido L-ascórbico); conservantes: sorbato potásico, benzoato sódico; niacina (nicotinamida); ácido pantoténico (D-pantotenato cálcico); edulcorante: sucralosa; colorante: caramelo de sulfito amónico; vitamina B12 (cianocobalamina); vitamina B2 (riboflavina-5’-fosfato sódico); vitamina B6 (clorhidrato de piridoxina); vitamina B1 (clorhidrato de tiamina); ácido fólico (ácido pteroilmonoglutámico); biotina (D-biotina)." },
+      "composicao": { "pt": "Água purificada; agente de volume: xarope de sorbitol; Ginkgo biloba 675 mg (folhas); Paullinia cupana, guaraná 600 mg (sementes); L-arginina-L-aspartato 113,4 mg; extrato seco de Bacopa monnieri, bacopa 120 mg; extrato seco concentrado de Panax ginseng, ginseng 90 mg (folhas); regulador de acidez: ácido cítrico; aromas; vitamina C 40 mg (ácido L-ascórbico); conservantes: sorbato de potássio, benzoato de sódio; niacina 8 mg (nicotinamida); ácido pantoténico 3 mg (D-pantotenato de cálcio); edulcorante: sucralose; corante: caramelo sulfítico de amónia; vitamina B12 1,25 µg (cianocobalamina); vitamina B2 0,7 mg (riboflavina-5’-fosfato de sódio); vitamina B6 0,7 mg (cloridrato de piridoxina); vitamina B1 0,55 mg (cloridrato de tiamina); ácido fólico 100 µg (ácido pteroilmonoglutâmico); biotina 25 µg (D-biotina).",
+        "en": "Purified water; bulking agent: sorbitol syrup; Ginkgo biloba 675 mg (leaves); Paullinia cupana, guarana 600 mg (seeds); L-arginine-L-aspartate 113.4 mg; dry extract of Bacopa monnieri, bacopa 120 mg; concentrated dry extract of Panax ginseng, ginseng 90 mg (leaves); acidity regulator: citric acid; flavourings; vitamin C 40 mg (L-ascorbic acid); preservatives: potassium sorbate, sodium benzoate; niacin 8 mg (nicotinamide); pantothenic acid 3 mg (calcium D-pantothenate); sweetener: sucralose; colour: ammonia sulphite caramel; vitamin B12 1.25 µg (cyanocobalamin); vitamin B2 0.7 mg (riboflavin-5’-phosphate sodium); vitamin B6 0.7 mg (pyridoxine hydrochloride); vitamin B1 0.55 mg (thiamine hydrochloride); folic acid 100 µg (pteroylmonoglutamic acid); biotin 25 µg (D-biotin).",
+        "es": "Agua purificada; agente de carga: jarabe de sorbitol; Ginkgo biloba 675 mg (hojas); Paullinia cupana, guaraná 600 mg (semillas); L-arginina-L-aspartato 113,4 mg; extracto seco de Bacopa monnieri, bacopa 120 mg; extracto seco concentrado de Panax ginseng, ginseng 90 mg (hojas); corrector de acidez: ácido cítrico; aromas; vitamina C 40 mg (ácido L-ascórbico); conservantes: sorbato potásico, benzoato sódico; niacina 8 mg (nicotinamida); ácido pantoténico 3 mg (D-pantotenato cálcico); edulcorante: sucralosa; colorante: caramelo de sulfito amónico; vitamina B12 1,25 µg (cianocobalamina); vitamina B2 0,7 mg (riboflavina-5’-fosfato sódico); vitamina B6 0,7 mg (clorhidrato de piridoxina); vitamina B1 0,55 mg (clorhidrato de tiamina); ácido fólico 100 µg (ácido pteroilmonoglutámico); biotina 25 µg (D-biotina)." },
       "modo": [
         { "pt": "Adultos: uma ampola por dia.", "en": "Adults: one vial a day.", "es": "Adultos: una ampolla al día." },
         { "pt": "Diluir o conteúdo em 200 ml de água ou sumo. Agitar antes de tomar.", "en": "Dilute the contents in 200 ml of water or juice. Shake before taking.", "es": "Diluir el contenido en 200 ml de agua o zumo. Agitar antes de tomar." }
@@ -63,24 +75,32 @@
       "cnp": "7107243",
       "comprar": "https://www.nossafarmacia.pt/completus-colesterol-caps-60/p",
       "imagens": { "angulos": 2, "loop": false, "inicio": 1 },
-      "embalagem": { "pt": "60 cápsulas", "en": "60 capsules", "es": "60 cápsulas" },
+      "embalagem": { "pt": "60 comprimidos", "en": "60 tablets", "es": "60 comprimidos" },
       "resumo": { "pt": "Controlo dos níveis de colesterol.", "en": "Helps control cholesterol levels.", "es": "Control de los niveles de colesterol." },
       "descricao": [
-        { "pt": "Controla os níveis de colesterol. Formulado com monacolina K (2,9 mg), extraída da levedura do arroz vermelho, enriquecido com extrato seco de alho, coenzima Q10 e policosanol.",
-          "en": "Helps control cholesterol levels. Formulated with monacolin K (2.9 mg), extracted from red yeast rice, enriched with dry garlic extract, coenzyme Q10 and policosanol.",
-          "es": "Controla los niveles de colesterol. Formulado con monacolina K (2,9 mg), extraída de la levadura de arroz rojo, enriquecido con extracto seco de ajo, coenzima Q10 y policosanol." }
+        { "pt": "Formulado com monacolina K (2,9 mg), extraída da levedura do arroz vermelho, enriquecido com berberina, alcachofra e vitaminas.",
+          "en": "Formulated with monacolin K (2.9 mg), extracted from red yeast rice, enriched with berberine, artichoke and vitamins.",
+          "es": "Formulado con monacolina K (2,9 mg), extraída de la levadura de arroz rojo, enriquecido con berberina, alcachofa y vitaminas." },
+        { "pt": "Para o controlo dos níveis de colesterol e a manutenção da saúde cardiovascular.",
+          "en": "For the control of cholesterol levels and the maintenance of cardiovascular health.",
+          "es": "Para el control de los niveles de colesterol y el mantenimiento de la salud cardiovascular." }
       ],
-      "composicao": { "pt": "Extrato seco de alho (Allium sativum L.), bolbo (3% alicina); hidroxipropilmetilcelulose (cápsula); extrato de levedura de arroz vermelho (Monascus purpureus L.) (3% monacolina K); agente de volume: celulose microcristalina; coenzima Q10 (ubiquinona); antiaglomerante: sais de ácidos gordos de magnésio; extrato seco de cana-de-açúcar (Saccharum officinarum) (10% octacosanol, 98% policosanol); antiaglomerante: dióxido de silício; carragenina e cloreto de potássio (cápsula).",
-        "en": "Dry garlic extract (Allium sativum L.), bulb (3% allicin); hydroxypropyl methylcellulose (capsule); red yeast rice extract (Monascus purpureus L.) (3% monacolin K); bulking agent: microcrystalline cellulose; coenzyme Q10 (ubiquinone); anti-caking agent: magnesium salts of fatty acids; dry sugar cane extract (Saccharum officinarum) (10% octacosanol, 98% policosanol); anti-caking agent: silicon dioxide; carrageenan and potassium chloride (capsule).",
-        "es": "Extracto seco de ajo (Allium sativum L.), bulbo (3% alicina); hidroxipropilmetilcelulosa (cápsula); extracto de levadura de arroz rojo (Monascus purpureus L.) (3% monacolina K); agente de carga: celulosa microcristalina; coenzima Q10 (ubiquinona); antiaglomerante: sales magnésicas de ácidos grasos; extracto seco de caña de azúcar (Saccharum officinarum) (10% octacosanol, 98% policosanol); antiaglomerante: dióxido de silicio; carragenano y cloruro potásico (cápsula)." },
+      "composicao": { "pt": "Extrato seco de Berberis aristata, berberina 250 mg (casca); antiaglomerante: celulose microcristalina; extrato seco de Cynara scolymus, alcachofra 3,8 mg (folha); antiaglomerantes: fosfato dicálcico, fosfato tricálcico; Monascus purpureus, arroz vermelho fermentado (monacolina K 2,9 mg); estabilizador: polivinilpirrolidona; antiaglomerante: sais de magnésio de ácidos gordos; estabilizador: polivinilpolipirrolidona; antiaglomerantes: talco, dióxido de silício; vitamina B12 2,5 µg (cianocobalamina); vitamina B6 1,4 mg (cloridrato de piridoxina); ácido fólico 200 µg (ácido pteroilmonoglutâmico).",
+        "en": "Dry extract of Berberis aristata, berberine 250 mg (bark); anti-caking agent: microcrystalline cellulose; dry extract of Cynara scolymus, artichoke 3.8 mg (leaf); anti-caking agents: dicalcium phosphate, tricalcium phosphate; Monascus purpureus, fermented red rice (monacolin K 2.9 mg); stabiliser: polyvinylpyrrolidone; anti-caking agent: magnesium salts of fatty acids; stabiliser: polyvinylpolypyrrolidone; anti-caking agents: talc, silicon dioxide; vitamin B12 2.5 µg (cyanocobalamin); vitamin B6 1.4 mg (pyridoxine hydrochloride); folic acid 200 µg (pteroylmonoglutamic acid).",
+        "es": "Extracto seco de Berberis aristata, berberina 250 mg (corteza); antiaglomerante: celulosa microcristalina; extracto seco de Cynara scolymus, alcachofa 3,8 mg (hoja); antiaglomerantes: fosfato dicálcico, fosfato tricálcico; Monascus purpureus, arroz rojo fermentado (monacolina K 2,9 mg); estabilizante: polivinilpirrolidona; antiaglomerante: sales magnésicas de ácidos grasos; estabilizante: polivinilpolipirrolidona; antiaglomerantes: talco, dióxido de silicio; vitamina B12 2,5 µg (cianocobalamina); vitamina B6 1,4 mg (clorhidrato de piridoxina); ácido fólico 200 µg (ácido pteroilmonoglutámico)." },
       "modo": [
-        { "pt": "Adultos: uma cápsula por dia.", "en": "Adults: one capsule a day.", "es": "Adultos: una cápsula al día." }
+        { "pt": "Adultos: um comprimido por dia, à refeição.", "en": "Adults: one tablet a day, with a meal.", "es": "Adultos: un comprimido al día, con la comida." }
       ],
       "precaucoes": [
-        { "pt": "Não exceder a toma de uma cápsula por dia, de forma a não ultrapassar o limite máximo permitido de 3 mg.", "en": "Do not take more than one capsule a day, so as not to exceed the maximum permitted limit of 3 mg.", "es": "No tomar más de una cápsula al día, para no superar el límite máximo permitido de 3 mg." },
-        { "pt": "Não deve ser consumido por mulheres grávidas ou lactantes, crianças com menos de 18 anos e adultos com mais de 70 anos.", "en": "Not to be taken by pregnant or breastfeeding women, children under 18 or adults over 70.", "es": "No debe ser consumido por mujeres embarazadas o lactantes, niños menores de 18 años ni adultos mayores de 70 años." },
-        { "pt": "Não deve ser consumido se estiver a tomar medicamentos para reduzir o colesterol.", "en": "Do not take if you are on cholesterol-lowering medication.", "es": "No debe consumirse si está tomando medicamentos para reducir el colesterol." },
-        { "pt": "Não deve ser consumido se já consumir outros produtos que contenham arroz vermelho fermentado.", "en": "Do not take if you already use other products containing fermented red rice.", "es": "No debe consumirse si ya toma otros productos que contengan arroz rojo fermentado." }
+        { "pt": "Não indicado em caso de gravidez ou amamentação.", "en": "Not suitable during pregnancy or breastfeeding.", "es": "No indicado en caso de embarazo o lactancia." },
+        { "pt": "Não deve ser utilizado no caso de hipersensibilidade, alergia e quando estejam descritas interações de outro produto com qualquer um dos constituintes da formulação.", "en": "Do not use in case of hypersensitivity or allergy, or where interactions of another product with any of the ingredients have been described.", "es": "No utilizar en caso de hipersensibilidad o alergia, ni cuando se hayan descrito interacciones de otro producto con cualquiera de los componentes de la fórmula." },
+        { "pt": "Não indicado para indivíduos com idade inferior a 18 anos e adultos com mais de 70 anos.", "en": "Not suitable for people under 18 or adults over 70.", "es": "No indicado para menores de 18 años ni para adultos mayores de 70 años." },
+        { "pt": "Manter fora do alcance e da visão das crianças.", "en": "Keep out of the sight and reach of children.", "es": "Mantener fuera del alcance y de la vista de los niños." },
+        { "pt": "Não consumir se estiver a tomar medicamentos para reduzir o colesterol ou se já consumir outros produtos que contenham arroz vermelho fermentado.", "en": "Do not take if you are on cholesterol-lowering medication or already use other products containing fermented red rice.", "es": "No consumir si está tomando medicamentos para reducir el colesterol o si ya toma otros productos que contengan arroz rojo fermentado." },
+        { "pt": "Não indicado em caso de doença hepática ou biliar.", "en": "Not suitable in case of liver or biliary disease.", "es": "No indicado en caso de enfermedad hepática o biliar." },
+        { "pt": "Não recomendado em caso de hipersensibilidade a plantas da família das Asteraceae.", "en": "Not recommended in case of hypersensitivity to plants of the Asteraceae family.", "es": "No recomendado en caso de hipersensibilidad a plantas de la familia Asteraceae." },
+        { "pt": "Não exceder a toma diária de 3 mg de monacolinas de arroz vermelho fermentado.", "en": "Do not exceed a daily intake of 3 mg of monacolins from fermented red rice.", "es": "No superar la toma diaria de 3 mg de monacolinas de arroz rojo fermentado." },
+        { "pt": "Consultar um médico sobre o consumo deste produto em caso de problemas de saúde.", "en": "Consult a doctor about taking this product if you have any health problems.", "es": "Consultar a un médico sobre el consumo de este producto en caso de problemas de salud." }
       ]
     },
     {
@@ -92,16 +112,16 @@
       "embalagem": { "pt": "7 sticks", "en": "7 sticks", "es": "7 sticks" },
       "resumo": { "pt": "Alívio dos primeiros sintomas de desconforto urinário.", "en": "Relief from the first signs of urinary discomfort.", "es": "Alivio de los primeros síntomas de molestias urinarias." },
       "descricao": [
-        { "pt": "Formulado com arando-vermelho (500 mg), alcaçuz (200 mg), uva-ursina, hibisco, vitamina C e fruto-oligossacarídeos (FOS).",
-          "en": "Formulated with cranberry (500 mg), liquorice (200 mg), bearberry, hibiscus, vitamin C and fructo-oligosaccharides (FOS).",
-          "es": "Formulado con arándano rojo (500 mg), regaliz (200 mg), gayuba, hibisco, vitamina C y fructooligosacáridos (FOS)." },
-        { "pt": "Ação eficaz nos primeiros sintomas de desconforto urinário, com alívio da sintomatologia associada, e manutenção da saúde do sistema urinário.",
-          "en": "Effective action on the first symptoms of urinary discomfort, relieving the associated symptoms, and helps maintain a healthy urinary system.",
-          "es": "Acción eficaz en los primeros síntomas de molestias urinarias, con alivio de la sintomatología asociada, y mantenimiento de la salud del sistema urinario." }
+        { "pt": "Formulado com arando-vermelho, alcaçuz, uva-ursina, hibisco, vitamina C e FOS.",
+          "en": "Formulated with cranberry, liquorice, bearberry, hibiscus, vitamin C and FOS.",
+          "es": "Formulado con arándano rojo, regaliz, gayuba, hibisco, vitamina C y FOS." },
+        { "pt": "Ação eficaz nos primeiros sintomas de desconforto urinário e manutenção da saúde do sistema urinário.",
+          "en": "Effective action on the first symptoms of urinary discomfort and maintenance of urinary system health.",
+          "es": "Acción eficaz en los primeros síntomas de molestias urinarias y mantenimiento de la salud del sistema urinario." }
       ],
-      "composicao": { "pt": "Edulcorante: sorbitol; maltodextrina de milho; extrato seco de Vaccinium macrocarpon, arando-vermelho (fruto); Glycyrrhiza glabra, alcaçuz (raiz e rizoma); aroma; FOS (fruto-oligossacarídeos); extrato seco de Arctostaphylos uva-ursi (folha); estabilizador: polivinilpirrolidona; concentrado de beterraba; antiaglomerante: dióxido de silício; vitamina C (ácido L-ascórbico); extrato seco de Hibiscus sabdariffa, hibisco (flores); edulcorante: glicosídeos de esteviol provenientes da estévia.",
-        "en": "Sweetener: sorbitol; maize maltodextrin; dry extract of Vaccinium macrocarpon, cranberry (fruit); Glycyrrhiza glabra, liquorice (root and rhizome); flavouring; FOS (fructo-oligosaccharides); dry extract of Arctostaphylos uva-ursi (leaf); stabiliser: polyvinylpyrrolidone; beetroot concentrate; anti-caking agent: silicon dioxide; vitamin C (L-ascorbic acid); dry extract of Hibiscus sabdariffa, hibiscus (flowers); sweetener: steviol glycosides from stevia.",
-        "es": "Edulcorante: sorbitol; maltodextrina de maíz; extracto seco de Vaccinium macrocarpon, arándano rojo (fruto); Glycyrrhiza glabra, regaliz (raíz y rizoma); aroma; FOS (fructooligosacáridos); extracto seco de Arctostaphylos uva-ursi (hoja); estabilizante: polivinilpirrolidona; concentrado de remolacha; antiaglomerante: dióxido de silicio; vitamina C (ácido L-ascórbico); extracto seco de Hibiscus sabdariffa, hibisco (flores); edulcorante: glucósidos de esteviol procedentes de la estevia." },
+      "composicao": { "pt": "Edulcorante: sorbitol; maltodextrina de milho; extrato seco de Vaccinium macrocarpon, arando-vermelho 500 mg (fruto); Glycyrrhiza glabra, alcaçuz 200 mg (raiz e rizoma); aroma; FOS 160 mg (fruto-oligossacarídeos); extrato seco de Arctostaphylos uva-ursi, uva-ursina 100 mg (folha); estabilizador: polivinilpirrolidona; concentrado de beterraba; antiaglomerante: dióxido de silício; vitamina C 30 mg (ácido L-ascórbico); extrato seco de Hibiscus sabdariffa, hibisco 32 mg (flores); edulcorante: glicosídeos de esteviol provenientes da estévia.",
+        "en": "Sweetener: sorbitol; maize maltodextrin; dry extract of Vaccinium macrocarpon, cranberry 500 mg (fruit); Glycyrrhiza glabra, liquorice 200 mg (root and rhizome); flavouring; FOS 160 mg (fructo-oligosaccharides); dry extract of Arctostaphylos uva-ursi, bearberry 100 mg (leaf); stabiliser: polyvinylpyrrolidone; beetroot concentrate; anti-caking agent: silicon dioxide; vitamin C 30 mg (L-ascorbic acid); dry extract of Hibiscus sabdariffa, hibiscus 32 mg (flowers); sweetener: steviol glycosides from stevia.",
+        "es": "Edulcorante: sorbitol; maltodextrina de maíz; extracto seco de Vaccinium macrocarpon, arándano rojo 500 mg (fruto); Glycyrrhiza glabra, regaliz 200 mg (raíz y rizoma); aroma; FOS 160 mg (fructooligosacáridos); extracto seco de Arctostaphylos uva-ursi, gayuba 100 mg (hoja); estabilizante: polivinilpirrolidona; concentrado de remolacha; antiaglomerante: dióxido de silicio; vitamina C 30 mg (ácido L-ascórbico); extracto seco de Hibiscus sabdariffa, hibisco 32 mg (flores); edulcorante: glucósidos de esteviol procedentes de la estevia." },
       "modo": [
         { "pt": "Adultos: o conteúdo de um stick por dia, dissolvido em 200 ml de água.", "en": "Adults: the contents of one stick a day, dissolved in 200 ml of water.", "es": "Adultos: el contenido de un stick al día, disuelto en 200 ml de agua." }
       ],
@@ -112,7 +132,8 @@
         { "pt": "Não utilizar mais de 6 semanas sem indicação médica.", "en": "Do not use for more than 6 weeks without medical advice.", "es": "No utilizar durante más de 6 semanas sin indicación médica." },
         { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
         { "pt": "Não recomendado em pessoas que sofram de hipertensão, hipocalemia, doença renal, cardiovascular ou hepática.", "en": "Not recommended for people with hypertension, hypokalaemia, or kidney, cardiovascular or liver disease.", "es": "No recomendado en personas con hipertensión, hipopotasemia o enfermedad renal, cardiovascular o hepática." },
-        { "pt": "Deve informar o seu profissional de saúde em caso de associação deste produto a anticoagulantes ou antiagregantes plaquetários.", "en": "Tell your healthcare professional if you take this product with anticoagulants or antiplatelet agents.", "es": "Informe a su profesional sanitario si asocia este producto a anticoagulantes o antiagregantes plaquetarios." }
+        { "pt": "Deve ter especial atenção e informar o seu profissional de saúde em caso de associação deste produto a anticoagulantes ou antiagregantes plaquetários.", "en": "Take particular care and tell your healthcare professional if you take this product with anticoagulants or antiplatelet agents.", "es": "Preste especial atención e informe a su profesional sanitario si asocia este producto a anticoagulantes o antiagregantes plaquetarios." },
+        { "pt": "Não recomendado em idade inferior a 18 anos.", "en": "Not recommended for under-18s.", "es": "No recomendado en menores de 18 años." }
       ]
     },
     {
@@ -124,22 +145,26 @@
       "embalagem": { "pt": "30 cápsulas", "en": "30 capsules", "es": "30 cápsulas" },
       "resumo": { "pt": "Reforço do sistema imunitário.", "en": "Immune system support.", "es": "Refuerzo del sistema inmunitario." },
       "descricao": [
-        { "pt": "Indicado na recuperação de gripes e constipações, com redução dos sintomas de estados gripais, propriedades antibacterianas e antifúngicas, redução do cansaço e da fadiga, melhoria da força muscular, manutenção da saúde óssea e reforço do sistema imunitário.",
-          "en": "Indicated for recovery from flu and colds, reducing flu-like symptoms, with antibacterial and antifungal properties, reduced tiredness and fatigue, improved muscle strength, maintenance of bone health and immune system support.",
-          "es": "Indicado en la recuperación de gripes y resfriados, con reducción de los síntomas de los estados gripales, propiedades antibacterianas y antifúngicas, reducción del cansancio y la fatiga, mejora de la fuerza muscular, mantenimiento de la salud ósea y refuerzo del sistema inmunitario." }
+        { "pt": "Suporte imunitário estruturado e multifatorial. Indicado na recuperação de gripes e constipações, para maior resiliência em períodos de vulnerabilidade sazonal e para a redução da fadiga.",
+          "en": "Structured, multifactorial immune support. For recovery from flu and colds, greater resilience in periods of seasonal vulnerability and reduced fatigue.",
+          "es": "Soporte inmunitario estructurado y multifactorial. Indicado en la recuperación de gripes y resfriados, para una mayor resiliencia en períodos de vulnerabilidad estacional y para la reducción de la fatiga." }
       ],
-      "composicao": { "pt": "Equinácea (Echinacea purpurea), raiz; agente de volume: celulose microcristalina; agente de revestimento: gelatina bovina (cápsula); zinco (óxido de zinco); corante: carbonato de cálcio (cápsula); antiaglomerante: sais de magnésio de ácidos gordos; estabilizador: dióxido de silício; vitamina B6 (cloridrato de piridoxina); vitamina D3 (colecalciferol).",
-        "en": "Echinacea (Echinacea purpurea), root; bulking agent: microcrystalline cellulose; coating agent: bovine gelatine (capsule); zinc (zinc oxide); colour: calcium carbonate (capsule); anti-caking agent: magnesium salts of fatty acids; stabiliser: silicon dioxide; vitamin B6 (pyridoxine hydrochloride); vitamin D3 (cholecalciferol).",
-        "es": "Equinácea (Echinacea purpurea), raíz; agente de carga: celulosa microcristalina; agente de recubrimiento: gelatina bovina (cápsula); zinc (óxido de zinc); colorante: carbonato cálcico (cápsula); antiaglomerante: sales magnésicas de ácidos grasos; estabilizante: dióxido de silicio; vitamina B6 (clorhidrato de piridoxina); vitamina D3 (colecalciferol)." },
+      "composicao": { "pt": "Extrato seco de Echinacea purpurea, equinácea 250 mg (raiz); gelatina (cápsula); corante: carbonato de cálcio (cápsula); vitamina D3 50 µg (colecalciferol); antiaglomerante: celulose microcristalina; óxido de zinco 12 mg; antiaglomerantes: sais de magnésio de ácidos gordos, dióxido de silício; vitamina B6 1,4 mg (cloridrato de piridoxina).",
+        "en": "Dry extract of Echinacea purpurea, echinacea 250 mg (root); gelatine (capsule); colour: calcium carbonate (capsule); vitamin D3 50 µg (cholecalciferol); anti-caking agent: microcrystalline cellulose; zinc oxide 12 mg; anti-caking agents: magnesium salts of fatty acids, silicon dioxide; vitamin B6 1.4 mg (pyridoxine hydrochloride).",
+        "es": "Extracto seco de Echinacea purpurea, equinácea 250 mg (raíz); gelatina (cápsula); colorante: carbonato cálcico (cápsula); vitamina D3 50 µg (colecalciferol); antiaglomerante: celulosa microcristalina; óxido de zinc 12 mg; antiaglomerantes: sales magnésicas de ácidos grasos, dióxido de silicio; vitamina B6 1,4 mg (clorhidrato de piridoxina)." },
       "modo": [
-        { "pt": "Uma cápsula por dia.", "en": "One capsule a day.", "es": "Una cápsula al día." }
+        { "pt": "Adultos e crianças com mais de 12 anos: uma cápsula por dia.", "en": "Adults and children over 12: one capsule a day.", "es": "Adultos y niños mayores de 12 años: una cápsula al día." }
       ],
       "precaucoes": [
-        { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
+        { "pt": "Em caso de gravidez e amamentação, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
         { "pt": "Não indicado para crianças.", "en": "Not suitable for children.", "es": "No indicado para niños." },
         { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
-        { "pt": "Recomendada precaução em caso de doença atópica.", "en": "Use with caution in case of atopic disease.", "es": "Se recomienda precaución en caso de enfermedad atópica." },
-        { "pt": "Não tomar por tempo superior a 8 semanas.", "en": "Do not take for more than 8 weeks.", "es": "No tomar durante más de 8 semanas." }
+        { "pt": "Recomendada precaução na utilização deste suplemento em caso de doença atópica.", "en": "Use this supplement with caution in case of atopic disease.", "es": "Se recomienda precaución en el uso de este complemento en caso de enfermedad atópica." },
+        { "pt": "Não tomar por tempo superior a 8 semanas.", "en": "Do not take for more than 8 weeks.", "es": "No tomar durante más de 8 semanas." },
+        { "pt": "Não recomendado em caso de patologias do sistema imunitário.", "en": "Not recommended in case of immune system disorders.", "es": "No recomendado en caso de patologías del sistema inmunitario." },
+        { "pt": "A equinácea deve ser evitada em pacientes com doenças autoimunes, esclerose múltipla, infeção avançada pelo VIH, tuberculose e transplante de órgãos.", "en": "Echinacea should be avoided by patients with autoimmune diseases, multiple sclerosis, advanced HIV infection, tuberculosis or organ transplants.", "es": "La equinácea debe evitarse en pacientes con enfermedades autoinmunes, esclerosis múltiple, infección avanzada por VIH, tuberculosis y trasplante de órganos." },
+        { "pt": "Recomendada precaução em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Use with caution in case of hypersensitivity to plants of the Asteraceae (Compositae) family.", "es": "Se recomienda precaución en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
+        { "pt": "Recomendado a partir dos 12 anos de idade (inclusive).", "en": "Recommended from the age of 12 (inclusive).", "es": "Recomendado a partir de los 12 años de edad (inclusive)." }
       ]
     },
     {
@@ -151,58 +176,62 @@
       "embalagem": { "pt": "30 comprimidos", "en": "30 tablets", "es": "30 comprimidos" },
       "resumo": { "pt": "Bem-estar muscular, energia e menos fadiga.", "en": "Muscle well-being, energy and less fatigue.", "es": "Bienestar muscular, energía y menos fatiga." },
       "descricao": [
-        { "pt": "Bem-estar muscular, energia e diminuição da fadiga e do cansaço. Formulado com magnésio (350 mg), vitamina B6 (1,4 mg) e vitamina C (40 mg).",
-          "en": "Muscle well-being, energy and reduced tiredness and fatigue. Formulated with magnesium (350 mg), vitamin B6 (1.4 mg) and vitamin C (40 mg).",
-          "es": "Bienestar muscular, energía y disminución de la fatiga y el cansancio. Formulado con magnesio (350 mg), vitamina B6 (1,4 mg) y vitamina C (40 mg)." }
+        { "pt": "Fórmula constituída por 2 tipos de magnésio (citrato e óxido de magnésio, que correspondem a 350 mg de magnésio elementar), vitamina C e vitamina B6. Promove o bem-estar muscular e é indicado para a fadiga persistente.",
+          "en": "A formula with 2 types of magnesium (magnesium citrate and magnesium oxide, equivalent to 350 mg of elemental magnesium), vitamin C and vitamin B6. It promotes muscle well-being and is suitable for persistent fatigue.",
+          "es": "Fórmula compuesta por 2 tipos de magnesio (citrato y óxido de magnesio, que corresponden a 350 mg de magnesio elemental), vitamina C y vitamina B6. Favorece el bienestar muscular y está indicada para la fatiga persistente." },
+        { "pt": "Para cãibras frequentes, tensão muscular, atividade física intensa, fadiga persistente, stress elevado e sono pouco reparador.",
+          "en": "For frequent cramps, muscle tension, intense physical activity, persistent fatigue, high stress and unrefreshing sleep.",
+          "es": "Para calambres frecuentes, tensión muscular, actividad física intensa, fatiga persistente, estrés elevado y sueño poco reparador." }
       ],
-      "composicao": { "pt": "Citrato de magnésio; óxido de magnésio; agentes de volume: celulose microcristalina, fosfatos de cálcio; agentes de revestimento: polidextrose, carbonato de cálcio, hidroxipropilmetilcelulose, talco, triglicéridos de cadeia média; ácido ascórbico (vitamina C); antiaglomerante: sais de magnésio de ácidos gordos; cloridrato de piridoxina (vitamina B6).",
-        "en": "Magnesium citrate; magnesium oxide; bulking agents: microcrystalline cellulose, calcium phosphates; coating agents: polydextrose, calcium carbonate, hydroxypropyl methylcellulose, talc, medium-chain triglycerides; ascorbic acid (vitamin C); anti-caking agent: magnesium salts of fatty acids; pyridoxine hydrochloride (vitamin B6).",
-        "es": "Citrato de magnesio; óxido de magnesio; agentes de carga: celulosa microcristalina, fosfatos cálcicos; agentes de recubrimiento: polidextrosa, carbonato cálcico, hidroxipropilmetilcelulosa, talco, triglicéridos de cadena media; ácido ascórbico (vitamina C); antiaglomerante: sales magnésicas de ácidos grasos; clorhidrato de piridoxina (vitamina B6)." },
+      "composicao": { "pt": "Citrato de magnésio; óxido de magnésio (no total, 350 mg de magnésio elementar); agentes de volume: celulose microcristalina, fosfatos de cálcio (E 341); agentes de revestimento: álcool polivinílico (PVA), polietilenoglicol, talco; corante: carbonato de cálcio (E 170); ácido L-ascórbico (vitamina C 40 mg); antiaglomerante: sais de magnésio de ácidos gordos (E 470b); corante: E 140; cloridrato de piridoxina (vitamina B6 1,4 mg).",
+        "en": "Magnesium citrate; magnesium oxide (in total, 350 mg of elemental magnesium); bulking agents: microcrystalline cellulose, calcium phosphates (E 341); coating agents: polyvinyl alcohol (PVA), polyethylene glycol, talc; colour: calcium carbonate (E 170); L-ascorbic acid (vitamin C 40 mg); anti-caking agent: magnesium salts of fatty acids (E 470b); colour: E 140; pyridoxine hydrochloride (vitamin B6 1.4 mg).",
+        "es": "Citrato de magnesio; óxido de magnesio (en total, 350 mg de magnesio elemental); agentes de carga: celulosa microcristalina, fosfatos cálcicos (E 341); agentes de recubrimiento: alcohol polivinílico (PVA), polietilenglicol, talco; colorante: carbonato cálcico (E 170); ácido L-ascórbico (vitamina C 40 mg); antiaglomerante: sales magnésicas de ácidos grasos (E 470b); colorante: E 140; clorhidrato de piridoxina (vitamina B6 1,4 mg)." },
       "modo": [
         { "pt": "Adultos e adolescentes com mais de 16 anos: um comprimido por dia.", "en": "Adults and adolescents over 16: one tablet a day.", "es": "Adultos y adolescentes mayores de 16 años: un comprimido al día." }
       ],
       "precaucoes": [
-        { "pt": "Não exceder as dosagens recomendadas.", "en": "Do not exceed the recommended dose.", "es": "No superar la dosis recomendada." },
-        { "pt": "Não deve ser utilizado no caso de hipersensibilidade, alergia e quando estejam descritas interações de outro produto com qualquer um dos constituintes da formulação.", "en": "Do not use in case of hypersensitivity or allergy, or where interactions of another product with any of the ingredients have been described.", "es": "No utilizar en caso de hipersensibilidad o alergia, ni cuando se hayan descrito interacciones de otro producto con cualquiera de los componentes de la fórmula." },
-        { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
+        { "pt": "Não indicado em caso de gravidez ou amamentação, salvo indicação médica.", "en": "Not suitable during pregnancy or breastfeeding, unless advised by a doctor.", "es": "No indicado en caso de embarazo o lactancia, salvo indicación médica." },
+        { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
+        { "pt": "Não indicado a indivíduos com menos de 16 anos.", "en": "Not suitable for people under 16.", "es": "No indicado para menores de 16 años." },
         { "pt": "A toma de antibióticos (tetraciclinas e quinolonas) deve ser o mais afastada possível da toma de suplementos de magnésio.", "en": "Antibiotics (tetracyclines and quinolones) should be taken as far apart as possible from magnesium supplements.", "es": "La toma de antibióticos (tetraciclinas y quinolonas) debe separarse lo máximo posible de la de suplementos de magnesio." },
-        { "pt": "Pode provocar diarreia.", "en": "May cause diarrhoea.", "es": "Puede provocar diarrea." },
-        { "pt": "Não deve ser tomado por transplantados recentes.", "en": "Not to be taken by recent transplant recipients.", "es": "No debe tomarse por personas trasplantadas recientemente." }
+        { "pt": "Não deve ser tomado por transplantados recentes.", "en": "Not to be taken by recent transplant recipients.", "es": "No debe tomarse por personas trasplantadas recientemente." },
+        { "pt": "Evitar grandes quantidades de cálcio em simultâneo.", "en": "Avoid large amounts of calcium at the same time.", "es": "Evitar grandes cantidades de calcio al mismo tiempo." },
+        { "pt": "Pode provocar algum transtorno gastrointestinal, nomeadamente um ligeiro efeito laxativo.", "en": "May cause some gastrointestinal upset, in particular a mild laxative effect.", "es": "Puede provocar alguna molestia gastrointestinal, en particular un ligero efecto laxante." }
       ]
     },
     {
       "slug": "microbiota",
       "nome": "Completus Microbiota",
-      "cnp": "7100404",
-      "comprar": "https://www.nossafarmacia.pt/completus-acidophilus-plus-caps-probioticos-30/p",
+      "cnp": "7609354",
       "imagens": { "angulos": 5, "loop": true, "inicio": 0 },
       "embalagem": { "pt": "30 cápsulas", "en": "30 capsules", "es": "30 cápsulas" },
       "resumo": { "pt": "Para uma microbiota intestinal saudável.", "en": "For a healthy gut microbiota.", "es": "Para una microbiota intestinal saludable." },
       "descricao": [
-        { "pt": "Formulado com 7 estirpes de probióticos e betaglucano, contribui para uma microbiota intestinal saudável.",
-          "en": "Formulated with 7 probiotic strains and beta-glucan, it contributes to a healthy gut microbiota.",
-          "es": "Formulado con 7 cepas de probióticos y betaglucano, contribuye a una microbiota intestinal saludable." },
-        { "pt": "Reforço do sistema imunitário, prevenção de doenças e bem-estar geral. 280 milhões de UFC por estirpe e por cápsula.",
-          "en": "Immune system support, disease prevention and general well-being. 280 million CFU per strain per capsule.",
-          "es": "Refuerzo del sistema inmunitario, prevención de enfermedades y bienestar general. 280 millones de UFC por cepa y por cápsula." }
+        { "pt": "Formulado com 7 estirpes de probióticos e betaglucano, contribui para uma microbiota intestinal saudável. 280 milhões de UFC por estirpe e por cápsula.",
+          "en": "Formulated with 7 probiotic strains and beta-glucan, it contributes to a healthy gut microbiota. 280 million CFU per strain per capsule.",
+          "es": "Formulado con 7 cepas de probióticos y betaglucano, contribuye a una microbiota intestinal saludable. 280 millones de UFC por cepa y por cápsula." },
+        { "pt": "Reforço do sistema imunitário, prevenção de doenças e bem-estar geral.",
+          "en": "Immune system support, disease prevention and general well-being.",
+          "es": "Refuerzo del sistema inmunitario, prevención de enfermedades y bienestar general." }
       ],
-      "composicao": { "pt": "Bifidobacterium lactis, Bifidobacterium bifidum, Bifidobacterium longum, Lactobacillus acidophilus, Lactobacillus casei, Lactobacillus rhamnosus e Streptococcus thermophilus (2,8 × 10⁸ UFC cada); betaglucano; agente de volume: maltodextrina; antiaglomerante: estearato de magnésio vegetal.",
-        "en": "Bifidobacterium lactis, Bifidobacterium bifidum, Bifidobacterium longum, Lactobacillus acidophilus, Lactobacillus casei, Lactobacillus rhamnosus and Streptococcus thermophilus (2.8 × 10⁸ CFU each); beta-glucan; bulking agent: maltodextrin; anti-caking agent: vegetable magnesium stearate.",
-        "es": "Bifidobacterium lactis, Bifidobacterium bifidum, Bifidobacterium longum, Lactobacillus acidophilus, Lactobacillus casei, Lactobacillus rhamnosus y Streptococcus thermophilus (2,8 × 10⁸ UFC cada una); betaglucano; agente de carga: maltodextrina; antiaglomerante: estearato de magnesio vegetal." },
+      "composicao": { "pt": "Bifidobacterium lactis, Bifidobacterium bifidum, Bifidobacterium longum, Lactobacillus acidophilus, Lactobacillus casei, Lactobacillus rhamnosus e Streptococcus thermophilus (280 milhões de UFC por estirpe e por cápsula); betaglucano (5,33 mg por cápsula); agente de volume: maltodextrina de milho; agente de revestimento: hidroxipropilmetilcelulose (cápsula); corante: carbonato de cálcio (cápsula); antiaglomerantes: celulose microcristalina, sais de magnésio de ácidos gordos, dióxido de silício.",
+        "en": "Bifidobacterium lactis, Bifidobacterium bifidum, Bifidobacterium longum, Lactobacillus acidophilus, Lactobacillus casei, Lactobacillus rhamnosus and Streptococcus thermophilus (280 million CFU per strain per capsule); beta-glucan (5.33 mg per capsule); bulking agent: maize maltodextrin; coating agent: hydroxypropyl methylcellulose (capsule); colour: calcium carbonate (capsule); anti-caking agents: microcrystalline cellulose, magnesium salts of fatty acids, silicon dioxide.",
+        "es": "Bifidobacterium lactis, Bifidobacterium bifidum, Bifidobacterium longum, Lactobacillus acidophilus, Lactobacillus casei, Lactobacillus rhamnosus y Streptococcus thermophilus (280 millones de UFC por cepa y por cápsula); betaglucano (5,33 mg por cápsula); agente de carga: maltodextrina de maíz; agente de recubrimiento: hidroxipropilmetilcelulosa (cápsula); colorante: carbonato cálcico (cápsula); antiaglomerantes: celulosa microcristalina, sales magnésicas de ácidos grasos, dióxido de silicio." },
       "modo": [
-        { "pt": "Adultos: uma cápsula por dia, antes do almoço.", "en": "Adults: one capsule a day, before lunch.", "es": "Adultos: una cápsula al día, antes de la comida." }
+        { "pt": "Adultos e adolescentes: uma cápsula por dia, antes do almoço.", "en": "Adults and adolescents: one capsule a day, before lunch.", "es": "Adultos y adolescentes: una cápsula al día, antes de la comida." }
       ],
       "precaucoes": [
         { "pt": "Não exceder as dosagens recomendadas.", "en": "Do not exceed the recommended dose.", "es": "No superar la dosis recomendada." },
         { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
-        { "pt": "Não recomendado no caso de hipersensibilidade e alergia a qualquer um dos constituintes da formulação.", "en": "Not recommended in case of hypersensitivity or allergy to any of the ingredients.", "es": "No recomendado en caso de hipersensibilidad o alergia a cualquiera de los componentes de la fórmula." }
+        { "pt": "Não recomendado no caso de hipersensibilidade e alergia a qualquer um dos constituintes da formulação.", "en": "Not recommended in case of hypersensitivity or allergy to any of the ingredients.", "es": "No recomendado en caso de hipersensibilidad o alergia a cualquiera de los componentes de la fórmula." },
+        { "pt": "Contém lactose e proteína do leite.", "en": "Contains lactose and milk protein.", "es": "Contiene lactosa y proteína de la leche." },
+        { "pt": "Não indicado para crianças.", "en": "Not suitable for children.", "es": "No indicado para niños." }
       ]
     },
     {
       "slug": "propolis",
       "nome": "Completus Própolis Spray",
       "cnp": "7063305",
-      "comprar": "https://www.nossafarmacia.pt/completus-propolis-spray-garganta-50ml/p",
       "imagens": { "angulos": 3, "loop": false, "inicio": 1 },
       "embalagem": { "pt": "Spray de 50 ml", "en": "50 ml spray", "es": "Spray de 50 ml" },
       "resumo": { "pt": "Alívio da garganta irritada, seca e inflamada.", "en": "Relief for an irritated, dry and inflamed throat.", "es": "Alivio de la garganta irritada, seca e inflamada." },
@@ -223,12 +252,13 @@
         { "pt": "Crianças com mais de 4 anos: vaporizar uma vez por dia.", "en": "Children over 4: spray once a day.", "es": "Niños mayores de 4 años: pulverizar una vez al día." }
       ],
       "precaucoes": [
-        { "pt": "Não exceder as dosagens recomendadas.", "en": "Do not exceed the recommended dose.", "es": "No superar la dosis recomendada." },
-        { "pt": "O consumo excessivo pode ter efeitos laxativos.", "en": "Excessive consumption may have laxative effects.", "es": "Un consumo excesivo puede tener efectos laxantes." },
+        { "pt": "Não indicado em caso de gravidez ou amamentação, salvo indicação médica.", "en": "Not suitable during pregnancy or breastfeeding, unless advised by a doctor.", "es": "No indicado en caso de embarazo o lactancia, salvo indicación médica." },
+        { "pt": "Não deve ser utilizado no caso de hipersensibilidade, alergia e quando estejam descritas interações de outro produto com qualquer um dos constituintes da formulação.", "en": "Do not use in case of hypersensitivity or allergy, or where interactions of another product with any of the ingredients have been described.", "es": "No utilizar en caso de hipersensibilidad o alergia, ni cuando se hayan descrito interacciones de otro producto con cualquiera de los componentes de la fórmula." },
+        { "pt": "Não indicado a crianças com menos de 4 anos.", "en": "Not suitable for children under 4.", "es": "No indicado para niños menores de 4 años." },
         { "pt": "Recomendada precaução em doentes asmáticos ou atópicos.", "en": "Use with caution in asthmatic or atopic patients.", "es": "Se recomienda precaución en pacientes asmáticos o atópicos." },
         { "pt": "Não recomendado em caso de alergia ao pólen ou a abelhas.", "en": "Not recommended in case of allergy to pollen or bees.", "es": "No recomendado en caso de alergia al polen o a las abejas." },
-        { "pt": "Não deve ser utilizado no caso de hipersensibilidade, alergia e quando estejam descritas interações de outro produto com qualquer um dos constituintes da formulação.", "en": "Do not use in case of hypersensitivity or allergy, or where interactions of another product with any of the ingredients have been described.", "es": "No utilizar en caso de hipersensibilidad o alergia, ni cuando se hayan descrito interacciones de otro producto con cualquiera de los componentes de la fórmula." },
-        { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." }
+        { "pt": "O consumo excessivo pode ter efeitos laxativos.", "en": "Excessive consumption may have laxative effects.", "es": "Un consumo excesivo puede tener efectos laxantes." },
+        { "pt": "Não exceder a toma diária recomendada.", "en": "Do not exceed the recommended daily dose.", "es": "No superar la toma diaria recomendada." }
       ]
     },
     {
@@ -243,20 +273,26 @@
         { "pt": "Formulado com melatonina (1,9 mg), valeriana, camomila e passiflora. Indicado para insónias e dificuldade em adormecer.",
           "en": "Formulated with melatonin (1.9 mg), valerian, chamomile and passionflower. Indicated for insomnia and difficulty falling asleep.",
           "es": "Formulado con melatonina (1,9 mg), valeriana, manzanilla y pasiflora. Indicado para el insomnio y la dificultad para conciliar el sueño." },
-        { "pt": "A melatonina, a hormona do sono, reduz o tempo necessário para adormecer. A fórmula é enriquecida com um complexo de plantas que contribuem para um sono relaxante.",
-          "en": "Melatonin, the sleep hormone, reduces the time it takes to fall asleep. The formula is enriched with a plant complex that contributes to restful sleep.",
-          "es": "La melatonina, la hormona del sueño, reduce el tiempo necesario para conciliar el sueño. La fórmula está enriquecida con un complejo de plantas que contribuyen a un sueño relajante." }
+        { "pt": "A melatonina, a hormona do sono, reduz o tempo necessário para adormecer. Não cria dependência.",
+          "en": "Melatonin, the sleep hormone, reduces the time it takes to fall asleep. It is not habit-forming.",
+          "es": "La melatonina, la hormona del sueño, reduce el tiempo necesario para conciliar el sueño. No crea dependencia." },
+        { "pt": "Suporte ao relaxamento físico e mental, ideal em fases de maior tensão emocional. Ajuda em situações de jet lag.",
+          "en": "Supports physical and mental relaxation, ideal in periods of greater emotional tension. Helps with jet lag.",
+          "es": "Favorece la relajación física y mental, ideal en fases de mayor tensión emocional. Ayuda en situaciones de jet lag." }
       ],
-      "composicao": { "pt": "Antiaglomerante: celulose microcristalina; extrato seco concentrado de Passiflora incarnata, passiflora (partes aéreas); estabilizador: amido de milho; antiaglomerante: polivinilpolipirrolidona; extrato seco concentrado de Valeriana officinalis, valeriana (raiz); extrato seco concentrado de Matricaria chamomilla, camomila (flor); antiaglomerantes: talco, sais de magnésio de ácidos gordos; melatonina; antiaglomerante: dióxido de silício.",
-        "en": "Anti-caking agent: microcrystalline cellulose; concentrated dry extract of Passiflora incarnata, passionflower (aerial parts); stabiliser: maize starch; anti-caking agent: polyvinylpolypyrrolidone; concentrated dry extract of Valeriana officinalis, valerian (root); concentrated dry extract of Matricaria chamomilla, chamomile (flower); anti-caking agents: talc, magnesium salts of fatty acids; melatonin; anti-caking agent: silicon dioxide.",
-        "es": "Antiaglomerante: celulosa microcristalina; extracto seco concentrado de Passiflora incarnata, pasiflora (partes aéreas); estabilizante: almidón de maíz; antiaglomerante: polivinilpolipirrolidona; extracto seco concentrado de Valeriana officinalis, valeriana (raíz); extracto seco concentrado de Matricaria chamomilla, manzanilla (flor); antiaglomerantes: talco, sales magnésicas de ácidos grasos; melatonina; antiaglomerante: dióxido de silicio." },
+      "composicao": { "pt": "Antiaglomerante: celulose microcristalina; extrato seco concentrado de Passiflora incarnata, passiflora 100 mg (partes aéreas); estabilizador: amido de milho; antiaglomerante: polivinilpolipirrolidona; extrato seco concentrado de Valeriana officinalis, valeriana 25 mg (raiz); extrato seco concentrado de Matricaria chamomilla, camomila 12,5 mg (flor); antiaglomerantes: talco, sais de magnésio de ácidos gordos; melatonina 1,9 mg; antiaglomerante: dióxido de silício.",
+        "en": "Anti-caking agent: microcrystalline cellulose; concentrated dry extract of Passiflora incarnata, passionflower 100 mg (aerial parts); stabiliser: maize starch; anti-caking agent: polyvinylpolypyrrolidone; concentrated dry extract of Valeriana officinalis, valerian 25 mg (root); concentrated dry extract of Matricaria chamomilla, chamomile 12.5 mg (flower); anti-caking agents: talc, magnesium salts of fatty acids; melatonin 1.9 mg; anti-caking agent: silicon dioxide.",
+        "es": "Antiaglomerante: celulosa microcristalina; extracto seco concentrado de Passiflora incarnata, pasiflora 100 mg (partes aéreas); estabilizante: almidón de maíz; antiaglomerante: polivinilpolipirrolidona; extracto seco concentrado de Valeriana officinalis, valeriana 25 mg (raíz); extracto seco concentrado de Matricaria chamomilla, manzanilla 12,5 mg (flor); antiaglomerantes: talco, sales magnésicas de ácidos grasos; melatonina 1,9 mg; antiaglomerante: dióxido de silicio." },
       "modo": [
         { "pt": "Adultos: um comprimido 30 minutos antes de dormir.", "en": "Adults: one tablet 30 minutes before bedtime.", "es": "Adultos: un comprimido 30 minutos antes de dormir." }
       ],
       "precaucoes": [
-        { "pt": "Não exceder as dosagens recomendadas.", "en": "Do not exceed the recommended dose.", "es": "No superar la dosis recomendada." },
-        { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
-        { "pt": "Não deve ser utilizado no caso de hipersensibilidade, alergia e quando estejam descritas interações de outro produto com qualquer um dos constituintes da formulação.", "en": "Do not use in case of hypersensitivity or allergy, or where interactions of another product with any of the ingredients have been described.", "es": "No utilizar en caso de hipersensibilidad o alergia, ni cuando se hayan descrito interacciones de otro producto con cualquiera de los componentes de la fórmula." }
+        { "pt": "Em caso de gravidez e amamentação, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
+        { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
+        { "pt": "Não indicado a indivíduos com menos de 18 anos.", "en": "Not suitable for people under 18.", "es": "No indicado para menores de 18 años." },
+        { "pt": "Não recomendado em utentes com histórico de problemas de fígado.", "en": "Not recommended for people with a history of liver problems.", "es": "No recomendado en personas con antecedentes de problemas de hígado." },
+        { "pt": "Recomendada precaução em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Use with caution in case of hypersensitivity to plants of the Asteraceae (Compositae) family.", "es": "Se recomienda precaución en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
+        { "pt": "Informe o seu médico ou farmacêutico se estiver a tomar ou vier a tomar medicamentos.", "en": "Tell your doctor or pharmacist if you are taking, or are going to take, any medicines.", "es": "Informe a su médico o farmacéutico si está tomando o va a tomar medicamentos." }
       ]
     },
     {
@@ -268,23 +304,28 @@
       "embalagem": { "pt": "20 comprimidos", "en": "20 tablets", "es": "20 comprimidos" },
       "resumo": { "pt": "Regularização do trânsito intestinal.", "en": "Helps regulate bowel movements.", "es": "Regulación del tránsito intestinal." },
       "descricao": [
-        { "pt": "Indicado para situações de obstipação e para a regularização do trânsito intestinal. Formulado com sene, cáscara-sagrada, aveia, funcho e ruibarbo.",
-          "en": "Indicated for constipation and to help regulate bowel movements. Formulated with senna, cascara sagrada, oat, fennel and rhubarb.",
-          "es": "Indicado para situaciones de estreñimiento y para la regulación del tránsito intestinal. Formulado con sen, cáscara sagrada, avena, hinojo y ruibarbo." }
+        { "pt": "Constituído por sene, cáscara-sagrada, funcho e aveia.",
+          "en": "Made with senna, cascara sagrada, fennel and oat.",
+          "es": "Compuesto por sen, cáscara sagrada, hinojo y avena." },
+        { "pt": "Indicado para situações de obstipação e para a regularização do trânsito intestinal.",
+          "en": "For constipation and to help regulate bowel movements.",
+          "es": "Indicado para situaciones de estreñimiento y para la regularización del tránsito intestinal." }
       ],
-      "composicao": { "pt": "Antiaglomerantes: fosfato tricálcico, celulose microcristalina; Rhamnus purshiana, cáscara-sagrada (casca); extrato seco de Cassia angustifolia, sene (folhas); Foeniculum vulgare, funcho* (fruto); gelificante: polivinilpirrolidona; Avena sativa, aveia (partes aéreas); Rheum palmatum, ruibarbo (raiz); antiaglomerantes: carboximetilcelulose de sódio reticulada, talco, sais de magnésio de ácidos gordos, dióxido de silício. *Pode conter vestígios de glúten.",
-        "en": "Anti-caking agents: tricalcium phosphate, microcrystalline cellulose; Rhamnus purshiana, cascara sagrada (bark); dry extract of Cassia angustifolia, senna (leaves); Foeniculum vulgare, fennel* (fruit); gelling agent: polyvinylpyrrolidone; Avena sativa, oat (aerial parts); Rheum palmatum, rhubarb (root); anti-caking agents: cross-linked sodium carboxymethylcellulose, talc, magnesium salts of fatty acids, silicon dioxide. *May contain traces of gluten.",
-        "es": "Antiaglomerantes: fosfato tricálcico, celulosa microcristalina; Rhamnus purshiana, cáscara sagrada (corteza); extracto seco de Cassia angustifolia, sen (hojas); Foeniculum vulgare, hinojo* (fruto); gelificante: polivinilpirrolidona; Avena sativa, avena (partes aéreas); Rheum palmatum, ruibarbo (raíz); antiaglomerantes: carboximetilcelulosa sódica reticulada, talco, sales magnésicas de ácidos grasos, dióxido de silicio. *Puede contener trazas de gluten." },
+      "composicao": { "pt": "Antiaglomerantes: fosfato tricálcico, celulose microcristalina; Rhamnus purshiana, cáscara-sagrada 60 mg (casca); extrato seco de Cassia angustifolia, sene 50 mg (folhas); Foeniculum vulgare, funcho 35 mg (fruto); gelificante: polivinilpirrolidona; Avena sativa, aveia 25 mg (partes aéreas); Rheum palmatum, ruibarbo 20 mg (raiz); antiaglomerantes: carboximetilcelulose de sódio reticulada, talco, sais de magnésio de ácidos gordos, dióxido de silício.",
+        "en": "Anti-caking agents: tricalcium phosphate, microcrystalline cellulose; Rhamnus purshiana, cascara sagrada 60 mg (bark); dry extract of Cassia angustifolia, senna 50 mg (leaves); Foeniculum vulgare, fennel 35 mg (fruit); gelling agent: polyvinylpyrrolidone; Avena sativa, oat 25 mg (aerial parts); Rheum palmatum, rhubarb 20 mg (root); anti-caking agents: cross-linked sodium carboxymethylcellulose, talc, magnesium salts of fatty acids, silicon dioxide.",
+        "es": "Antiaglomerantes: fosfato tricálcico, celulosa microcristalina; Rhamnus purshiana, cáscara sagrada 60 mg (corteza); extracto seco de Cassia angustifolia, sen 50 mg (hojas); Foeniculum vulgare, hinojo 35 mg (fruto); gelificante: polivinilpirrolidona; Avena sativa, avena 25 mg (partes aéreas); Rheum palmatum, ruibarbo 20 mg (raíz); antiaglomerantes: carboximetilcelulosa sódica reticulada, talco, sales magnésicas de ácidos grasos, dióxido de silicio." },
       "modo": [
         { "pt": "Adultos e adolescentes com mais de 12 anos: um comprimido por dia, ao deitar.", "en": "Adults and adolescents over 12: one tablet a day, at bedtime.", "es": "Adultos y adolescentes mayores de 12 años: un comprimido al día, al acostarse." }
       ],
       "precaucoes": [
-        { "pt": "Não exceder as dosagens recomendadas.", "en": "Do not exceed the recommended dose.", "es": "No superar la dosis recomendada." },
-        { "pt": "Não utilizar em caso de gravidez e aleitamento nem em crianças com menos de 12 anos.", "en": "Do not use during pregnancy and breastfeeding or in children under 12.", "es": "No utilizar en caso de embarazo y lactancia ni en niños menores de 12 años." },
-        { "pt": "Não deve ser utilizado no caso de hipersensibilidade, alergia e quando estejam descritas interações de outro produto com qualquer um dos constituintes da formulação.", "en": "Do not use in case of hypersensitivity or allergy, or where interactions of another product with any of the ingredients have been described.", "es": "No utilizar en caso de hipersensibilidad o alergia, ni cuando se hayan descrito interacciones de otro producto con cualquiera de los componentes de la fórmula." },
-        { "pt": "Não utilizar em situações de obstrução intestinal, dor abdominal de origem desconhecida ou doença inflamatória intestinal (doença de Crohn, síndrome do intestino irritável, entre outras).", "en": "Do not use in case of intestinal obstruction, abdominal pain of unknown origin or inflammatory bowel disease (Crohn’s disease, irritable bowel syndrome, among others).", "es": "No utilizar en caso de obstrucción intestinal, dolor abdominal de origen desconocido o enfermedad inflamatoria intestinal (enfermedad de Crohn, síndrome del intestino irritable, entre otras)." },
+        { "pt": "Não indicado em caso de gravidez ou amamentação, salvo indicação médica.", "en": "Not suitable during pregnancy or breastfeeding, unless advised by a doctor.", "es": "No indicado en caso de embarazo o lactancia, salvo indicación médica." },
+        { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
+        { "pt": "Não indicado a crianças com menos de 12 anos.", "en": "Not suitable for children under 12.", "es": "No indicado para niños menores de 12 años." },
+        { "pt": "Não utilizar por um período prolongado.", "en": "Do not use for a prolonged period.", "es": "No utilizar durante un período prolongado." },
+        { "pt": "Não recomendado em caso de alergia a plantas da família das Apiaceae (Umbelliferae).", "en": "Not recommended in case of allergy to plants of the Apiaceae (Umbelliferae) family.", "es": "No recomendado en caso de alergia a plantas de la familia Apiaceae (Umbelliferae)." },
+        { "pt": "Não utilizar em situações de obstrução intestinal, dor abdominal de origem desconhecida ou doença inflamatória intestinal (por exemplo, doença de Crohn ou síndrome do intestino irritável).", "en": "Do not use in case of intestinal obstruction, abdominal pain of unknown origin or inflammatory bowel disease (for example, Crohn’s disease or irritable bowel syndrome).", "es": "No utilizar en caso de obstrucción intestinal, dolor abdominal de origen desconocido o enfermedad inflamatoria intestinal (por ejemplo, enfermedad de Crohn o síndrome del intestino irritable)." },
         { "pt": "Em caso de diarreia ou dores abdominais, interromper a toma e consultar o médico ou o farmacêutico.", "en": "In case of diarrhoea or abdominal pain, stop taking it and consult your doctor or pharmacist.", "es": "En caso de diarrea o dolor abdominal, interrumpir la toma y consultar al médico o al farmacéutico." },
-        { "pt": "Não utilizar por um período prolongado sem consultar um profissional de saúde.", "en": "Do not use for a prolonged period without consulting a healthcare professional.", "es": "No utilizar durante un período prolongado sin consultar a un profesional sanitario." }
+        { "pt": "Contém aveia e pode conter vestígios de glúten.", "en": "Contains oat and may contain traces of gluten.", "es": "Contiene avena y puede contener trazas de gluten." }
       ]
     },
     {
@@ -296,49 +337,60 @@
       "embalagem": { "pt": "20 comprimidos efervescentes", "en": "20 effervescent tablets", "es": "20 comprimidos efervescentes" },
       "resumo": { "pt": "Reforço do sistema imunitário e menos cansaço.", "en": "Immune support and less tiredness.", "es": "Refuerzo del sistema inmunitario y menos cansancio." },
       "descricao": [
-        { "pt": "Reforço do sistema imunitário e diminuição da fadiga e do cansaço. Formulado com 1000 mg de vitamina C, com sabor a laranja.",
-          "en": "Immune system support and reduced tiredness and fatigue. Formulated with 1000 mg of vitamin C, orange flavour.",
-          "es": "Refuerzo del sistema inmunitario y disminución de la fatiga y el cansancio. Formulado con 1000 mg de vitamina C, con sabor a naranja." }
+        { "pt": "Constituído por 1000 mg de vitamina C.",
+          "en": "Contains 1000 mg of vitamin C.",
+          "es": "Compuesto por 1000 mg de vitamina C." },
+        { "pt": "Suporte imunitário de base, proteção antioxidante em períodos de maior exigência fisiológica e diminuição da fadiga e do cansaço.",
+          "en": "Basic immune support, antioxidant protection in periods of greater physiological demand, and reduced tiredness and fatigue.",
+          "es": "Soporte inmunitario de base, protección antioxidante en períodos de mayor exigencia fisiológica y disminución de la fatiga y el cansancio." },
+        { "pt": "Sabor a laranja. Sem açúcar.",
+          "en": "Orange flavour. Sugar-free.",
+          "es": "Sabor a naranja. Sin azúcar." }
       ],
-      "composicao": { "pt": "Regulador de acidez: ácido cítrico; vitamina C (ácido L-ascórbico); regulador de acidez: carbonato de sódio; agentes de endurecimento: sorbitol, polietilenoglicol; aroma de laranja; edulcorantes: aspartame, sacarina; corante: E 110.",
-        "en": "Acidity regulator: citric acid; vitamin C (L-ascorbic acid); acidity regulator: sodium carbonate; firming agents: sorbitol, polyethylene glycol; orange flavouring; sweeteners: aspartame, saccharin; colour: E 110.",
-        "es": "Corrector de acidez: ácido cítrico; vitamina C (ácido L-ascórbico); corrector de acidez: carbonato sódico; agentes endurecedores: sorbitol, polietilenglicol; aroma de naranja; edulcorantes: aspartamo, sacarina; colorante: E 110." },
+      "composicao": { "pt": "Regulador de acidez: ácido cítrico; vitamina C 1000 mg (ácido L-ascórbico); regulador de acidez: carbonato de sódio; agentes de endurecimento: sorbitol, polietilenoglicol; aroma de laranja; edulcorantes: aspartame, sacarina; corante: E 110.",
+        "en": "Acidity regulator: citric acid; vitamin C 1000 mg (L-ascorbic acid); acidity regulator: sodium carbonate; firming agents: sorbitol, polyethylene glycol; orange flavouring; sweeteners: aspartame, saccharin; colour: E 110.",
+        "es": "Corrector de acidez: ácido cítrico; vitamina C 1000 mg (ácido L-ascórbico); corrector de acidez: carbonato sódico; agentes endurecedores: sorbitol, polietilenglicol; aroma de naranja; edulcorantes: aspartamo, sacarina; colorante: E 110." },
       "modo": [
         { "pt": "Adultos e adolescentes com mais de 12 anos: um comprimido por dia, dissolvido num copo de água.", "en": "Adults and adolescents over 12: one tablet a day, dissolved in a glass of water.", "es": "Adultos y adolescentes mayores de 12 años: un comprimido al día, disuelto en un vaso de agua." }
       ],
       "precaucoes": [
-        { "pt": "Não exceder as dosagens recomendadas.", "en": "Do not exceed the recommended dose.", "es": "No superar la dosis recomendada." },
-        { "pt": "O consumo excessivo pode ter efeitos laxativos.", "en": "Excessive consumption may have laxative effects.", "es": "Un consumo excesivo puede tener efectos laxantes." },
-        { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
-        { "pt": "Não deve ser utilizado no caso de hipersensibilidade, alergia e quando estejam descritas interações de outro produto com qualquer um dos constituintes da formulação.", "en": "Do not use in case of hypersensitivity or allergy, or where interactions of another product with any of the ingredients have been described.", "es": "No utilizar en caso de hipersensibilidad o alergia, ni cuando se hayan descrito interacciones de otro producto con cualquiera de los componentes de la fórmula." },
+        { "pt": "Em caso de gravidez e amamentação, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
+        { "pt": "Não indicado para crianças com idade inferior a 12 anos.", "en": "Not suitable for children under 12.", "es": "No indicado para niños menores de 12 años." },
+        { "pt": "Não indicado em situação de hipersensibilidade à vitamina C ou a qualquer outro componente, na pré-existência de cálculos renais e insuficiência renal grave ou terminal, em doenças associadas à retenção de ferro, na deficiência em glicose-6-fosfato desidrogenase (G-6-PD) e em casos de fenilcetonúria ou úlcera gástrica.", "en": "Not suitable in case of hypersensitivity to vitamin C or any other ingredient, pre-existing kidney stones or severe or end-stage kidney failure, diseases associated with iron retention, glucose-6-phosphate dehydrogenase (G6PD) deficiency, phenylketonuria or gastric ulcer.", "es": "No indicado en caso de hipersensibilidad a la vitamina C o a cualquier otro componente, en presencia previa de cálculos renales e insuficiencia renal grave o terminal, en enfermedades asociadas a la retención de hierro, en el déficit de glucosa-6-fosfato deshidrogenasa (G6PD) y en casos de fenilcetonuria o úlcera gástrica." },
+        { "pt": "Em doses elevadas pode causar diarreia, náuseas, vómitos, dor abdominal, indigestão, dor de cabeça e doenças renais e urinárias.", "en": "In high doses it may cause diarrhoea, nausea, vomiting, abdominal pain, indigestion, headache, and kidney and urinary disorders.", "es": "En dosis elevadas puede causar diarrea, náuseas, vómitos, dolor abdominal, indigestión, dolor de cabeza y enfermedades renales y urinarias." },
+        { "pt": "Hipertensos não devem tomar comprimidos efervescentes.", "en": "People with high blood pressure should not take effervescent tablets.", "es": "Las personas hipertensas no deben tomar comprimidos efervescentes." },
         { "pt": "Contém uma fonte de fenilalanina e edulcorantes.", "en": "Contains a source of phenylalanine and sweeteners.", "es": "Contiene una fuente de fenilalanina y edulcorantes." }
       ]
     },
     {
       "slug": "vitamina-d",
       "nome": "Completus Vitamina D 4000 UI",
-      "cnp": "7100362",
-      "comprar": "https://www.nossafarmacia.pt/completus-vitamina-d-comp-60/p",
+      "cnp": "7609362",
       "imagens": { "angulos": 5, "loop": true, "inicio": 0 },
-      "embalagem": { "pt": "60 comprimidos", "en": "60 tablets", "es": "60 comprimidos" },
-      "resumo": { "pt": "Sistema imunitário, ossos e dentes.", "en": "Immune system, bones and teeth.", "es": "Sistema inmunitario, huesos y dientes." },
+      "embalagem": { "pt": "60 cápsulas", "en": "60 capsules", "es": "60 cápsulas" },
+      "resumo": { "pt": "Reforço do sistema imunitário e manutenção dos ossos.", "en": "Immune system support and bone maintenance.", "es": "Refuerzo del sistema inmunitario y mantenimiento de los huesos." },
       "descricao": [
-        { "pt": "Alto teor em vitamina D para o reforço do sistema imunitário e a manutenção de ossos e dentes normais.",
-          "en": "High vitamin D content to support the immune system and maintain normal bones and teeth.",
-          "es": "Alto contenido en vitamina D para el refuerzo del sistema inmunitario y el mantenimiento de huesos y dientes normales." }
+        { "pt": "Alto teor em vitamina D para o reforço do sistema imunitário e a manutenção dos ossos.",
+          "en": "High in vitamin D to support the immune system and the maintenance of bones.",
+          "es": "Alto contenido en vitamina D para el refuerzo del sistema inmunitario y el mantenimiento de los huesos." },
+        { "pt": "Mantém a densidade óssea, reforça o sistema imunitário, contribui para o normal funcionamento muscular e promove a absorção do cálcio e do fósforo.",
+          "en": "Maintains bone density, supports the immune system, contributes to normal muscle function and promotes the absorption of calcium and phosphorus.",
+          "es": "Mantiene la densidad ósea, refuerza el sistema inmunitario, contribuye al funcionamiento normal de los músculos y favorece la absorción del calcio y del fósforo." }
       ],
-      "composicao": { "pt": "Agente de volume: celulose microcristalina; antiaglomerante: estearato de magnésio vegetal; estabilizador: dióxido de silício; vitamina D3 (colecalciferol).",
-        "en": "Bulking agent: microcrystalline cellulose; anti-caking agent: vegetable magnesium stearate; stabiliser: silicon dioxide; vitamin D3 (cholecalciferol).",
-        "es": "Agente de carga: celulosa microcristalina; antiaglomerante: estearato de magnesio vegetal; estabilizante: dióxido de silicio; vitamina D3 (colecalciferol)." },
+      "composicao": { "pt": "Óleo vegetal de soja; gelatina (cápsula); estabilizadores: glicerol, xarope de sorbitol; vitamina D 4000 UI (colecalciferol); corante: óxidos e hidróxidos de ferro; antioxidante: extrato rico em tocoferóis.",
+        "en": "Soya vegetable oil; gelatine (capsule); stabilisers: glycerol, sorbitol syrup; vitamin D 4000 IU (cholecalciferol); colour: iron oxides and hydroxides; antioxidant: tocopherol-rich extract.",
+        "es": "Aceite vegetal de soja; gelatina (cápsula); estabilizantes: glicerol, jarabe de sorbitol; vitamina D 4000 UI (colecalciferol); colorante: óxidos e hidróxidos de hierro; antioxidante: extracto rico en tocoferoles." },
       "modo": [
-        { "pt": "Adultos e crianças com mais de 11 anos: um comprimido por dia, antes do almoço.", "en": "Adults and children over 11: one tablet a day, before lunch.", "es": "Adultos y niños mayores de 11 años: un comprimido al día, antes de la comida." }
+        { "pt": "Adultos e crianças com 12 anos ou mais: uma cápsula por dia, ao almoço.", "en": "Adults and children aged 12 and over: one capsule a day, at lunch.", "es": "Adultos y niños a partir de 12 años: una cápsula al día, en la comida." }
       ],
       "precaucoes": [
-        { "pt": "Não exceder as dosagens recomendadas.", "en": "Do not exceed the recommended dose.", "es": "No superar la dosis recomendada." },
-        { "pt": "Em caso de gravidez e aleitamento, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
-        { "pt": "Não recomendado no caso de hipersensibilidade e alergia a qualquer um dos constituintes da formulação.", "en": "Not recommended in case of hypersensitivity or allergy to any of the ingredients.", "es": "No recomendado en caso de hipersensibilidad o alergia a cualquiera de los componentes de la fórmula." },
-        { "pt": "Pode ocorrer fraqueza, dores de cabeça, musculares e ósseas, perda de apetite e perturbações gastrointestinais.", "en": "Weakness, headache, muscle and bone pain, loss of appetite and gastrointestinal disturbances may occur.", "es": "Pueden aparecer debilidad, dolor de cabeza, muscular y óseo, pérdida de apetito y trastornos gastrointestinales." },
-        { "pt": "Não recomendado em crianças com menos de 11 anos.", "en": "Not recommended for children under 11.", "es": "No recomendado en niños menores de 11 años." }
+        { "pt": "Em caso de gravidez e amamentação, a toma deve ser feita sob indicação médica.", "en": "During pregnancy and breastfeeding, take only under medical advice.", "es": "En caso de embarazo y lactancia, tomar solo bajo indicación médica." },
+        { "pt": "Não indicado para crianças com idade inferior a 11 anos.", "en": "Not suitable for children under 11.", "es": "No indicado para niños menores de 11 años." },
+        { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
+        { "pt": "Não indicado se os níveis de cálcio no sangue estiverem elevados (hipercalcemia) ou em caso de insuficiência renal.", "en": "Not suitable if your blood calcium levels are high (hypercalcaemia) or in case of kidney failure.", "es": "No indicado si los niveles de calcio en sangre están elevados (hipercalcemia) o en caso de insuficiencia renal." },
+        { "pt": "Em caso de toma prolongada, o seu médico poderá pedir-lhe que faça análises para controlar os seus níveis de cálcio no sangue.", "en": "With prolonged use, your doctor may ask you to have tests to monitor your blood calcium levels.", "es": "En caso de toma prolongada, su médico podrá pedirle análisis para controlar sus niveles de calcio en sangre." },
+        { "pt": "Recomendada a consulta do seu profissional de saúde no caso da toma de outros produtos com vitamina D.", "en": "Consult your healthcare professional if you take other products containing vitamin D.", "es": "Se recomienda consultar a su profesional sanitario si toma otros productos con vitamina D." },
+        { "pt": "Contém soja.", "en": "Contains soya.", "es": "Contiene soja." }
       ]
     }
   ]
