@@ -20,35 +20,41 @@
   const menuBtn = $('.menu-btn');
   const CLOSE = { pt: 'Fechar menu', en: 'Close menu', es: 'Cerrar menú' };
   const labels = [menuBtn.getAttribute('aria-label'), CLOSE[d.dataset.lang] || CLOSE.pt];
-  const closeMenu = () => { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', labels[0]); setNav(); };
-  menuBtn.addEventListener('click', () => {
-    const open = !document.body.classList.contains('menu-open');
+  // com o menu aberto, o resto da página fica inerte: o Tab e o leitor de ecrã não passam para trás do menu
+  const behindMenu = $$('main, footer');
+  const menuOpen = () => document.body.classList.contains('menu-open');
+  const setMenu = open => {
     document.body.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', labels[open ? 1 : 0]); setNav();
-    if (open) $('#sheet a')?.focus();
+    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', labels[open ? 1 : 0]);
+    behindMenu.forEach(el => { el.inert = open; });
+    setNav();
+  };
+  menuBtn.addEventListener('click', () => { setMenu(!menuOpen()); if (menuOpen()) $('#sheet a')?.focus(); });
+  $$('#sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  matchMedia('(min-width:1321px)').addEventListener('change', () => setMenu(false)); // o menu só existe até 1320px
+
+  /* Língua: cada língua é uma página estática; as ligações levam à mesma página na outra língua */
+  $$('a[data-lang]').forEach(a => { a.href = (ROOT || './') + (a.dataset.lang === 'pt' ? '' : a.dataset.lang + '/') + PAGE + file; });
+  const langBox = $('.lang'), langBtn = $('.lang-btn');
+  const langOpen = () => langBtn.getAttribute('aria-expanded') === 'true';
+  const setLangList = open => { langBox.classList.toggle('open', open); langBtn.setAttribute('aria-expanded', String(open)); };
+  langBtn.addEventListener('click', () => setLangList(!langOpen()));
+  // fecha quando o foco passa para fora (um clique no Safari não move o foco: aí o relatedTarget vem vazio e fecha o clique)
+  langBox.addEventListener('focusout', e => { if (e.relatedTarget && !langBox.contains(e.relatedTarget)) setLangList(false); });
+
+  document.addEventListener('click', e => {
+    if (menuOpen() && !nav.contains(e.target)) setMenu(false);
+    if (!langBox.contains(e.target)) setLangList(false);
   });
-  $$('#sheet a').forEach(a => a.addEventListener('click', closeMenu));
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (document.body.classList.contains('menu-open')) { closeMenu(); menuBtn.focus(); }
+    if (langOpen()) { setLangList(false); langBtn.focus(); }
+    else if (menuOpen()) { setMenu(false); menuBtn.focus(); }
     $$('.f-seal:hover,.f-seal:focus').forEach(el => { // Esc esconde a dica dos selos
       el.classList.add('tip-off');
       const on = () => { el.classList.remove('tip-off'); el.removeEventListener('mouseleave', on); el.removeEventListener('blur', on); };
       el.addEventListener('mouseleave', on); el.addEventListener('blur', on);
     });
-  });
-
-  /* Língua: cada língua é uma página estática; o seletor leva à mesma página na outra língua */
-  const langSel = $('#lang');
-  langSel.value = d.dataset.lang || 'pt';
-  langSel.addEventListener('change', () => {
-    const l = langSel.value;
-    location.href = (ROOT || './') + (l === 'pt' ? '' : l + '/') + PAGE + file;
-  });
-  // ecrãs estreitos: o idioma escolhe-se no menu (botões PT/EN/ES), que usa o mesmo seletor
-  $$('.sheet-lang [data-lang]').forEach(b => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === langSel.value));
-    b.addEventListener('click', () => { if (b.dataset.lang === langSel.value) return; langSel.value = b.dataset.lang; langSel.dispatchEvent(new Event('change')); });
   });
 
   /* Reveal */

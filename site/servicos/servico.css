@@ -117,8 +117,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .sheet hr{border:0;border-top:1px solid var(--line);margin:8px 6px}
   .sheet .icon{width:16px;height:16px;color:var(--ink-3)}
   .sheet-lang{display:none;gap:6px;padding:8px 6px 4px}
-  .sheet-lang button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 14px/1 var(--sans);letter-spacing:.06em;cursor:pointer}
-  .sheet-lang button[aria-pressed="true"]{background:var(--paper-2);border-color:rgba(0,98,74,.3);color:var(--deep)}
+  .sheet .sheet-lang a{flex:1;justify-content:center;min-height:44px;padding:0;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 14px/1 var(--sans);letter-spacing:.06em}
+  .sheet .sheet-lang a[aria-current]{background:var(--paper-2);border-color:rgba(0,98,74,.3);color:var(--deep)}
 }
 /* telemóvel: «Aderir» fica sempre visível; o idioma passa para o menu quando não cabe */
 @media (max-width:560px){
@@ -131,15 +131,20 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @media (max-width:360px){ .brand,.brand img{height:26px} }
 
 /* Language switcher */
-.lang{position:relative;display:inline-flex;align-items:center;flex:none}
-.lang select{appearance:none;-webkit-appearance:none;min-height:42px;padding:0 28px 0 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,background-color .2s}
-.lang select:hover{background:rgba(255,255,255,.1)}
-.lang select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-.lang option{color:var(--ink);background:#fff}
-.lang .icon{position:absolute;right:11px;width:14px;height:14px;pointer-events:none;color:#fff}
-.nav.solid .lang select{color:var(--ink-2);background:transparent}
-.nav.solid .lang select:hover{background:rgba(0,98,74,.07)}
-.nav.solid .lang .icon{color:var(--ink-2)}
+/* um botão abre a lista das línguas; cada língua é uma ligação para a mesma página nessa língua */
+.lang{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:background-color .2s}
+.lang-btn:hover{background:rgba(255,255,255,.1)}
+.lang-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.lang-btn .icon{width:14px;height:14px;transition:transform .2s var(--ease)}
+.lang.open .lang-btn .icon{transform:rotate(180deg)}
+.nav.solid .lang-btn{color:var(--ink-2)}
+.nav.solid .lang-btn:hover{background:rgba(0,98,74,.07)}
+.nav.solid .lang-btn:focus-visible{outline-color:var(--emerald)}
+.lang-list{position:absolute;top:calc(100% + 8px);right:0;min-width:160px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s var(--ease),visibility 0s linear .2s}
+.lang.open .lang-list{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.lang-list a{display:block;padding:11px 14px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink-2)}
+.lang-list a:hover,.lang-list a[aria-current]{background:var(--paper-2);color:var(--ink)}
 
 .section{position:relative;padding-block:clamp(80px,11vw,140px)}
 /* ============ SERVIÇOS ============ */
