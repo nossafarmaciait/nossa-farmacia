@@ -232,8 +232,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .sheet hr{border:0;border-top:1px solid var(--line);margin:8px 6px}
   .sheet .icon{width:16px;height:16px;color:var(--ink-3)}
   .sheet-lang{display:none;gap:6px;padding:8px 6px 4px}
-  .sheet-lang button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 14px/1 var(--sans);letter-spacing:.06em;cursor:pointer}
-  .sheet-lang button[aria-pressed="true"]{background:var(--paper-2);border-color:rgba(0,98,74,.3);color:var(--deep)}
+  .sheet .sheet-lang a{flex:1;justify-content:center;min-height:44px;padding:0;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 14px/1 var(--sans);letter-spacing:.06em}
+  .sheet .sheet-lang a[aria-current]{background:var(--paper-2);border-color:rgba(0,98,74,.3);color:var(--deep)}
 }
 /* telemóvel: «Aderir» fica sempre visível; o idioma passa para o menu quando não cabe */
 @media (max-width:560px){
@@ -300,15 +300,20 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 }
 
 /* Language switcher */
-.lang{position:relative;display:inline-flex;align-items:center;flex:none}
-.lang select{appearance:none;-webkit-appearance:none;min-height:42px;padding:0 28px 0 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,background-color .2s}
-.lang select:hover{background:rgba(255,255,255,.1)}
-.lang select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-.lang option{color:var(--ink);background:#fff}
-.lang .icon{position:absolute;right:11px;width:14px;height:14px;pointer-events:none;color:#fff}
-.nav.solid .lang select{color:var(--ink-2);background:transparent}
-.nav.solid .lang select:hover{background:rgba(0,98,74,.07)}
-.nav.solid .lang .icon{color:var(--ink-2)}
+/* um botão abre a lista das línguas; cada língua é uma ligação para a mesma página nessa língua */
+.lang{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:background-color .2s}
+.lang-btn:hover{background:rgba(255,255,255,.1)}
+.lang-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.lang-btn .icon{width:14px;height:14px;transition:transform .2s var(--ease)}
+.lang.open .lang-btn .icon{transform:rotate(180deg)}
+.nav.solid .lang-btn{color:var(--ink-2)}
+.nav.solid .lang-btn:hover{background:rgba(0,98,74,.07)}
+.nav.solid .lang-btn:focus-visible{outline-color:var(--emerald)}
+.lang-list{position:absolute;top:calc(100% + 8px);right:0;min-width:160px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s var(--ease),visibility 0s linear .2s}
+.lang.open .lang-list{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.lang-list a{display:block;padding:11px 14px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink-2)}
+.lang-list a:hover,.lang-list a[aria-current]{background:var(--paper-2);color:var(--ink)}
 
 /* ============ O GRUPO ============ */
 .section{position:relative;padding-block:clamp(80px,11vw,140px)}
@@ -641,9 +646,12 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <a class="nav-ext" href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <a class="nav-ext" href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <div class="lang">
-        <label class="sr-only" for="lang">Idioma</label>
-        <select id="lang"><option value="pt" lang="pt">PT</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option></select>
-        <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><span class="sr-only">Idioma</span> <span class="lang-now">PT</span> <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="lang-list" id="lang-list">
+          <li><a href="./" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">Português</a></li>
+          <li><a href="en/" data-lang="en" lang="en" hreflang="en">English</a></li>
+          <li><a href="es/" data-lang="es" lang="es" hreflang="es">Español</a></li>
+        </ul>
       </div>
       <a class="btn btn-accent" href="#pedido" data-track="aderir_menu">Aderir</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menu"><span></span></button>
@@ -664,7 +672,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <hr>
     <a href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
     <a href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
-    <div class="sheet-lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
+    <div class="sheet-lang" role="group" aria-label="Idioma"><a href="./" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">PT</a><a href="en/" data-lang="en" lang="en" hreflang="en">EN</a><a href="es/" data-lang="es" lang="es" hreflang="es">ES</a></div>
   </div>
 </header>
 
@@ -1049,8 +1057,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   };
   // Each language is its own static page (/, /en/, /es/), generated by scripts/build.mjs, so the
   // page already arrives translated. Here we only load the dictionary for texts that JS sets at
-  // runtime (form messages, button labels), and the selector navigates between the pages.
-  const langSel = $('#lang');
+  // runtime (form messages, button labels), and the language links navigate between the pages.
   const setLang = async l => {
     if (!LANGS[l]) l = 'pt';
     if (l !== 'pt' && !dict) {
@@ -1060,17 +1067,19 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       } catch { l = 'pt'; }
     }
     lang = l; translate();
-    langSel.value = l;
   };
-  langSel.addEventListener('change', () => {
-    const l = langSel.value, file = location.protocol === 'file:' ? 'index.html' : '';
-    location.href = (ROOT || './') + (l === 'pt' ? '' : l + '/') + file + location.hash;
+  // Language switcher: a button opens the list of languages; each one is a link to this page in that language.
+  const langFile = location.protocol === 'file:' ? 'index.html' : '';
+  $$('a[data-lang]').forEach(a => {
+    a.href = (ROOT || './') + (a.dataset.lang === 'pt' ? '' : a.dataset.lang + '/') + langFile;
+    a.addEventListener('click', () => { a.hash = location.hash; }); // keeps the section the visitor is in
   });
-  // narrow screens: the language is picked in the menu (PT/EN/ES buttons), which drive the same select
-  $$('.sheet-lang [data-lang]').forEach(b => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === (document.documentElement.dataset.lang || 'pt')));
-    b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return; langSel.value = b.dataset.lang; langSel.dispatchEvent(new Event('change')); });
-  });
+  const langBox = $('.lang'), langBtn = $('.lang-btn');
+  const langOpen = () => langBtn.getAttribute('aria-expanded') === 'true';
+  const setLangList = open => { langBox.classList.toggle('open', open); langBtn.setAttribute('aria-expanded', String(open)); };
+  langBtn.addEventListener('click', () => setLangList(!langOpen()));
+  // Closes when focus moves outside (a click in Safari does not move focus: relatedTarget is empty there, and the click closes it).
+  langBox.addEventListener('focusout', e => { if (e.relatedTarget && !langBox.contains(e.relatedTarget)) setLangList(false); });
 
   /* ---------- Hero intro: the video plays once; the loader counts its playback 0 → 100%, then the copy enters ---------- */
   const hero = $('.hero');
@@ -1151,15 +1160,27 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   const setNav = () => nav.classList.toggle('solid', scrollY > (heroScroll.offsetHeight - 90) || document.body.classList.contains('menu-open'));
   setNav(); addEventListener('scroll', setNav, { passive: true }); addEventListener('resize', setNav);
   const menuBtn = $('.menu-btn');
-  const closeMenu = () => { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); tAttr(menuBtn, 'aria-label', 'Abrir menu'); setNav(); };
-  menuBtn.addEventListener('click', () => {
-    const open = !document.body.classList.contains('menu-open');
+  // Menu open: the rest of the page goes inert, so Tab and screen readers do not wander behind the menu.
+  const behindMenu = $$('main, footer');
+  const menuOpen = () => document.body.classList.contains('menu-open');
+  const setMenu = open => {
     document.body.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open)); tAttr(menuBtn, 'aria-label', open ? 'Fechar menu' : 'Abrir menu'); setNav();
-    if (open) $('#sheet a')?.focus();
+    menuBtn.setAttribute('aria-expanded', String(open)); tAttr(menuBtn, 'aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    behindMenu.forEach(el => { el.inert = open; });
+    setNav();
+  };
+  menuBtn.addEventListener('click', () => { setMenu(!menuOpen()); if (menuOpen()) $('#sheet a')?.focus(); });
+  $$('#sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  matchMedia('(min-width:1321px)').addEventListener('change', () => setMenu(false)); // the menu only exists up to 1320px
+  document.addEventListener('click', e => {
+    if (menuOpen() && !nav.contains(e.target)) setMenu(false);
+    if (!langBox.contains(e.target)) setLangList(false);
   });
-  $$('#sheet a').forEach(a => a.addEventListener('click', closeMenu));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { closeMenu(); menuBtn.focus(); } });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (langOpen()) { setLangList(false); langBtn.focus(); }
+    else if (menuOpen()) { setMenu(false); menuBtn.focus(); }
+  });
 
   /* ---------- Reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
@@ -1246,7 +1267,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   $('#year').textContent = new Date().getFullYear();
 
   const initial = document.documentElement.dataset.lang;
-  if (initial) setLang(initial); else langSel.value = 'pt';
+  if (initial) setLang(initial);
 })();
 </script>
 </body>

@@ -121,7 +121,11 @@ function setMeta(doc, lang, t, page = '') {
   $('meta[property="og:locale"]').content = L.og;
   const alts = [...doc.querySelectorAll('meta[property="og:locale:alternate"]')];
   Object.entries(LANGS).filter(([k]) => k !== lang).forEach(([, o], i) => { if (alts[i]) alts[i].content = o.og; });
-  for (const o of doc.querySelectorAll('#lang option')) o.selected = o.value === lang;
+  // seletor de língua: o botão mostra a língua desta página e a ligação dela fica marcada como a atual
+  $('.lang-now').textContent = lang.toUpperCase();
+  for (const link of doc.querySelectorAll('a[data-lang]')) {
+    if (link.dataset.lang === lang) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+  }
 
   const ld = $('script[type="application/ld+json"]');
   const data = JSON.parse(ld.textContent);
