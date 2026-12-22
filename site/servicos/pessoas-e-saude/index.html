@@ -139,6 +139,7 @@
             <li><a href="../../servicos/compras-e-vendas/" data-local>Compras e vendas</a></li>
             <li><a href="../../servicos/pessoas-e-saude/" data-local aria-current="page">Pessoas e saúde</a></li>
             <li><a href="../../servicos/canais-digitais/" data-local>Canais digitais</a></li>
+            <li><a href="../../servicos/nossa-ai/" data-local>Nossa AI</a></li>
           </ul>
         </li>
         <li><a href="../../completus/" data-local>Completus®</a></li>
@@ -151,9 +152,12 @@
       <a class="nav-ext" href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <a class="nav-ext" href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <div class="lang">
-        <label class="sr-only" for="lang">Idioma</label>
-        <select id="lang"><option value="pt" lang="pt">PT</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option></select>
-        <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><span class="sr-only">Idioma</span> <span class="lang-now">PT</span> <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="lang-list" id="lang-list">
+          <li><a href="../../" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">Português</a></li>
+          <li><a href="../../en/" data-lang="en" lang="en" hreflang="en">English</a></li>
+          <li><a href="../../es/" data-lang="es" lang="es" hreflang="es">Español</a></li>
+        </ul>
       </div>
       <a class="btn btn-accent" href="../../#pedido" data-local data-track="aderir_menu">Aderir</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menu"><span></span></button>
@@ -166,6 +170,7 @@
     <a class="sub" href="../../servicos/compras-e-vendas/" data-local>Compras e vendas</a>
     <a class="sub" href="../../servicos/pessoas-e-saude/" data-local aria-current="page">Pessoas e saúde</a>
     <a class="sub" href="../../servicos/canais-digitais/" data-local>Canais digitais</a>
+    <a class="sub" href="../../servicos/nossa-ai/" data-local>Nossa AI</a>
     <a href="../../completus/" data-local>Completus®</a>
     <a href="../../farmacias/" data-local>Farmácias da rede</a>
     <a href="../../emprego/" data-local>Emprego</a>
@@ -174,7 +179,7 @@
     <hr>
     <a href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
     <a href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
-    <div class="sheet-lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
+    <div class="sheet-lang" role="group" aria-label="Idioma"><a href="../../" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">PT</a><a href="../../en/" data-lang="en" lang="en" hreflang="en">EN</a><a href="../../es/" data-lang="es" lang="es" hreflang="es">ES</a></div>
   </div>
 </header>
 
@@ -249,7 +254,7 @@
   <div class="wrap">
     <p class="eyebrow rv">Outros temas</p>
     <h2 class="h2 rv" id="mais-title" style="--d:.05s">Mais formas de <em class="s">apoiar a farmácia.</em></h2>
-    <ul class="svc-list n3">
+    <ul class="svc-list">
       <li class="svc rv">
         <a href="../../servicos/consultoria/" data-local>
           <figure><img src="../../img/servicos/comercial-760.webp" width="760" height="507" alt="" loading="lazy" decoding="async"></figure>
@@ -259,13 +264,19 @@
       <li class="svc rv" style="--d:0.06s">
         <a href="../../servicos/compras-e-vendas/" data-local>
           <figure><img src="../../img/servicos/marketing-760.webp" width="760" height="507" alt="" loading="lazy" decoding="async"></figure>
-          <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3>Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 9.000 referências, o Marketing Plus e a marca própria Completus®.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3>Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 15.000 referências, o Marketing Plus e a marca própria Completus®.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
       <li class="svc rv" style="--d:0.12s">
         <a href="../../servicos/canais-digitais/" data-local>
           <figure><img src="../../media/proposta/ecommerce.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></figure>
-          <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3>Canais digitais</h3><p>Venda online no nossafarmacia.pt, entregas com a Glovo, a Uber Eats e a Bolt Food, e a Nossa AI ao balcão.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3>Canais digitais</h3><p>Venda online no nossafarmacia.pt e entregas com a Glovo, a Uber Eats e a Bolt Food.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </li>
+      <li class="svc rv" style="--d:0.18s">
+        <a href="../../servicos/nossa-ai/" data-local>
+          <figure><img src="../../media/proposta/ia.webp" width="960" height="720" alt="" loading="lazy" decoding="async"></figure>
+          <div class="svc-body"><span class="idx" aria-hidden="true">05</span><h3>Nossa AI</h3><p>O assistente digital das farmácias do Grupo: informação de referência, stock da farmácia e números da gestão.</p><span class="more">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
     </ul>
@@ -320,6 +331,7 @@
         <nav class="f-legal" aria-label="Informação legal">
           <a href="../../privacidade/" data-local>Política de privacidade</a>
           <a href="../../cookies/" data-local>Cookies</a>
+          <a href="../../acessibilidade/" data-local>Acessibilidade</a>
           <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações<span class="sr-only"> (abre noutro separador)</span></a>
         </nav>
       </div>
@@ -338,6 +350,7 @@
 </footer>
 
 <script src="../../servicos/servico.js" defer></script>
+<script src="../../movimento.js" defer></script>
 <script src="../../medicao.js" defer></script>
 </body>
 </html>

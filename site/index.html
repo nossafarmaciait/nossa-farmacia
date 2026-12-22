@@ -232,8 +232,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .sheet hr{border:0;border-top:1px solid var(--line);margin:8px 6px}
   .sheet .icon{width:16px;height:16px;color:var(--ink-3)}
   .sheet-lang{display:none;gap:6px;padding:8px 6px 4px}
-  .sheet-lang button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 14px/1 var(--sans);letter-spacing:.06em;cursor:pointer}
-  .sheet-lang button[aria-pressed="true"]{background:var(--paper-2);border-color:rgba(0,98,74,.3);color:var(--deep)}
+  .sheet .sheet-lang a{flex:1;justify-content:center;min-height:44px;padding:0;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 14px/1 var(--sans);letter-spacing:.06em}
+  .sheet .sheet-lang a[aria-current]{background:var(--paper-2);border-color:rgba(0,98,74,.3);color:var(--deep)}
 }
 /* telemóvel: «Aderir» fica sempre visível; o idioma passa para o menu quando não cabe */
 @media (max-width:560px){
@@ -300,15 +300,20 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 }
 
 /* Language switcher */
-.lang{position:relative;display:inline-flex;align-items:center;flex:none}
-.lang select{appearance:none;-webkit-appearance:none;min-height:42px;padding:0 28px 0 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,background-color .2s}
-.lang select:hover{background:rgba(255,255,255,.1)}
-.lang select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-.lang option{color:var(--ink);background:#fff}
-.lang .icon{position:absolute;right:11px;width:14px;height:14px;pointer-events:none;color:#fff}
-.nav.solid .lang select{color:var(--ink-2);background:transparent}
-.nav.solid .lang select:hover{background:rgba(0,98,74,.07)}
-.nav.solid .lang .icon{color:var(--ink-2)}
+/* um botão abre a lista das línguas; cada língua é uma ligação para a mesma página nessa língua */
+.lang{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:background-color .2s}
+.lang-btn:hover{background:rgba(255,255,255,.1)}
+.lang-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.lang-btn .icon{width:14px;height:14px;transition:transform .2s var(--ease)}
+.lang.open .lang-btn .icon{transform:rotate(180deg)}
+.nav.solid .lang-btn{color:var(--ink-2)}
+.nav.solid .lang-btn:hover{background:rgba(0,98,74,.07)}
+.nav.solid .lang-btn:focus-visible{outline-color:var(--emerald)}
+.lang-list{position:absolute;top:calc(100% + 8px);right:0;min-width:160px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s var(--ease),visibility 0s linear .2s}
+.lang.open .lang-list{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.lang-list a{display:block;padding:11px 14px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink-2)}
+.lang-list a:hover,.lang-list a[aria-current]{background:var(--paper-2);color:var(--ink)}
 
 /* ============ O GRUPO ============ */
 .section{position:relative;padding-block:clamp(80px,11vw,140px)}
@@ -383,7 +388,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .svc-list{grid-template-columns:1fr}
   .svc:last-child figure{aspect-ratio:5/3}
 }
-/* quatro temas, 2 × 2: frase, «Inclui» e «Saber mais» */
+/* quatro temas, 2 × 2: frase, «Inclui» e «Saber mais»; a Nossa AI fecha a lista a toda a largura */
 .svc-list.temas{grid-template-columns:repeat(2,1fr)}
 .temas .svc,.temas .svc:nth-child(n+4),.temas .svc:last-child{grid-column:auto}
 .temas .svc figure,.temas .svc:nth-child(n+4) figure,.temas .svc:last-child figure{aspect-ratio:2/1}
@@ -397,7 +402,12 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .svc-start p{color:var(--on-dark-2);margin-top:8px;max-width:52ch}
 .svc-start .btn-primary{background:#fff;color:var(--dark);box-shadow:none}
 .svc-start .btn-primary:hover{background:var(--paper-2)}
+.temas .svc.wide{grid-column:1/-1;flex-direction:row}
+.temas .svc.wide figure{flex:0 0 50%;aspect-ratio:auto;min-height:340px}
+.temas .svc.wide .svc-body{justify-content:center}
+.temas .svc.wide .btn-more{margin-top:0}
 @media (max-width:600px){.svc-list.temas{grid-template-columns:1fr}.temas .svc figure,.temas .svc:nth-child(n+4) figure,.temas .svc:last-child figure{aspect-ratio:5/3}}
+@media (max-width:600px){.temas .svc.wide{flex-direction:column}.temas .svc.wide figure{flex:none;aspect-ratio:5/3;min-height:0}}
 
 /* ============ ADERIR ============ */
 .aderir{background:var(--paper)}
@@ -433,7 +443,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .ad-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 6%,#000 20%,#000 80%,rgba(0,0,0,.35) 94%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 5%,#000 17%,#000 83%,rgba(0,0,0,.35) 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 6%,#000 20%,#000 80%,rgba(0,0,0,.35) 94%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 5%,#000 17%,#000 83%,rgba(0,0,0,.35) 95%,transparent 100%);mask-composite:intersect}
 .adesao .timeline{margin:0;max-width:none;padding-block:4vh 18vh}
 .adesao .timeline::before,.adesao .timeline .fill{left:35px}
-.adesao .step{grid-template-columns:72px 1fr;gap:28px;align-items:start;min-height:clamp(220px,40vh,420px);padding-block:0;opacity:.4;transition:opacity .45s var(--ease)}
+.adesao .step{grid-template-columns:72px 1fr;gap:28px;align-items:start;min-height:clamp(220px,40vh,420px);padding-block:0;opacity:.8;transition:opacity .45s var(--ease)} /* .8: o passo ainda não ativo mantém 4,5:1 */
 .adesao .step.on{opacity:1}
 .adesao .step .sq,.adesao .step:nth-child(odd of .step) .sq{grid-column:1;grid-row:1;justify-self:start;margin:0}
 .adesao .step .txt,.adesao .step:nth-child(odd of .step) .txt{grid-column:2;grid-row:1;text-align:left;padding:14px 0 0}
@@ -464,11 +474,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .field{display:flex;flex-direction:column}
 .field.full{grid-column:1/-1}
 .field label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-2);padding-top:14px}
-.field label b{color:var(--emerald)}
+.field label b{color:var(--deep)}
 .field input:not([type="checkbox"]),.field textarea,.field select{width:100%;border:0;border-bottom:1px solid rgba(14,30,26,.18);background:transparent;padding:12px 0 12px;font-size:17px;border-radius:0;transition:border-color .2s}
 .field textarea{min-height:104px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#66756F}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--deep);box-shadow:0 1px 0 var(--deep)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--deep);box-shadow:0 2px 0 var(--deep)}
 .field input:focus-visible,.field textarea:focus-visible{outline:none}
 .field .err{font-size:13.5px;color:#B3261E;min-height:20px;padding-top:4px}
 .field.invalid input,.field.invalid textarea,.field.invalid select{border-bottom-color:#B3261E}
@@ -476,9 +486,9 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .field select option{color:var(--ink)}
 /* consentimento */
 .field > label.check{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink-2);padding-top:0}
-.check{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--ink-2);cursor:pointer}
-.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid rgba(14,30,26,.3);border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
-.check input::after{content:"";width:11px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--ink-2);cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid rgba(14,30,26,.3);border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.check input::after{content:"";width:12px;height:7px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg);opacity:0}
 .check input:checked{background:var(--deep);border-color:var(--deep)}
 .check input:checked::after{opacity:1}
 .check input:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
@@ -554,6 +564,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .footer .f-hl{color:var(--mint);font-weight:600}
 .f-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .f-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.f-legal a,.f-bottom > a{display:inline-flex;align-items:center;min-height:24px}
 .footer .f-legal a{color:var(--on-dark-2)}
 .footer .f-legal a:hover{color:#fff}
 .f-bottom{margin-top:clamp(48px,6vw,72px);padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
@@ -629,6 +640,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
             <li><a href="servicos/compras-e-vendas/" data-local>Compras e vendas</a></li>
             <li><a href="servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a></li>
             <li><a href="servicos/canais-digitais/" data-local>Canais digitais</a></li>
+            <li><a href="servicos/nossa-ai/" data-local>Nossa AI</a></li>
           </ul>
         </li>
         <li><a href="completus/" data-local>Completus®</a></li>
@@ -641,9 +653,12 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <a class="nav-ext" href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <a class="nav-ext" href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <div class="lang">
-        <label class="sr-only" for="lang">Idioma</label>
-        <select id="lang"><option value="pt" lang="pt">PT</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option></select>
-        <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><span class="sr-only">Idioma</span> <span class="lang-now">PT</span> <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="lang-list" id="lang-list">
+          <li><a href="./" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">Português</a></li>
+          <li><a href="en/" data-lang="en" lang="en" hreflang="en">English</a></li>
+          <li><a href="es/" data-lang="es" lang="es" hreflang="es">Español</a></li>
+        </ul>
       </div>
       <a class="btn btn-accent" href="#pedido" data-track="aderir_menu">Aderir</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menu"><span></span></button>
@@ -656,6 +671,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <a class="sub" href="servicos/compras-e-vendas/" data-local>Compras e vendas</a>
     <a class="sub" href="servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a>
     <a class="sub" href="servicos/canais-digitais/" data-local>Canais digitais</a>
+    <a class="sub" href="servicos/nossa-ai/" data-local>Nossa AI</a>
     <a href="completus/" data-local>Completus®</a>
     <a href="farmacias/" data-local>Farmácias da rede</a>
     <a href="emprego/" data-local>Emprego</a>
@@ -664,7 +680,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <hr>
     <a href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
     <a href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
-    <div class="sheet-lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
+    <div class="sheet-lang" role="group" aria-label="Idioma"><a href="./" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">PT</a><a href="en/" data-lang="en" lang="en" hreflang="en">EN</a><a href="es/" data-lang="es" lang="es" hreflang="es">ES</a></div>
   </div>
 </header>
 
@@ -718,7 +734,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <p class="lead rv" style="--d:.1s">Juntamos farmácias comunitárias que partilham valores e políticas de gestão. Cada uma mantém a sua identidade e a relação com a sua comunidade. Juntas, ganham escala para negociar, especialistas para apoiar nas decisões e ferramentas que uma farmácia sozinha dificilmente teria.</p>
       <div class="stats rv" style="--d:.15s">
         <div class="stat"><small>Mais de</small><b data-count="400">400</b><span>farmácias associadas</span></div>
-        <div class="stat"><small>Mais de</small><b data-count="9000">9.000</b><span>referências disponíveis</span></div>
+        <div class="stat"><small>Mais de</small><b data-count="15000">15.000</b><span>referências disponíveis</span></div>
       </div>
       <a class="link-arrow rv" style="--d:.18s" href="#servicos">Ver o que muda na minha farmácia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <figure class="photo rv" style="--d:.2s;margin-inline:0;margin-bottom:0">
@@ -762,7 +778,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <p class="lead rv" style="--d:.08s">De farmácias para farmácias. Veja como trabalha a equipa que acompanha mais de 400 farmácias, no continente e nas ilhas.</p>
     </div>
     <div class="film rv" style="--d:.1s" data-yt="1x9cvfmSB90">
-      <button type="button" aria-label="Reproduzir o vídeo institucional do Grupo Nossa Farmácia (YouTube)">
+      <button type="button" aria-label="Ver o vídeo institucional do Grupo Nossa Farmácia (YouTube)">
         <picture><source type="image/webp" srcset="https://i.ytimg.com/vi_webp/1x9cvfmSB90/maxresdefault.webp"><img src="https://i.ytimg.com/vi/1x9cvfmSB90/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
         <span class="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Ver o vídeo</span>
       </button>
@@ -779,7 +795,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
         <p class="eyebrow rv">Serviços</p>
         <h2 class="h2 rv" id="servicos-title" style="--d:.05s">Serviços que dão <em class="s">vantagem competitiva.</em></h2>
       </div>
-      <p class="lead rv" style="--d:.1s">Quatro áreas, uma só equipa. Da compra ao balcão, da gestão às pessoas, cada área resolve uma parte do dia a dia da farmácia.</p>
+      <p class="lead rv" style="--d:.1s">Quatro áreas e um assistente digital, uma só equipa. Da compra ao balcão, da gestão às pessoas, cada área resolve uma parte do dia a dia da farmácia.</p>
     </div>
     <ul class="svc-list temas">
       <li class="svc rv">
@@ -788,7 +804,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       </li>
       <li class="svc rv" style="--d:0.06s">
         <figure><img src="img/servicos/marketing-760.webp" srcset="img/servicos/marketing-760.webp 760w, img/servicos/marketing-1200.webp 1200w" sizes="(max-width:600px) 92vw, 600px" alt="Ilha de dermocosmética com produtos bem expostos e uma farmacêutica a ajustar a montra." width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3 id="tema-compras-e-vendas">Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 9.000 referências, o Marketing Plus e a marca própria Completus®.</p><p class="inc-label" id="inc-compras-e-vendas">Inclui</p><ul class="inc" aria-labelledby="inc-compras-e-vendas"><li>Condições negociadas</li><li>Portefólio com mais de 9.000 referências</li><li>Marketing Plus</li><li>Completus®</li></ul><a class="btn-more" href="servicos/compras-e-vendas/" data-local aria-describedby="tema-compras-e-vendas">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="svc-body"><span class="idx" aria-hidden="true">02</span><h3 id="tema-compras-e-vendas">Compras e vendas</h3><p>Condições negociadas à escala de mais de 400 farmácias, mais de 15.000 referências, o Marketing Plus e a marca própria Completus®.</p><p class="inc-label" id="inc-compras-e-vendas">Inclui</p><ul class="inc" aria-labelledby="inc-compras-e-vendas"><li>Condições negociadas</li><li>Portefólio com mais de 15.000 referências</li><li>Marketing Plus</li><li>Completus®</li></ul><a class="btn-more" href="servicos/compras-e-vendas/" data-local aria-describedby="tema-compras-e-vendas">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
       <li class="svc rv" style="--d:0.12s">
         <figure><img src="img/servicos/academy-760.webp" srcset="img/servicos/academy-760.webp 760w, img/servicos/academy-1200.webp 1200w" sizes="(max-width:600px) 92vw, 600px" alt="Formadora a apresentar uma sessão a um grupo de profissionais de farmácia de bata branca." width="1200" height="800" loading="lazy" decoding="async"></figure>
@@ -796,7 +812,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       </li>
       <li class="svc rv" style="--d:0.18s">
         <figure><img src="media/proposta/ecommerce.webp" alt="Farmacêutica de bata branca a preparar uma encomenda online numa caixa de cartão, ao balcão da farmácia, com um tablet ao lado." width="960" height="720" loading="lazy" decoding="async"></figure>
-        <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3 id="tema-canais-digitais">Canais digitais</h3><p>Venda online no nossafarmacia.pt, entregas com a Glovo, a Uber Eats e a Bolt Food, e a Nossa AI ao balcão.</p><p class="inc-label" id="inc-canais-digitais">Inclui</p><ul class="inc" aria-labelledby="inc-canais-digitais"><li>Farmácia Online</li><li>Entregas ao domicílio</li><li>Nossa AI</li></ul><a class="btn-more" href="servicos/canais-digitais/" data-local aria-describedby="tema-canais-digitais">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="svc-body"><span class="idx" aria-hidden="true">04</span><h3 id="tema-canais-digitais">Canais digitais</h3><p>Venda online no nossafarmacia.pt e entregas com a Glovo, a Uber Eats e a Bolt Food.</p><p class="inc-label" id="inc-canais-digitais">Inclui</p><ul class="inc" aria-labelledby="inc-canais-digitais"><li>Farmácia Online</li><li>Entregas ao domicílio</li></ul><a class="btn-more" href="servicos/canais-digitais/" data-local aria-describedby="tema-canais-digitais">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </li>
+      <li class="svc wide rv" style="--d:0.24s">
+        <figure><img src="media/proposta/ia.webp" alt="Farmacêutica de bata branca, ao balcão, a consultar um tablet com uma conversa no ecrã enquanto atende uma utente." width="960" height="720" loading="lazy" decoding="async"></figure>
+        <div class="svc-body"><span class="idx" aria-hidden="true">05</span><h3 id="tema-nossa-ai">Nossa AI</h3><p>O assistente digital das farmácias do Grupo: basta perguntar. Menos tempo à procura, mais tempo para o utente.</p><p class="inc-label" id="inc-nossa-ai">Inclui</p><ul class="inc" aria-labelledby="inc-nossa-ai"><li>Informação de referência</li><li>Stock da própria farmácia</li><li>Números da gestão em gráficos e tabelas</li></ul><a class="btn-more" href="servicos/nossa-ai/" data-local aria-describedby="tema-nossa-ai">Saber mais <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </li>
     </ul>
     <div class="svc-start rv">
@@ -825,7 +845,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       <li class="step rv"><span class="sq" aria-hidden="true">01</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Conte-nos sobre a sua farmácia</h3><p>Preencha o formulário em 2 minutos ou ligue-nos. Um consultor do Grupo contacta-o em 48 horas úteis.</p><a class="link-arrow" href="#pedido">Preencher o formulário <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div></li>
       <li class="step rv"><span class="sq" aria-hidden="true">02</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Reunião de diagnóstico</h3><p>Reunimos consigo para conhecer a farmácia, perceber os seus objetivos e responder a todas as perguntas.</p></div></li>
       <li class="step rv"><span class="sq" aria-hidden="true">03</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Uma proposta com os seus números</h3><p>Preparamos uma proposta feita para a sua farmácia, com condições claras e um plano de integração. Decide com tempo e com toda a informação.</p></div></li>
-      <li class="step rv"><span class="sq" aria-hidden="true">04</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Adesão e integração</h3><p>Depois de aceitar, a equipa do Grupo acompanha a integração em todas as áreas. A partir daqui, está com a Nossa.</p><a class="btn btn-primary" href="#pedido" data-track="aderir_passos">Começar pelo passo 1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+      <li class="step rv"><span class="sq" aria-hidden="true">04</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>Adesão e integração</h3><p>Depois de aceitar, a equipa do Grupo acompanha a integração em todas as áreas. A partir daqui, está com o Grupo Nossa Farmácia.</p><a class="btn btn-primary" href="#pedido" data-track="aderir_passos">Começar pelo passo 1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
     </ol>
     </div>
 
@@ -981,6 +1001,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
         <nav class="f-legal" aria-label="Informação legal">
           <a href="privacidade/" data-local>Política de privacidade</a>
           <a href="cookies/" data-local>Cookies</a>
+          <a href="acessibilidade/" data-local>Acessibilidade</a>
           <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações<span class="sr-only"> (abre noutro separador)</span></a>
         </nav>
       </div>
@@ -999,6 +1020,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 </footer>
 
 <script src="formulario.js" defer></script>
+<script src="movimento.js" defer></script>
 <script src="medicao.js" defer></script>
 <script>
 (() => {
@@ -1049,8 +1071,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   };
   // Each language is its own static page (/, /en/, /es/), generated by scripts/build.mjs, so the
   // page already arrives translated. Here we only load the dictionary for texts that JS sets at
-  // runtime (form messages, button labels), and the selector navigates between the pages.
-  const langSel = $('#lang');
+  // runtime (form messages, button labels), and the language links navigate between the pages.
   const setLang = async l => {
     if (!LANGS[l]) l = 'pt';
     if (l !== 'pt' && !dict) {
@@ -1060,17 +1081,19 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
       } catch { l = 'pt'; }
     }
     lang = l; translate();
-    langSel.value = l;
   };
-  langSel.addEventListener('change', () => {
-    const l = langSel.value, file = location.protocol === 'file:' ? 'index.html' : '';
-    location.href = (ROOT || './') + (l === 'pt' ? '' : l + '/') + file + location.hash;
+  // Language switcher: a button opens the list of languages; each one is a link to this page in that language.
+  const langFile = location.protocol === 'file:' ? 'index.html' : '';
+  $$('a[data-lang]').forEach(a => {
+    a.href = (ROOT || './') + (a.dataset.lang === 'pt' ? '' : a.dataset.lang + '/') + langFile;
+    a.addEventListener('click', () => { a.hash = location.hash; }); // keeps the section the visitor is in
   });
-  // narrow screens: the language is picked in the menu (PT/EN/ES buttons), which drive the same select
-  $$('.sheet-lang [data-lang]').forEach(b => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === (document.documentElement.dataset.lang || 'pt')));
-    b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return; langSel.value = b.dataset.lang; langSel.dispatchEvent(new Event('change')); });
-  });
+  const langBox = $('.lang'), langBtn = $('.lang-btn');
+  const langOpen = () => langBtn.getAttribute('aria-expanded') === 'true';
+  const setLangList = open => { langBox.classList.toggle('open', open); langBtn.setAttribute('aria-expanded', String(open)); };
+  langBtn.addEventListener('click', () => setLangList(!langOpen()));
+  // Closes when focus moves outside (a click in Safari does not move focus: relatedTarget is empty there, and the click closes it).
+  langBox.addEventListener('focusout', e => { if (e.relatedTarget && !langBox.contains(e.relatedTarget)) setLangList(false); });
 
   /* ---------- Hero intro: the video plays once; the loader counts its playback 0 → 100%, then the copy enters ---------- */
   const hero = $('.hero');
@@ -1151,23 +1174,36 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   const setNav = () => nav.classList.toggle('solid', scrollY > (heroScroll.offsetHeight - 90) || document.body.classList.contains('menu-open'));
   setNav(); addEventListener('scroll', setNav, { passive: true }); addEventListener('resize', setNav);
   const menuBtn = $('.menu-btn');
-  const closeMenu = () => { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); tAttr(menuBtn, 'aria-label', 'Abrir menu'); setNav(); };
-  menuBtn.addEventListener('click', () => {
-    const open = !document.body.classList.contains('menu-open');
+  // Menu open: the rest of the page goes inert, so Tab and screen readers do not wander behind the menu.
+  const behindMenu = $$('main, footer');
+  const menuOpen = () => document.body.classList.contains('menu-open');
+  const setMenu = open => {
     document.body.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open)); tAttr(menuBtn, 'aria-label', open ? 'Fechar menu' : 'Abrir menu'); setNav();
-    if (open) $('#sheet a')?.focus();
+    menuBtn.setAttribute('aria-expanded', String(open)); tAttr(menuBtn, 'aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    behindMenu.forEach(el => { el.inert = open; });
+    setNav();
+  };
+  menuBtn.addEventListener('click', () => { setMenu(!menuOpen()); if (menuOpen()) $('#sheet a')?.focus(); });
+  $$('#sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  matchMedia('(min-width:1321px)').addEventListener('change', () => setMenu(false)); // the menu only exists up to 1320px
+  document.addEventListener('click', e => {
+    if (menuOpen() && !nav.contains(e.target)) setMenu(false);
+    if (!langBox.contains(e.target)) setLangList(false);
   });
-  $$('#sheet a').forEach(a => a.addEventListener('click', closeMenu));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { closeMenu(); menuBtn.focus(); } });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (langOpen()) { setLangList(false); langBtn.focus(); }
+    else if (menuOpen()) { setMenu(false); menuBtn.focus(); }
+  });
 
   /* ---------- Reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
 
-  /* ---------- Counters (only site numbers: 400, 9.000) ---------- */
-  // milhares: 9,000 (EN), 9000 (ES, regra da RAE para 4 algarismos), 9.000 (PT)
-  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, { en: ',', es: '' }[document.documentElement.dataset.lang] ?? '.');
+  /* ---------- Counters (only site numbers: 400, 15.000) ---------- */
+  // milhares: 15,000 (EN), 15.000 (PT); em ES a RAE pede espaço a partir de 5 algarismos (15 000) e nada até 4 (9000)
+  const sep = n => ({ en: ',', es: n < 1e4 ? '' : '\u00a0' }[document.documentElement.dataset.lang] ?? '.');
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep(n));
   const count = el => {
     const end = +el.dataset.count; if (reduce) { el.textContent = fmt(end); return; }
     const t0 = performance.now(), dur = 1600;
@@ -1245,7 +1281,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   $('#year').textContent = new Date().getFullYear();
 
   const initial = document.documentElement.dataset.lang;
-  if (initial) setLang(initial); else langSel.value = 'pt';
+  if (initial) setLang(initial);
 })();
 </script>
 </body>

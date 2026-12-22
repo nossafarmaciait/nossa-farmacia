@@ -123,6 +123,7 @@
             <li><a href="../servicos/compras-e-vendas/" data-local>Compras e vendas</a></li>
             <li><a href="../servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a></li>
             <li><a href="../servicos/canais-digitais/" data-local>Canais digitais</a></li>
+            <li><a href="../servicos/nossa-ai/" data-local>Nossa AI</a></li>
           </ul>
         </li>
         <li><a href="../completus/" data-local aria-current="page">Completus®</a></li>
@@ -135,9 +136,12 @@
       <a class="nav-ext" href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <a class="nav-ext" href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       <div class="lang">
-        <label class="sr-only" for="lang">Idioma</label>
-        <select id="lang"><option value="pt" lang="pt">PT</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option></select>
-        <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><span class="sr-only">Idioma</span> <span class="lang-now">PT</span> <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="lang-list" id="lang-list">
+          <li><a href="../" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">Português</a></li>
+          <li><a href="../en/" data-lang="en" lang="en" hreflang="en">English</a></li>
+          <li><a href="../es/" data-lang="es" lang="es" hreflang="es">Español</a></li>
+        </ul>
       </div>
       <a class="btn btn-accent" href="../#pedido" data-local data-track="aderir_menu">Aderir</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menu"><span></span></button>
@@ -150,6 +154,7 @@
     <a class="sub" href="../servicos/compras-e-vendas/" data-local>Compras e vendas</a>
     <a class="sub" href="../servicos/pessoas-e-saude/" data-local>Pessoas e saúde</a>
     <a class="sub" href="../servicos/canais-digitais/" data-local>Canais digitais</a>
+    <a class="sub" href="../servicos/nossa-ai/" data-local>Nossa AI</a>
     <a href="../completus/" data-local aria-current="page">Completus®</a>
     <a href="../farmacias/" data-local>Farmácias da rede</a>
     <a href="../emprego/" data-local>Emprego</a>
@@ -158,7 +163,7 @@
     <hr>
     <a href="https://www.nossafarmacia.pt" target="_blank" rel="noopener">Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
     <a href="https://portal.nossafarmacia.pt/Portal" target="_blank" rel="noopener">Portal <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
-    <div class="sheet-lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button></div>
+    <div class="sheet-lang" role="group" aria-label="Idioma"><a href="../" data-lang="pt" lang="pt" hreflang="pt-PT" aria-current="true">PT</a><a href="../en/" data-lang="en" lang="en" hreflang="en">EN</a><a href="../es/" data-lang="es" lang="es" hreflang="es">ES</a></div>
   </div>
 </header>
 
@@ -174,7 +179,7 @@
         <a class="btn btn-ghost-dark" href="https://www.nossafarmacia.pt/completus?_q=completus&map=ft" target="_blank" rel="noopener">Comprar na Farmácia Online <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(abre noutro separador)</span></a>
       </div>
     </div>
-    <figure class="gama-shot"><img src="../img/completus/gama-1000.webp" srcset="../img/completus/gama-1000.webp 1000w, ../img/completus/gama-2000.webp 2000w" sizes="(max-width:900px) 94vw, 780px" width="1000" height="438" alt="As 12 embalagens da gama Completus®, lado a lado." fetchpriority="high" decoding="async"></figure>
+    <figure class="gama-shot"><img src="../img/completus/gama-1000.webp" srcset="../img/completus/gama-1000.webp 1000w, ../img/completus/gama-2000.webp 2000w" sizes="(max-width:900px) 94vw, 780px" width="1000" height="438" alt="Embalagens da gama Completus®, lado a lado." fetchpriority="high" decoding="async"></figure>
   </div>
 </section>
 
@@ -203,7 +208,7 @@
       <li class="cp rv" style="--d:0.1s">
         <a href="colesterol/" data-local>
           <figure><img src="../img/completus/colesterol/capa-640.webp" srcset="../img/completus/colesterol/capa-640.webp 640w, ../img/completus/colesterol/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Colesterol." loading="lazy" decoding="async"></figure>
-          <div class="cp-body"><h3><small>Completus</small> Colesterol</h3><p>Controlo dos níveis de colesterol.</p><span class="cp-meta">60 cápsulas</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <div class="cp-body"><h3><small>Completus</small> Colesterol</h3><p>Controlo dos níveis de colesterol.</p><span class="cp-meta">60 comprimidos</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
       <li class="cp rv" style="--d:0.15000000000000002s">
@@ -213,51 +218,63 @@
         </a>
       </li>
       <li class="cp rv" style="--d:0s">
+        <a href="detox-burn/" data-local>
+          <figure><img src="../img/completus/detox-burn/capa-640.webp" srcset="../img/completus/detox-burn/capa-640.webp 640w, ../img/completus/detox-burn/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Detox Burn." loading="lazy" decoding="async"></figure>
+          <div class="cp-body"><h3><small>Completus</small> Detox Burn</h3><p>Para a retenção de líquidos e a gordura acumulada.</p><span class="cp-meta">500 ml</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </li>
+      <li class="cp rv" style="--d:0.05s">
+        <a href="detox-depur/" data-local>
+          <figure><img src="../img/completus/detox-depur/capa-640.webp" srcset="../img/completus/detox-depur/capa-640.webp 640w, ../img/completus/detox-depur/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Detox Depur." loading="lazy" decoding="async"></figure>
+          <div class="cp-body"><h3><small>Completus</small> Detox Depur</h3><p>Ação diurética e drenante.</p><span class="cp-meta">500 ml</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </li>
+      <li class="cp rv" style="--d:0.1s">
         <a href="imunidade/" data-local>
           <figure><img src="../img/completus/imunidade/capa-640.webp" srcset="../img/completus/imunidade/capa-640.webp 640w, ../img/completus/imunidade/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Imunidade Equinácea." loading="lazy" decoding="async"></figure>
           <div class="cp-body"><h3><small>Completus</small> Imunidade Equinácea</h3><p>Reforço do sistema imunitário.</p><span class="cp-meta">30 cápsulas</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
-      <li class="cp rv" style="--d:0.05s">
+      <li class="cp rv" style="--d:0.15000000000000002s">
         <a href="magnesio/" data-local>
           <figure><img src="../img/completus/magnesio/capa-640.webp" srcset="../img/completus/magnesio/capa-640.webp 640w, ../img/completus/magnesio/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Magnésio." loading="lazy" decoding="async"></figure>
           <div class="cp-body"><h3><small>Completus</small> Magnésio</h3><p>Bem-estar muscular, energia e menos fadiga.</p><span class="cp-meta">30 comprimidos</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
-      <li class="cp rv" style="--d:0.1s">
+      <li class="cp rv" style="--d:0s">
         <a href="microbiota/" data-local>
           <figure><img src="../img/completus/microbiota/capa-640.webp" srcset="../img/completus/microbiota/capa-640.webp 640w, ../img/completus/microbiota/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Microbiota." loading="lazy" decoding="async"></figure>
           <div class="cp-body"><h3><small>Completus</small> Microbiota</h3><p>Para uma microbiota intestinal saudável.</p><span class="cp-meta">30 cápsulas</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
-      <li class="cp rv" style="--d:0.15000000000000002s">
+      <li class="cp rv" style="--d:0.05s">
         <a href="propolis/" data-local>
           <figure><img src="../img/completus/propolis/capa-640.webp" srcset="../img/completus/propolis/capa-640.webp 640w, ../img/completus/propolis/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Própolis Spray." loading="lazy" decoding="async"></figure>
           <div class="cp-body"><h3><small>Completus</small> Própolis Spray</h3><p>Alívio da garganta irritada, seca e inflamada.</p><span class="cp-meta">Spray de 50 ml</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
-      <li class="cp rv" style="--d:0s">
+      <li class="cp rv" style="--d:0.1s">
         <a href="sono/" data-local>
           <figure><img src="../img/completus/sono/capa-640.webp" srcset="../img/completus/sono/capa-640.webp 640w, ../img/completus/sono/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Sono." loading="lazy" decoding="async"></figure>
           <div class="cp-body"><h3><small>Completus</small> Sono</h3><p>Ajuda a adormecer mais depressa.</p><span class="cp-meta">30 comprimidos</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
-      <li class="cp rv" style="--d:0.05s">
+      <li class="cp rv" style="--d:0.15000000000000002s">
         <a href="transito-intestinal/" data-local>
           <figure><img src="../img/completus/transito-intestinal/capa-640.webp" srcset="../img/completus/transito-intestinal/capa-640.webp 640w, ../img/completus/transito-intestinal/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Trânsito Intestinal." loading="lazy" decoding="async"></figure>
           <div class="cp-body"><h3><small>Completus</small> Trânsito Intestinal</h3><p>Regularização do trânsito intestinal.</p><span class="cp-meta">20 comprimidos</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
-      <li class="cp rv" style="--d:0.1s">
+      <li class="cp rv" style="--d:0s">
         <a href="vitamina-c/" data-local>
           <figure><img src="../img/completus/vitamina-c/capa-640.webp" srcset="../img/completus/vitamina-c/capa-640.webp 640w, ../img/completus/vitamina-c/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Vitamina C 1000 mg." loading="lazy" decoding="async"></figure>
           <div class="cp-body"><h3><small>Completus</small> Vitamina C 1000 mg</h3><p>Reforço do sistema imunitário e menos cansaço.</p><span class="cp-meta">20 comprimidos efervescentes</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
-      <li class="cp rv" style="--d:0.15000000000000002s">
+      <li class="cp rv" style="--d:0.05s">
         <a href="vitamina-d/" data-local>
           <figure><img src="../img/completus/vitamina-d/capa-640.webp" srcset="../img/completus/vitamina-d/capa-640.webp 640w, ../img/completus/vitamina-d/capa-1200.webp 1200w" sizes="(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px" width="640" height="640" alt="Embalagem de Completus Vitamina D 4000 UI." loading="lazy" decoding="async"></figure>
-          <div class="cp-body"><h3><small>Completus</small> Vitamina D 4000 UI</h3><p>Sistema imunitário, ossos e dentes.</p><span class="cp-meta">60 comprimidos</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <div class="cp-body"><h3><small>Completus</small> Vitamina D 4000 UI</h3><p>Reforço do sistema imunitário e manutenção dos ossos.</p><span class="cp-meta">60 cápsulas</span><span class="more">Ver produto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>
     </ul>
@@ -334,6 +351,7 @@
         <nav class="f-legal" aria-label="Informação legal">
           <a href="../privacidade/" data-local>Política de privacidade</a>
           <a href="../cookies/" data-local>Cookies</a>
+          <a href="../acessibilidade/" data-local>Acessibilidade</a>
           <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações<span class="sr-only"> (abre noutro separador)</span></a>
         </nav>
       </div>
