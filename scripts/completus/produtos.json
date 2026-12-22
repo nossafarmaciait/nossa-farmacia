@@ -1,5 +1,16 @@
 {
-  "_leia-me": "Produtos da página Completus (site/completus/). Depois de alterar, correr: npm run completus. Cada texto tem pt, en e es; o gerador escreve as páginas PT e as traduções no i18n.js. Fonte: folha «Descrição de produtos_2026» do Marketing (dezembro de 2026), com as gralhas evidentes corrigidas; os resumos dos cartões são do site. Um produto sem \"comprar\" não está à venda na Farmácia Online: o botão leva à gama Completus da loja. Imagens: assets/3D_<produto>/, ou assets/Loja_<produto>/ nos produtos sem render 3D (ver scripts/completus/imagens.py).",
+  "_leia-me": "Produtos da página Completus (site/completus/). Depois de alterar, correr: npm run completus. Cada texto tem pt, en e es; o gerador escreve as páginas PT e as traduções no i18n.js. Fonte: folha «Descrição de produtos_2026» do Marketing (dezembro de 2026), com as gralhas evidentes corrigidas; os resumos dos cartões são do site. Um produto sem \"comprar\" não está à venda na Farmácia Online: o botão leva à gama Completus da loja. Imagens: assets/3D_<produto>/, ou assets/Loja_<produto>/ nos produtos sem render 3D (ver scripts/completus/imagens.py). Os nomes em \"latim\" (espécies e famílias de plantas e de bactérias) aparecem em itálico em todos os textos dos produtos: um nome novo em latim tem de entrar nessa lista, e em PT, EN e ES tem de vir na mesma ordem.",
+  "latim": [
+    "Aesculus hippocastanum", "Arctostaphylos uva-ursi", "Avena sativa", "Bacopa monnieri", "Berberis aristata",
+    "Bifidobacterium bifidum", "Bifidobacterium lactis", "Bifidobacterium longum", "Carica papaya", "Cassia angustifolia",
+    "Centella asiatica", "Chlorella vulgaris", "Coffea arabica", "Curcuma longa", "Cynara scolymus", "Echinacea purpurea",
+    "Equisetum arvense", "Foeniculum vulgare", "Fumaria officinalis", "Garcinia cambogia", "Ginkgo biloba",
+    "Glycyrrhiza glabra", "Hibiscus sabdariffa", "Lactobacillus acidophilus", "Lactobacillus casei",
+    "Lactobacillus rhamnosus", "Matricaria chamomilla", "Monascus purpureus", "Orthosiphon stamineus", "Panax ginseng",
+    "Passiflora incarnata", "Paullinia cupana", "Rhamnus purshiana", "Rheum palmatum", "Silybum marianum",
+    "Streptococcus thermophilus", "Thymus vulgaris", "Vaccinium macrocarpon", "Valeriana officinalis",
+    "Apiaceae", "Asteraceae", "Compositae", "Umbelliferae"
+  ],
   "produtos": [
     {
       "slug": "articulacoes",
@@ -98,7 +109,7 @@
         { "pt": "Manter fora do alcance e da visão das crianças.", "en": "Keep out of the sight and reach of children.", "es": "Mantener fuera del alcance y de la vista de los niños." },
         { "pt": "Não consumir se estiver a tomar medicamentos para reduzir o colesterol ou se já consumir outros produtos que contenham arroz vermelho fermentado.", "en": "Do not take if you are on cholesterol-lowering medication or already use other products containing fermented red rice.", "es": "No consumir si está tomando medicamentos para reducir el colesterol o si ya toma otros productos que contengan arroz rojo fermentado." },
         { "pt": "Não indicado em caso de doença hepática ou biliar.", "en": "Not suitable in case of liver or biliary disease.", "es": "No indicado en caso de enfermedad hepática o biliar." },
-        { "pt": "Não recomendado em caso de hipersensibilidade a plantas da família das Asteraceae.", "en": "Not recommended in case of hypersensitivity to plants of the Asteraceae family.", "es": "No recomendado en caso de hipersensibilidad a plantas de la familia Asteraceae." },
+        { "pt": "Não recomendado em caso de hipersensibilidade a plantas da família das Asteraceae.", "en": "Not recommended in case of hypersensitivity to plants of the family Asteraceae.", "es": "No recomendado en caso de hipersensibilidad a plantas de la familia Asteraceae." },
         { "pt": "Não exceder a toma diária de 3 mg de monacolinas de arroz vermelho fermentado.", "en": "Do not exceed a daily intake of 3 mg of monacolins from fermented red rice.", "es": "No superar la toma diaria de 3 mg de monacolinas de arroz rojo fermentado." },
         { "pt": "Consultar um médico sobre o consumo deste produto em caso de problemas de saúde.", "en": "Consult a doctor about taking this product if you have any health problems.", "es": "Consultar a un médico sobre el consumo de este producto en caso de problemas de salud." }
       ]
@@ -161,7 +172,7 @@
       "precaucoes": [
         { "pt": "Não indicado em caso de gravidez ou amamentação.", "en": "Not suitable during pregnancy or breastfeeding.", "es": "No indicado en caso de embarazo o lactancia." },
         { "pt": "Não recomendado a crianças e adolescentes com idade inferior a 18 anos.", "en": "Not recommended for children and adolescents under 18.", "es": "No recomendado para niños y adolescentes menores de 18 años." },
-        { "pt": "Não recomendado em caso de hipersensibilidade a plantas das famílias Asteraceae (Compositae) e Apiaceae (Umbelliferae).", "en": "Not recommended in case of hypersensitivity to plants of the Asteraceae (Compositae) and Apiaceae (Umbelliferae) families.", "es": "No recomendado en caso de hipersensibilidad a plantas de las familias Asteraceae (Compositae) y Apiaceae (Umbelliferae)." },
+        { "pt": "Não recomendado em caso de hipersensibilidade a plantas das famílias Asteraceae (Compositae) e Apiaceae (Umbelliferae).", "en": "Not recommended in case of hypersensitivity to plants of the families Asteraceae (Compositae) and Apiaceae (Umbelliferae).", "es": "No recomendado en caso de hipersensibilidad a plantas de las familias Asteraceae (Compositae) y Apiaceae (Umbelliferae)." },
         { "pt": "Não recomendado no caso de problemas hepáticos ou biliares.", "en": "Not recommended in case of liver or biliary problems.", "es": "No recomendado en caso de problemas hepáticos o biliares." },
         { "pt": "Não recomendado no caso de hipersensibilidade e alergia a qualquer um dos constituintes da formulação.", "en": "Not recommended in case of hypersensitivity or allergy to any of the ingredients.", "es": "No recomendado en caso de hipersensibilidad o alergia a cualquiera de los componentes de la fórmula." },
         { "pt": "No caso de toma de medicamentos anticoagulantes, consulte o seu médico antes da toma deste suplemento.", "en": "If you are taking anticoagulant medicines, consult your doctor before taking this supplement.", "es": "Si toma medicamentos anticoagulantes, consulte a su médico antes de tomar este complemento." },
@@ -193,7 +204,7 @@
       "precaucoes": [
         { "pt": "Não indicado em caso de gravidez ou amamentação.", "en": "Not suitable during pregnancy or breastfeeding.", "es": "No indicado en caso de embarazo o lactancia." },
         { "pt": "Não recomendado a crianças e adolescentes com idade inferior a 18 anos.", "en": "Not recommended for children and adolescents under 18.", "es": "No recomendado para niños y adolescentes menores de 18 años." },
-        { "pt": "Não recomendado em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Not recommended in case of hypersensitivity to plants of the Asteraceae (Compositae) family.", "es": "No recomendado en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
+        { "pt": "Não recomendado em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Not recommended in case of hypersensitivity to plants of the family Asteraceae (Compositae).", "es": "No recomendado en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
         { "pt": "Não recomendado no caso de problemas hepáticos ou biliares.", "en": "Not recommended in case of liver or biliary problems.", "es": "No recomendado en caso de problemas hepáticos o biliares." },
         { "pt": "Não recomendado no caso de hipersensibilidade e alergia a qualquer um dos constituintes da formulação.", "en": "Not recommended in case of hypersensitivity or allergy to any of the ingredients.", "es": "No recomendado en caso de hipersensibilidad o alergia a cualquiera de los componentes de la fórmula." },
         { "pt": "Depois de aberto, consumir no prazo de 1 mês.", "en": "Once opened, use within 1 month.", "es": "Una vez abierto, consumir en el plazo de 1 mes." }
@@ -226,7 +237,7 @@
         { "pt": "Não tomar por tempo superior a 8 semanas.", "en": "Do not take for more than 8 weeks.", "es": "No tomar durante más de 8 semanas." },
         { "pt": "Não recomendado em caso de patologias do sistema imunitário.", "en": "Not recommended in case of immune system disorders.", "es": "No recomendado en caso de patologías del sistema inmunitario." },
         { "pt": "A equinácea deve ser evitada em pacientes com doenças autoimunes, esclerose múltipla, infeção avançada pelo VIH, tuberculose e transplante de órgãos.", "en": "Echinacea should be avoided by patients with autoimmune diseases, multiple sclerosis, advanced HIV infection, tuberculosis or organ transplants.", "es": "La equinácea debe evitarse en pacientes con enfermedades autoinmunes, esclerosis múltiple, infección avanzada por VIH, tuberculosis y trasplante de órganos." },
-        { "pt": "Recomendada precaução em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Use with caution in case of hypersensitivity to plants of the Asteraceae (Compositae) family.", "es": "Se recomienda precaución en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
+        { "pt": "Recomendada precaução em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Use with caution in case of hypersensitivity to plants of the family Asteraceae (Compositae).", "es": "Se recomienda precaución en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
         { "pt": "Recomendado a partir dos 12 anos de idade (inclusive).", "en": "Recommended from the age of 12 (inclusive).", "es": "Recomendado a partir de los 12 años de edad (inclusive)." }
       ]
     },
@@ -354,7 +365,7 @@
         { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
         { "pt": "Não indicado a indivíduos com menos de 18 anos.", "en": "Not suitable for people under 18.", "es": "No indicado para menores de 18 años." },
         { "pt": "Não recomendado em utentes com histórico de problemas de fígado.", "en": "Not recommended for people with a history of liver problems.", "es": "No recomendado en personas con antecedentes de problemas de hígado." },
-        { "pt": "Recomendada precaução em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Use with caution in case of hypersensitivity to plants of the Asteraceae (Compositae) family.", "es": "Se recomienda precaución en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
+        { "pt": "Recomendada precaução em caso de hipersensibilidade a plantas da família das Asteraceae (Compositae).", "en": "Use with caution in case of hypersensitivity to plants of the family Asteraceae (Compositae).", "es": "Se recomienda precaución en caso de hipersensibilidad a plantas de la familia Asteraceae (Compositae)." },
         { "pt": "Informe o seu médico ou farmacêutico se estiver a tomar ou vier a tomar medicamentos.", "en": "Tell your doctor or pharmacist if you are taking, or are going to take, any medicines.", "es": "Informe a su médico o farmacéutico si está tomando o va a tomar medicamentos." }
       ]
     },
@@ -385,7 +396,7 @@
         { "pt": "Descontinuar o uso em caso de hipersensibilidade ou alergia a qualquer um dos constituintes.", "en": "Stop use in case of hypersensitivity or allergy to any of the ingredients.", "es": "Interrumpir el uso en caso de hipersensibilidad o alergia a cualquiera de los componentes." },
         { "pt": "Não indicado a crianças com menos de 12 anos.", "en": "Not suitable for children under 12.", "es": "No indicado para niños menores de 12 años." },
         { "pt": "Não utilizar por um período prolongado.", "en": "Do not use for a prolonged period.", "es": "No utilizar durante un período prolongado." },
-        { "pt": "Não recomendado em caso de alergia a plantas da família das Apiaceae (Umbelliferae).", "en": "Not recommended in case of allergy to plants of the Apiaceae (Umbelliferae) family.", "es": "No recomendado en caso de alergia a plantas de la familia Apiaceae (Umbelliferae)." },
+        { "pt": "Não recomendado em caso de alergia a plantas da família das Apiaceae (Umbelliferae).", "en": "Not recommended in case of allergy to plants of the family Apiaceae (Umbelliferae).", "es": "No recomendado en caso de alergia a plantas de la familia Apiaceae (Umbelliferae)." },
         { "pt": "Não utilizar em situações de obstrução intestinal, dor abdominal de origem desconhecida ou doença inflamatória intestinal (por exemplo, doença de Crohn ou síndrome do intestino irritável).", "en": "Do not use in case of intestinal obstruction, abdominal pain of unknown origin or inflammatory bowel disease (for example, Crohn’s disease or irritable bowel syndrome).", "es": "No utilizar en caso de obstrucción intestinal, dolor abdominal de origen desconocido o enfermedad inflamatoria intestinal (por ejemplo, enfermedad de Crohn o síndrome del intestino irritable)." },
         { "pt": "Em caso de diarreia ou dores abdominais, interromper a toma e consultar o médico ou o farmacêutico.", "en": "In case of diarrhoea or abdominal pain, stop taking it and consult your doctor or pharmacist.", "es": "En caso de diarrea o dolor abdominal, interrumpir la toma y consultar al médico o al farmacéutico." },
         { "pt": "Contém aveia e pode conter vestígios de glúten.", "en": "Contains oat and may contain traces of gluten.", "es": "Contiene avena y puede contener trazas de gluten." }
