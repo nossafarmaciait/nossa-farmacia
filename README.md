@@ -11,7 +11,7 @@ O site corre nos clusters Kubernetes do Grupo: uma imagem com `nginx` que serve 
 | Branch | Ambiente | Endereço |
 |---|---|---|
 | `develop` | dev | <https://site-grupodev.nossafarmacia.pt/> |
-| `main` | prod | <https://site-grupo.nossafarmacia.pt/> (provisório; `grupo.nossafarmacia.pt` ainda serve o site antigo) |
+| `main` | prod | <https://grupo.nossafarmacia.pt/> |
 
 - **Fluxo:** os PRs vão para a `develop`. Cada push na `develop` publica em dev e abre ou atualiza o PR `develop → main` (`.github/workflows/release-pr.yml`) com a lista do que entrou. O merge desse PR publica em prod. Tudo corre no `.github/workflows/ci.yml`: build da imagem (GHCR `it-nossa-farmacia/site-institucional`) e atualização da tag no platform-gitops.
 - **Uma imagem por ambiente:** o endereço entra no build (`DEPLOY_URL`), por isso dev usa a tag `dev-<sha>` e prod `<sha>`. O Google Analytics (`GA_MEASUREMENT_ID`) só entra no build de prod.
