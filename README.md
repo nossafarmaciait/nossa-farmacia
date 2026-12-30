@@ -10,7 +10,7 @@ O site corre nos clusters Kubernetes do Grupo: uma imagem com `nginx` que serve 
 
 | Branch | Ambiente | Endereço |
 |---|---|---|
-| `develop` | dev | <https://site-grupo.nossafarmacia.pt/> |
+| `develop` | dev | <https://site-grupodev.nossafarmacia.pt/> |
 | `main` | prod | <https://grupo.nossafarmacia.pt/> |
 
 - **Fluxo:** os PRs vão para a `develop`. Cada push na `develop` publica em dev e abre ou atualiza o PR `develop → main` (`.github/workflows/release-pr.yml`) com a lista do que entrou. O merge desse PR publica em prod. Tudo corre no `.github/workflows/ci.yml`: build da imagem (GHCR `it-nossa-farmacia/site-institucional`) e atualização da tag no platform-gitops.
@@ -40,7 +40,7 @@ As farmácias do mapa e os formulários chegam ao Portal pelo nginx do site, sem
 ### Endereços
 
 - **Prod:** `grupo.nossafarmacia.pt` (o único indexável). O build reconhece o domínio de produção e retira o `noindex`.
-- **Dev:** `site-grupo.nossafarmacia.pt`, que antes servia prod. Para mudar o endereço de um ambiente: o `DEPLOY_URL` no `ci.yml`, o host do Ingress no `platform-gitops` (`apps/site-institucional/<ambiente>/values.yaml`), o DNS interno e público e a ACL do HAProxy.
+- **Dev:** `site-grupodev.nossafarmacia.pt`. `site-grupo.nossafarmacia.pt`, o endereço provisório anterior de prod, continua no Ingress de prod. Para mudar o endereço de um ambiente: o `DEPLOY_URL` no `ci.yml`, o host do Ingress no `platform-gitops` (`apps/site-institucional/<ambiente>/values.yaml`), o DNS interno e público e a ACL do HAProxy.
 
 ## SEO
 
@@ -171,7 +171,7 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
   - **Mapa (Google Maps):** a página usa a Maps JavaScript API. A chave e o Map ID **não estão no código**: em `site/farmacias/index.html` os atributos `data-google-key` e `data-google-map-id` ficam vazios e o build preenche-os com as variáveis `GOOGLE_API_KEY` e `GOOGLE_MAP_ID`:
     - **em local**, do ficheiro `.env` na raiz (fora do git): `GOOGLE_API_KEY=AIza…` e `GOOGLE_MAP_ID=…`;
     - **na CI**, do secret `GOOGLE_API_KEY` e da variável `GOOGLE_MAP_ID` (Settings → Secrets and variables → Actions), que o `ci.yml` passa ao `docker build`. Para copiar do `.env`: `gh secret set GOOGLE_API_KEY` e `gh variable set GOOGLE_MAP_ID`.
-    - A chave fica visível no HTML publicado (é sempre assim no Google Maps). Protegem-na as restrições na consola da Google (projeto do Grupo no Google Cloud): só os sites `grupo.nossafarmacia.pt`, `nossafarmaciait.github.io/nossa-farmacia` e `localhost:8765`, e só a Maps JavaScript API. Um domínio novo tem de ser acrescentado lá: falta acrescentar `site-grupo.nossafarmacia.pt` (dev).
+    - A chave fica visível no HTML publicado (é sempre assim no Google Maps). Protegem-na as restrições na consola da Google (projeto do Grupo no Google Cloud): só os sites `grupo.nossafarmacia.pt`, `nossafarmaciait.github.io/nossa-farmacia` e `localhost:8765`, e só a Maps JavaScript API. Um domínio novo tem de ser acrescentado lá: falta acrescentar `site-grupodev.nossafarmacia.pt` (dev).
     - O **Map ID** (Google Maps Platform → Map Management) dá o estilo do mapa (Map Styles; "Silver", em cinzento, combina com o site) e é obrigatório para os marcadores personalizados. Sem ele o build avisa e o mapa usa o `DEMO_MAP_ID` da Google, só para testes.
     - **Sem chave**, ou se a Google a recusar (domínio não autorizado, faturação parada), a página mostra um aviso no lugar do mapa e a pesquisa, a lista e os detalhes continuam a funcionar.
     - **Custo:** o Google Maps tem uma quota mensal gratuita de carregamentos do mapa; acima dela é pago. Convém um limite diário na consola (Quotas) e um alerta de orçamento (Billing).

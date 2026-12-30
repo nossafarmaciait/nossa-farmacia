@@ -1,7 +1,7 @@
 # CI/CD do site institucional
 #
 #   PR              → build do site (verificação)
-#   push em develop → imagem dev-<sha>  → deploy no cluster dev  (https://site-grupo.nossafarmacia.pt)
+#   push em develop → imagem dev-<sha>  → deploy no cluster dev  (https://site-grupodev.nossafarmacia.pt)
 #   push em main    → imagem <sha>      → deploy no cluster prod (https://grupo.nossafarmacia.pt)
 #
 # O endereço entra no build (og:url, noindex, sitemap), por isso dev e prod têm imagens
@@ -45,7 +45,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          DEPLOY_URL: https://site-grupo.nossafarmacia.pt/
+          DEPLOY_URL: https://site-grupodev.nossafarmacia.pt/
 
   image:
     name: Imagem
@@ -76,7 +76,7 @@ jobs:
             echo "ga=$GA_PROD" >> "$GITHUB_OUTPUT"
           else
             echo "tag=dev-$SHA" >> "$GITHUB_OUTPUT"
-            echo "url=https://site-grupo.nossafarmacia.pt/" >> "$GITHUB_OUTPUT"
+            echo "url=https://site-grupodev.nossafarmacia.pt/" >> "$GITHUB_OUTPUT"
             echo "ga=" >> "$GITHUB_OUTPUT"
           fi
           echo "lastmod=$(git log -1 --format=%cs -- site)" >> "$GITHUB_OUTPUT"
