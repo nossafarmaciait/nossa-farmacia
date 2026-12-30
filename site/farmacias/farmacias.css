@@ -15,6 +15,7 @@
 .f-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .f-head .lead{margin-top:0;max-width:40ch}
 .f-demo{display:flex;gap:12px;align-items:flex-start;margin-top:clamp(28px,3vw,40px);padding:14px 18px;border-radius:14px;background:#FFF6DD;border:1px solid #F0DB9C;color:#5C4A12;font-size:15px;line-height:1.5}
+.f-demo[hidden]{display:none}
 .f-demo .icon{width:20px;height:20px;margin-top:1px;color:#8A6A00}
 
 /* barra de pesquisa */
