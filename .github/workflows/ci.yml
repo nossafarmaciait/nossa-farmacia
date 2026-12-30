@@ -96,6 +96,7 @@ jobs:
             GOOGLE_API_KEY=${{ secrets.GOOGLE_API_KEY }}
             GOOGLE_MAP_ID=${{ vars.GOOGLE_MAP_ID }}
             SITE_LASTMOD=${{ steps.vars.outputs.lastmod }}
+            PORTAL_PROXY=1
           tags: |
             ${{ env.IMAGE }}:${{ steps.vars.outputs.tag }}
             ${{ env.IMAGE }}:${{ github.ref_name }}

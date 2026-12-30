@@ -15,15 +15,32 @@ O site corre nos clusters Kubernetes do Grupo: uma imagem com `nginx` que serve 
 
 - **Fluxo:** os PRs vão para a `develop`. Cada push na `develop` publica em dev e abre ou atualiza o PR `develop → main` (`.github/workflows/release-pr.yml`) com a lista do que entrou. O merge desse PR publica em prod. Tudo corre no `.github/workflows/ci.yml`: build da imagem (GHCR `it-nossa-farmacia/site-institucional`) e atualização da tag no platform-gitops.
 - **Uma imagem por ambiente:** o endereço entra no build (`DEPLOY_URL`), por isso dev usa a tag `dev-<sha>` e prod `<sha>`. O Google Analytics (`GA_MEASUREMENT_ID`) só entra no build de prod.
-- **Fora do domínio de produção** (hoje, os dois endereços acima), o build marca todas as páginas como `noindex` e o `robots.txt` bloqueia tudo, para o Google não indexar as cópias. O `og:url` e o `og:image` passam a apontar para o endereço publicado, para a pré-visualização dos links funcionar.
+- **Fora do domínio de produção** (em dev), o build marca todas as páginas como `noindex` e o `robots.txt` bloqueia tudo, para o Google não indexar as cópias. O `og:url` e o `og:image` passam a apontar para o endereço publicado, para a pré-visualização dos links funcionar.
 - **Testar localmente:** `DEPLOY_URL=http://localhost:8765/ npm run build` e `python3 -m http.server 8765 -d dist`. Para testar a imagem tal como no cluster: `docker build --build-arg DEPLOY_URL=http://localhost:8080/ -t site-institucional .` e `docker run --rm -p 8080:8080 site-institucional`.
 - **Para mudar o domínio:** troquem `https://grupo.nossafarmacia.pt/` no `<head>` do `site/index.html` (canonical, hreflang, Open Graph e dados estruturados) e na constante `SITE_URL` de `scripts/build.mjs`.
 
-### Passar a `grupo.nossafarmacia.pt`
+### Ligação ao Portal no cluster
 
-1. No `ci.yml`, o endereço de prod passa a `https://grupo.nossafarmacia.pt/`. O build reconhece o domínio de produção e retira o `noindex`.
-2. No platform-gitops, o host do Ingress de prod passa a `grupo.nossafarmacia.pt`.
-3. DNS interno e público e a ACL do HAProxy para o novo host.
+As farmácias do mapa e os formulários chegam ao Portal pelo nginx do site, sem passar pela internet: `portal-api.portal-pt.svc.cluster.local:8000`, o mesmo nome nos dois clusters.
+
+- **`deploy/nginx.conf` é um template.** Ao arrancar, a imagem (`nginx-unprivileged`) preenche só as variáveis `PORTAL_*` e o DNS do pod (`NGINX_LOCAL_RESOLVERS`, lido do `/etc/resolv.conf`); as variáveis do nginx (`$uri`, ...) ficam como estão. O endereço da API resolve-se a cada pedido, por isso o nginx arranca mesmo onde o Portal não existe (ex.: `docker run` em local).
+- **Variáveis** (padrões no `Dockerfile`; no cluster vêm do `platform-gitops`):
+
+  | Variável | O que é | Onde se define |
+  |---|---|---|
+  | `PORTAL_API_KEY` | chave do utilizador técnico das farmácias (`entities.view_pharmacy_directory`) | secret `site-institucional` |
+  | `PORTAL_CRM_API_KEY` | chave do utilizador técnico dos formulários (`crm.receive_leads`) | secret `site-institucional` |
+  | `PORTAL_HOST` | nome enviado no `Host`, tem de estar no `ALLOWED_HOSTS` do Portal | `env` do `values.yaml`: `portaldev.nossafarmacia.pt` em dev, `portal.nossafarmacia.pt` em prod |
+
+- **O secret** é um SealedSecret em `apps/site-institucional/<ambiente>/deps/` no `platform-gitops`, aplicado pela app `site-institucional-deps` antes do site. Sem ele, os pods do site não arrancam (o chart exige-o em `envFromSecrets`): o secret entra sempre antes da imagem com `PORTAL_PROXY=1`.
+- **Chaves vazias** (ex.: `docker run` em local): o site funciona e só os três endereços do Portal respondem com erro (o Portal recusa sem chave; em local, 502 por não existir).
+- **Testar em local** contra o Portal de dev não é possível (o nome é interno ao cluster). A configuração testa-se com `docker run --rm -e PORTAL_API_KEY=x site-institucional nginx -t`.
+- **Problemas** (`kubectl -n site-institucional logs deploy/site-institucional-web`): 401/403 = chave errada ou sem a permissão; 400 = `PORTAL_HOST` fora do `ALLOWED_HOSTS`; 502 = a API do Portal não responde.
+
+### Endereços
+
+- **Prod:** `grupo.nossafarmacia.pt` (o único indexável). O build reconhece o domínio de produção e retira o `noindex`.
+- **Dev:** `site-grupodev.nossafarmacia.pt`. `site-grupo.nossafarmacia.pt`, o endereço provisório anterior de prod, continua no Ingress de prod. Para mudar o endereço de um ambiente: o `DEPLOY_URL` no `ci.yml`, o host do Ingress no `platform-gitops` (`apps/site-institucional/<ambiente>/values.yaml`), o DNS interno e público e a ACL do HAProxy.
 
 ## SEO
 
@@ -145,35 +162,16 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
   - Não é um modelo 3D: são os renders reais da embalagem, para o texto se ler sempre bem. Um modelo 3D gerado no Higgsfield foi testado e posto de parte porque inventava o texto da embalagem. Uma caixa 3D verdadeira precisa da arte plana das faces de cada embalagem.
 - **Farmácias (mapa):** a página `farmacias/` (link "Farmácias da rede" no menu e no rodapé, e "Encontrar uma farmácia" na Completus) mostra todas as farmácias do Grupo num mapa. Pesquisa-se pela localidade, código postal, nome, morada ou distrito (sem ligar a acentos); "Perto de mim" usa a localização do browser (só em HTTPS); Continente, Madeira e Açores levam o mapa a cada região. As farmácias próximas umas das outras juntam-se num círculo com o número, que se abre ao aproximar.
   - **Ao escolher uma farmácia** (no mapa ou na lista ao lado, que mostra as farmácias da zona visível do mapa), abrem-se por baixo do mapa o nome, a morada, o telefone, o email, a distância (com "Perto de mim"), o horário e os botões "Como chegar" (Google Maps) e "Ligar". O URL fica com `?farmacia=<id>`, para se partilhar o link de uma farmácia. Tudo funciona com o teclado: Tab chega aos marcadores e à lista, Enter ou Espaço abre.
-  - **De onde vêm as farmácias: do Portal.** A rota é `GET /internal/api/v1/entities/pharmacy-directory/`, com a chave de API (header `X-Api-Key`) de um utilizador técnico do site que só tem a permissão `entities.view_pharmacy_directory`. Como se cria esse utilizador e a chave está em `docs/docs/integracoes/site-do-grupo.md`, no repositório do portal. O browser **nunca** fala com o Portal nem vê a chave: a página lê sempre `farmacias/farmacias.json` do próprio site, e o build põe esse caminho no `data-api` do `#f-map`, que no código fica vazio. Quem preenche esse ficheiro depende de como o site é construído. **Hoje, no cluster, ainda não está ligado** (nem `PORTAL_PROXY` nem `PORTAL_API_URL` no build): a página mostra os dados de exemplo (`farmacias-exemplo.json`) com o aviso.
+  - **De onde vêm as farmácias: do Portal.** A rota é `GET /internal/api/v1/entities/pharmacy-directory/`, com a chave de API (header `X-Api-Key`) de um utilizador técnico do site que só tem a permissão `entities.view_pharmacy_directory`. Como se cria esse utilizador e a chave está em `docs/docs/integracoes/site-do-grupo.md`, no repositório do portal. O browser **nunca** fala com o Portal nem vê a chave: a página lê sempre `farmacias/farmacias.json` do próprio site, e o build põe esse caminho no `data-api` do `#f-map`, que no código fica vazio. Quem preenche esse ficheiro depende de como o site é construído. No cluster é o servidor do site que o serve (ver abaixo).
     - **Build com a chave (sem servidor, como no GitHub Pages do repositório `nossafarmaciait/nossa-farmacia`):** o build pede as farmácias ao Portal e grava `dist/farmacias/farmacias.json`. Precisa da variável `PORTAL_API_URL` (ex. `https://portal.nossafarmacia.pt`, ou `https://portaldev.nossafarmacia.pt` para testes) e do secret `PORTAL_API_KEY`, em Settings → Secrets and variables → Actions (`gh variable set PORTAL_API_URL` e `gh secret set PORTAL_API_KEY`). Em local, põem-se no `.env`. No GitHub Pages, o workflow `pages.yml` corre também todos os dias, para que o que muda no Portal chegue ao mapa sem push; este repositório não tem esse workflow. Se o Portal falhar, o build falha e o site publicado fica como estava, sem passar a mostrar dados de exemplo.
-    - **Servidor do site (o caminho previsto para o cluster):** o build corre com `PORTAL_PROXY=1` (o mesmo interruptor liga os formulários ao CRM, ver «Formulários»), que só aponta a página para `farmacias/farmacias.json`, e o nginx do site serve esse endereço em proxy para a API do Portal. A chave vem de um secret e a cache dura 10 minutos; se o Portal estiver em baixo, continua a servir a última resposta. Exemplo (confirmar o nome do serviço da api no `platform-gitops`; a chave entra pelos templates do nginx, com `envsubst`):
-
-      ```nginx
-      # no bloco http: proxy_cache_path /var/cache/nginx/farmacias keys_zone=farmacias:1m max_size=10m inactive=7d;
-      location = /farmacias/farmacias.json {
-          proxy_pass http://<api-do-portal>.portal-pt.svc.cluster.local:8000/internal/api/v1/entities/pharmacy-directory/;
-          proxy_set_header Host portal.nossafarmacia.pt;   # um nome que o Portal aceita (ALLOWED_HOSTS)
-          proxy_set_header X-Api-Key "${PORTAL_API_KEY}";
-          proxy_set_header Cookie "";
-          proxy_set_header Authorization "";
-          proxy_ignore_headers Set-Cookie Cache-Control Expires Vary;
-          proxy_hide_header Set-Cookie;
-          proxy_cache farmacias;
-          proxy_cache_valid 200 10m;
-          proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
-          proxy_cache_background_update on;
-          add_header Cache-Control "public, max-age=300";
-      }
-      ```
-
+    - **Servidor do site (o cluster):** a imagem é construída com `PORTAL_PROXY=1` (o `ci.yml` passa-o ao `docker build`; o mesmo interruptor liga os formulários ao CRM, ver «Formulários»), que só aponta a página para `farmacias/farmacias.json`, e o nginx do site (`deploy/nginx.conf`) serve esse endereço em proxy para a API do Portal (`portal-api.portal-pt.svc.cluster.local:8000`), acrescentando a chave. A cache dura 10 minutos; se o Portal estiver em baixo, continua a servir a última resposta. Ver «Ligação ao Portal no cluster», abaixo.
     - **Sem nada disto** (em local, sem `.env`): a página lê `farmacias/farmacias-exemplo.json`, com 412 farmácias fictícias em 89 localidades reais (telefones `+351 200 …`, emails em `@exemplo.nossafarmacia.pt`), geradas por `npm run farmacias:exemplo`, e mostra um aviso amarelo a dizer que os dados são de exemplo. Quando há dados do Portal, o aviso não aparece e o build não publica o ficheiro de exemplo.
   - **Que farmácias e que dados:** decide-o o Portal. Entram as ativas, que não são demo e que têm coordenadas GPS, de todos os tipos: farmácias, parafarmácias e postos farmacêuticos. O telefone é o «Contacto do site» da ficha (senão, o telefone), o email é o contacto com o cargo «Site» (senão, o email principal) e o horário é o da ficha. A resposta é `{ "pharmacies": [...] }`, cada farmácia com `id`, `name`, `latitude`, `longitude`, `address`, `postal_code`, `city`, `district`, `phone`, `email` e `opening_hours`. Só as coordenadas são obrigatórias; o que faltar não aparece. O `normaliza()` do `farmacias.js` aceita estes nomes e os do ficheiro de exemplo (`nome`, `morada`, `codigoPostal`, `localidade`, `distrito`, `telefone`, `horario`).
   - **Horário:** o campo `opening_hours` (Portal) ou `horario` (exemplo) tem um campo por dia (`mon`…`sun`, ou `seg`, `ter`, `qua`, `qui`, `sex`, `sab`, `dom`) com os períodos em que a farmácia está aberta, ex. `"mon": ["09:00-13:00", "14:30-19:30"]`; `[]` = encerrada nesse dia, `"00:00-24:00"` = 24 horas (o Portal envia `24:00` quando o horário fecha às 23:59), dia em falta = sem informação ("—"); sem horário nenhum, a linha do horário não aparece. Nos detalhes aparece cada dia da semana, com o intervalo em que fecha entre os períodos ("09:00 – 13:00 · Fechada 13:00 – 14:30 · 14:30 – 19:30"), o dia de hoje em destaque e, por cima, se está aberta agora ("Aberta agora · fecha às 19:30" / "Fechada agora · abre amanhã às 09:00"), na hora local da farmácia (os Açores têm menos uma hora). A página também aceita cada período como `["09:00", "13:00"]` ou `{ "abre": "09:00", "fecha": "13:00" }`. Períodos que passam da meia-noite (ex. 22:00–02:00) não são suportados: dividam-nos pelos dois dias.
   - **Mapa (Google Maps):** a página usa a Maps JavaScript API. A chave e o Map ID **não estão no código**: em `site/farmacias/index.html` os atributos `data-google-key` e `data-google-map-id` ficam vazios e o build preenche-os com as variáveis `GOOGLE_API_KEY` e `GOOGLE_MAP_ID`:
     - **em local**, do ficheiro `.env` na raiz (fora do git): `GOOGLE_API_KEY=AIza…` e `GOOGLE_MAP_ID=…`;
     - **na CI**, do secret `GOOGLE_API_KEY` e da variável `GOOGLE_MAP_ID` (Settings → Secrets and variables → Actions), que o `ci.yml` passa ao `docker build`. Para copiar do `.env`: `gh secret set GOOGLE_API_KEY` e `gh variable set GOOGLE_MAP_ID`.
-    - A chave fica visível no HTML publicado (é sempre assim no Google Maps). Protegem-na as restrições na consola da Google (projeto do Grupo no Google Cloud): só os sites `grupo.nossafarmacia.pt`, `nossafarmaciait.github.io/nossa-farmacia` e `localhost:8765`, e só a Maps JavaScript API. Um domínio novo tem de ser acrescentado lá: falta acrescentar `site-grupodev.nossafarmacia.pt` e `site-grupo.nossafarmacia.pt`.
+    - A chave fica visível no HTML publicado (é sempre assim no Google Maps). Protegem-na as restrições na consola da Google (projeto do Grupo no Google Cloud): só os sites `grupo.nossafarmacia.pt`, `nossafarmaciait.github.io/nossa-farmacia` e `localhost:8765`, e só a Maps JavaScript API. Um domínio novo tem de ser acrescentado lá: falta acrescentar `site-grupodev.nossafarmacia.pt` (dev).
     - O **Map ID** (Google Maps Platform → Map Management) dá o estilo do mapa (Map Styles; "Silver", em cinzento, combina com o site) e é obrigatório para os marcadores personalizados. Sem ele o build avisa e o mapa usa o `DEMO_MAP_ID` da Google, só para testes.
     - **Sem chave**, ou se a Google a recusar (domínio não autorizado, faturação parada), a página mostra um aviso no lugar do mapa e a pesquisa, a lista e os detalhes continuam a funcionar.
     - **Custo:** o Google Maps tem uma quota mensal gratuita de carregamentos do mapa; acima dela é pago. Convém um limite diário na consola (Quotas) e um alerta de orçamento (Billing).
@@ -191,46 +189,10 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
     - **Pedido de reunião** (`index.html`, `data-crm="join"`): farmácias que querem conhecer a rede. Pede o distrito, que o Portal usa para atribuir ao comercial da região (o valor «Fora de Portugal» vai para a fila do espaço).
     - **Proposta de parceria** (`parcerias/index.html`, `data-crm="industry"`): laboratórios e marcas; a regra deve levá-lo a Marketing › Parcerias de marca. No Portal tem de existir uma regra para `industry` (em DEV, `make seed-crm` cria-a).
     - **O que segue:** JSON com `form_key` (o `data-crm`), `kind` (o `data-kind`), os campos com `data-lead` (`organization`, `contact_name`, `email`, `phone`, `city`, `district`, `message`) e, em `fields`, os outros campos, com o nome em `data-campo` (é esse o rótulo que aparece na lead: «O que quer melhorar primeiro», «Cargo», «Tipo de parceria», «Consentimento»), mais «Página» (o URL, com `?interesse=` e UTMs) e «Idioma». Leva também `external_id` (`site-<uuid>`, gerado no browser: se o visitante repetir depois de um erro, o Portal não cria outra lead) e `submitted_at`. Um campo novo no formulário chega ao CRM sem mexer no JS: basta-lhe `data-lead` ou `data-campo`.
-    - **A chave nunca vai para o browser.** O formulário envia para `/api/formularios` do próprio site e é o servidor do site que acrescenta a chave. Por isso o envio direto só existe quando o site é servido pelo seu servidor: o build corre com `PORTAL_PROXY=1` e põe `/api/formularios` no `data-endpoint` dos `<form data-crm>`; no código fica vazio. O nginx (mesmo bloco `server` das farmácias; a chave do CRM num secret próprio, `PORTAL_CRM_API_KEY`, de um utilizador técnico diferente do das farmácias, para a chave que está nos secrets do GitHub não poder criar leads):
-
-      ```nginx
-      # no bloco http: limit_req_zone $binary_remote_addr zone=formularios:1m rate=6r/m;
-      # atrás do ingress, configurar o real_ip (set_real_ip_from + real_ip_header X-Forwarded-For) para o limite ser por visitante
-      location = /api/formularios {
-          limit_except POST { deny all; }
-          limit_req zone=formularios burst=5 nodelay;
-          limit_req_status 429;
-          client_max_body_size 16k;
-          proxy_pass http://<api-do-portal>.portal-pt.svc.cluster.local:8000/internal/api/v1/crm/intake/forms;
-          proxy_set_header Host portal.nossafarmacia.pt;   # um nome que o Portal aceita (ALLOWED_HOSTS)
-          proxy_set_header X-Api-Key "${PORTAL_CRM_API_KEY}";
-          proxy_set_header Cookie "";
-          proxy_set_header Authorization "";
-          proxy_hide_header Set-Cookie;
-          proxy_read_timeout 20s;
-      }
-      ```
-
-      As candidaturas (com o CV) vão para um segundo endereço, no mesmo bloco `server`, com outro limite de tamanho (o CV pode ter 5 MB):
-
-      ```nginx
-      location = /api/formularios/ficheiros {
-          limit_except POST { deny all; }
-          limit_req zone=formularios burst=5 nodelay;
-          limit_req_status 429;
-          client_max_body_size 6m;
-          proxy_pass http://<api-do-portal>.portal-pt.svc.cluster.local:8000/internal/api/v1/crm/intake/forms/with-files;
-          proxy_set_header Host portal.nossafarmacia.pt;
-          proxy_set_header X-Api-Key "${PORTAL_CRM_API_KEY}";
-          proxy_set_header Cookie "";
-          proxy_set_header Authorization "";
-          proxy_hide_header Set-Cookie;
-          proxy_read_timeout 60s;
-      }
-      ```
+    - **A chave nunca vai para o browser.** O formulário envia para `/api/formularios` do próprio site e é o servidor do site que acrescenta a chave. Por isso o envio direto só existe quando o site é servido pelo seu servidor: o build corre com `PORTAL_PROXY=1` e põe `/api/formularios` no `data-endpoint` dos `<form data-crm>`; no código fica vazio. As candidaturas (com o CV, até 5 MB) vão para `/api/formularios/ficheiros`. Os dois endereços estão no `deploy/nginx.conf`, com a chave do CRM (`PORTAL_CRM_API_KEY`), de um utilizador técnico diferente do das farmácias, para a chave que está nos secrets do GitHub não poder criar leads, e com um limite de 6 envios por minuto por visitante (429 acima disso).
 
       O Portal responde 201 (lead criada) ou 200 (o envio já tinha entrado), e o site segue para a página de agradecimento. Com outra resposta (Portal em baixo, 409 `no_triage_space`, 429 do limite), o visitante vê o erro e o telefone, e pode tentar de novo sem duplicar.
-  - **Sem `PORTAL_PROXY` (hoje, no cluster e no GitHub Pages; `data-endpoint` vazio):** o botão abre o programa de email com o pedido preenchido para `data-email` (`geral@nossafarmacia.pt`), e o pedido não entra no CRM sozinho. Quem não tiver programa de email configurado não consegue enviar: por isso o build do cluster deve passar a correr com `PORTAL_PROXY=1` (e o nginx com o proxy) antes da campanha. Pôr a chave no `data-endpoint` ou no JS não é alternativa: ficava visível a qualquer visitante.
+  - **Sem `PORTAL_PROXY` (GitHub Pages e build em local; `data-endpoint` vazio):** o botão abre o programa de email com o pedido preenchido para `data-email` (`geral@nossafarmacia.pt`), e o pedido não entra no CRM sozinho. Pôr a chave no `data-endpoint` ou no JS não é alternativa: ficava visível a qualquer visitante.
   - O campo `_gotcha` é uma armadilha para robôs (com ele preenchido, nada é enviado).
   - O campo «O que quer melhorar primeiro?» chega já escolhido conforme a página de origem (`?interesse=…`, ver Páginas de tema). Os `value` das opções ficam em PT em todas as línguas, para a equipa receber sempre o mesmo texto.
   - As mensagens de erro e de estado estão no HTML (`.msgs`), para o build as traduzir.
