@@ -18,7 +18,7 @@
      ou servidos pelo servidor do site (ver scripts/build.mjs). Um URL absoluto também serve.
    A resposta pode ser uma lista de farmácias, { "pharmacies": [...] } (a do Portal) ou { "farmacias": [...] }.
    Cada farmácia precisa de coordenadas; os outros campos são opcionais (o que faltar não aparece). Os campos
-   aceitam os nomes do Portal (em inglês: name, address, postal_code, city, district, phone, email,
+   aceitam os nomes do Portal (em inglês: name, address, postal_code, city, district, phone,
    opening_hours) e os do ficheiro de exemplo (em português); outros nomes acrescentam-se em normaliza(). */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -75,7 +75,7 @@
     const f = {
       id: txt(r.id ?? i + 1), nome: txt(r.nome ?? r.name), morada: txt(r.morada ?? r.address),
       codigoPostal: txt(r.codigoPostal ?? r.postal_code), localidade: txt(r.localidade ?? r.city),
-      distrito: txt(r.distrito ?? r.district), telefone: txt(r.telefone ?? r.phone), email: txt(r.email), lat, lng,
+      distrito: txt(r.distrito ?? r.district), telefone: txt(r.telefone ?? r.phone), lat, lng,
       horario: horas(r.horario ?? r.horarios ?? r.horarioFuncionamento ?? r.opening_hours),
     };
     f.busca = fold([f.nome, f.morada, f.codigoPostal, f.localidade, f.distrito].join(' '));
@@ -245,7 +245,6 @@
     F('cp').textContent = [f.codigoPostal, f.localidade].filter(Boolean).join(' ');
     row('morada').hidden = !f.morada && !f.codigoPostal;
     F('telefone').textContent = f.telefone; F('telefone').href = tel(f.telefone); row('telefone').hidden = !f.telefone;
-    F('email').textContent = f.email; F('email').href = 'mailto:' + f.email; row('email').hidden = !f.email;
     row('distancia').hidden = !eu;
     if (eu) F('distancia').textContent = msg('dist', { d: km(metros(eu, f)) });
     F('rota').href = `https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}`;
