@@ -41,6 +41,8 @@
   const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const num = v => (typeof v === 'string' ? parseFloat(v.replace(',', '.')) : Number(v));
   const txt = v => (v == null ? '' : String(v).trim());
+  /* Proteção de dados: um telefone começado por 9 (telemóvel, depois do indicativo +351) nunca aparece. */
+  const telefonePublico = v => (/^9/.test(txt(v).replace(/[^\d+]/g, '').replace(/^(\+|00)351/, '')) ? '' : txt(v));
 
   /* Horário: um campo por dia com os períodos em que está aberta, ex.
        "horario": { "seg": ["09:00-13:00", "14:30-19:30"], ..., "sab": ["09:00-13:00"], "dom": [] }
@@ -75,7 +77,7 @@
     const f = {
       id: txt(r.id ?? i + 1), nome: txt(r.nome ?? r.name), morada: txt(r.morada ?? r.address),
       codigoPostal: txt(r.codigoPostal ?? r.postal_code), localidade: txt(r.localidade ?? r.city),
-      distrito: txt(r.distrito ?? r.district), telefone: txt(r.telefone ?? r.phone), lat, lng,
+      distrito: txt(r.distrito ?? r.district), telefone: telefonePublico(r.telefone ?? r.phone), lat, lng,
       horario: horas(r.horario ?? r.horarios ?? r.horarioFuncionamento ?? r.opening_hours),
     };
     f.busca = fold([f.nome, f.morada, f.codigoPostal, f.localidade, f.distrito].join(' '));
