@@ -43,6 +43,15 @@
       "name": "Grupo Nossa Farmácia",
       "alternateName": "Nossa Farmácia",
       "legalName": "Addo Pharm, S.A.",
+      "taxID": "510677355",
+      "vatID": "PT510677355",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. de Santa Isabel, Parque Industrial Meramar II",
+        "postalCode": "2635-047",
+        "addressLocality": "Rio de Mouro",
+        "addressCountry": "PT"
+      },
       "url": "https://grupo.nossafarmacia.pt/",
       "logo": {
         "@type": "ImageObject",
@@ -52,14 +61,14 @@
       },
       "image": "https://grupo.nossafarmacia.pt/media/og-1200x630.jpg",
       "description": "O maior grupo de farmácias em Portugal: mais de 400 farmácias que partilham os mesmos valores, ideais e políticas de gestão.",
-      "email": "grupo@nossafarmacia.pt",
+      "email": "geral@nossafarmacia.pt",
       "telephone": "+351219250092",
       "areaServed": { "@type": "Country", "name": "Portugal" },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
         "telephone": "+351219250092",
-        "email": "grupo@nossafarmacia.pt",
+        "email": "geral@nossafarmacia.pt",
         "areaServed": "PT",
         "availableLanguage": ["Portuguese"]
       },
@@ -547,6 +556,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .f-contact a{display:inline-flex;align-items:center;gap:10px}
 .f-contact .icon{width:18px;height:18px;color:var(--mint)}
+.f-addr{display:inline-flex;align-items:flex-start;gap:10px;color:var(--on-dark);line-height:1.45}
+.f-addr .icon{flex:none;margin-top:2px}
 .social{display:flex;gap:10px;margin-top:18px}
 .social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:background-color .2s,border-color .2s}
 .social a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);text-decoration:none}
@@ -623,6 +634,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
@@ -856,7 +868,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
         <p class="lead rv" style="--d:.1s">Conte-nos o essencial. Um consultor do Grupo liga-lhe para marcar a reunião de diagnóstico, sem compromisso.</p>
         <ul class="facts rv" style="--d:.15s">
           <li><span>Telefone</span><span class="fv"><a href="tel:+351219250092" data-track="ligar_formulario">(+351) 219 250 092</a><small>Chamada para a rede fixa nacional</small></span></li>
-          <li><span>Email</span><a href="mailto:grupo@nossafarmacia.pt">grupo@nossafarmacia.pt</a></li>
+          <li><span>Email</span><a href="mailto:geral@nossafarmacia.pt">geral@nossafarmacia.pt</a></li>
         </ul>
         <div class="form-seals rv" style="--d:.2s">
           <img src="img/premios/pme-lider-2025.webp" width="200" height="240" loading="lazy" decoding="async" alt="Selo PME Líder 2025">
@@ -864,17 +876,22 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
           <p>PME Líder e PME Excelência 2025, distinções do IAPMEI.</p>
         </div>
       </div>
-      <form class="fcard rv" id="form" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="reuniao" data-endpoint="" data-email="grupo@nossafarmacia.pt" data-done="obrigado/" data-subject="Pedido de reunião" data-subject-field="farmacia">
+      <form class="fcard rv" id="form" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="reuniao" data-crm="join" data-kind="Farmácia" data-endpoint="" data-email="geral@nossafarmacia.pt" data-done="obrigado/" data-subject="Pedido de reunião" data-subject-field="farmacia">
         <div class="fcard-head"><span id="form-title">Pedido de reunião</span><span aria-hidden="true">GNF</span></div>
         <div class="hp" aria-hidden="true"><label for="f-hp">Deixe este campo vazio</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="fgrid">
-          <div class="field"><label for="f-farmacia">Nome da farmácia <b aria-hidden="true">*</b></label><input id="f-farmacia" name="farmacia" required autocomplete="organization" placeholder="Farmácia …" aria-describedby="e-farmacia"><span class="err" id="e-farmacia"></span></div>
-          <div class="field"><label for="f-local">Localidade <b aria-hidden="true">*</b></label><input id="f-local" name="localidade" required autocomplete="address-level2" placeholder="Lisboa, Porto, Évora…" aria-describedby="e-local"><span class="err" id="e-local"></span></div>
-          <div class="field full"><label for="f-resp">O seu nome e função <b aria-hidden="true">*</b></label><input id="f-resp" name="responsavel" required autocomplete="name" placeholder="ex.: Ana Silva, diretora técnica" aria-describedby="e-resp"><span class="err" id="e-resp"></span></div>
-          <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nome@farmacia.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-          <div class="field"><label for="f-tel">Telefone <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+          <div class="field full"><label for="f-farmacia">Nome da farmácia <b aria-hidden="true">*</b></label><input id="f-farmacia" name="farmacia" data-lead="organization" required autocomplete="organization" placeholder="Farmácia …" aria-describedby="e-farmacia"><span class="err" id="e-farmacia"></span></div>
+          <div class="field"><label for="f-local">Localidade <b aria-hidden="true">*</b></label><input id="f-local" name="localidade" data-lead="city" required autocomplete="address-level2" placeholder="Lisboa, Porto, Évora…" aria-describedby="e-local"><span class="err" id="e-local"></span></div>
+          <div class="field"><label for="f-distrito">Distrito <b aria-hidden="true">*</b></label>
+            <select id="f-distrito" name="distrito" data-lead="district" required autocomplete="address-level1" aria-describedby="e-distrito">
+              <option value="">Escolha…</option>
+              <option value="Aveiro">Aveiro</option><option value="Beja">Beja</option><option value="Braga">Braga</option><option value="Bragança">Bragança</option><option value="Castelo Branco">Castelo Branco</option><option value="Coimbra">Coimbra</option><option value="Évora">Évora</option><option value="Faro">Faro</option><option value="Guarda">Guarda</option><option value="Leiria">Leiria</option><option value="Lisboa">Lisboa</option><option value="Portalegre">Portalegre</option><option value="Porto">Porto</option><option value="Santarém">Santarém</option><option value="Setúbal">Setúbal</option><option value="Viana do Castelo">Viana do Castelo</option><option value="Vila Real">Vila Real</option><option value="Viseu">Viseu</option><option value="Região Autónoma dos Açores">Região Autónoma dos Açores</option><option value="Região Autónoma da Madeira">Região Autónoma da Madeira</option><option value="Fora de Portugal">Fora de Portugal</option>
+            </select><span class="err" id="e-distrito"></span></div>
+          <div class="field full"><label for="f-resp">O seu nome e função <b aria-hidden="true">*</b></label><input id="f-resp" name="responsavel" data-lead="contact_name" required autocomplete="name" placeholder="ex.: Ana Silva, diretora técnica" aria-describedby="e-resp"><span class="err" id="e-resp"></span></div>
+          <div class="field"><label for="f-email">Email <b aria-hidden="true">*</b></label><input id="f-email" name="email" data-lead="email" type="email" required autocomplete="email" placeholder="nome@farmacia.pt" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+          <div class="field"><label for="f-tel">Telefone <b aria-hidden="true">*</b></label><input id="f-tel" name="telefone" data-lead="phone" type="tel" required autocomplete="tel" placeholder="+351" pattern="\+?[0-9 \-]{9,20}" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
           <div class="field full"><label for="f-interesse">O que quer melhorar primeiro?</label>
-            <select id="f-interesse" name="interesse" data-pre="interesse">
+            <select id="f-interesse" name="interesse" data-pre="interesse" data-campo="O que quer melhorar primeiro">
               <option value="">Escolha uma opção</option>
               <option value="Compras e margem" data-k="compras">Compras e margem</option>
               <option value="Gestão e dados" data-k="gestao">Gestão e dados</option>
@@ -883,14 +900,14 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
               <option value="Serviços farmacêuticos" data-k="servicos">Serviços farmacêuticos</option>
               <option value="Outro" data-k="outro">Outro</option>
             </select></div>
-          <div class="field full"><label for="f-msg">Mensagem (opcional)</label><textarea id="f-msg" name="mensagem" placeholder="Há alguma coisa que devamos saber antes da reunião?"></textarea></div>
+          <div class="field full"><label for="f-msg">Mensagem (opcional)</label><textarea id="f-msg" name="mensagem" data-lead="message" placeholder="Há alguma coisa que devamos saber antes da reunião?"></textarea></div>
           <div class="field full">
-            <label class="check" for="f-ok"><input id="f-ok" name="consentimento" type="checkbox" value="sim" required aria-describedby="e-ok"><span>Aceito ser contactado pelo Grupo Nossa Farmácia sobre este pedido. <b aria-hidden="true">*</b> <a href="privacidade/" data-local>Política de privacidade</a></span></label>
+            <label class="check" for="f-ok"><input id="f-ok" name="consentimento" data-campo="Consentimento" type="checkbox" value="sim" required aria-describedby="e-ok"><span>Aceito ser contactado pelo Grupo Nossa Farmácia sobre este pedido. <b aria-hidden="true">*</b> <a href="privacidade/" data-local>Política de privacidade</a></span></label>
             <span class="err" id="e-ok"></span>
           </div>
         </div>
         <div class="fsub">
-          <p id="form-note" data-when="email">Ao clicar em «Pedir a minha reunião», o seu programa de email abre com o pedido pronto a enviar para grupo@nossafarmacia.pt.</p>
+          <p id="form-note" data-when="email">Ao clicar em «Pedir a minha reunião», o seu programa de email abre com o pedido pronto a enviar para geral@nossafarmacia.pt.</p>
           <p data-when="online" hidden>Um consultor do Grupo liga-lhe em 48 horas úteis.</p>
           <button class="btn btn-primary" type="submit">Pedir a minha reunião <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
@@ -967,7 +984,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
         <h2>Contactos</h2>
         <ul>
           <li><a href="tel:+351219250092"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>(+351) 219 250 092</a></li>
-          <li><a href="mailto:grupo@nossafarmacia.pt"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>grupo@nossafarmacia.pt</a></li>
+          <li><a href="mailto:geral@nossafarmacia.pt"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>geral@nossafarmacia.pt</a></li>
+          <li><span class="f-addr"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Av. de Santa Isabel, Parque Industrial Meramar&nbsp;II<br>2635-047 Rio de Mouro, Portugal</span></span></li>
         </ul>
         <div class="social">
           <a href="https://www.linkedin.com/company/gruponossafarmacia" target="_blank" rel="noopener" aria-label="LinkedIn (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
@@ -998,7 +1016,9 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
     <div class="f-bottom">
       <div class="f-copy">
         <span>© <span id="year">2026</span> Grupo Nossa Farmácia</span>
+        <span class="f-id">Addo Pharm, S.A. · NIPC 510 677 355</span>
         <nav class="f-legal" aria-label="Informação legal">
+          <a href="termos/" data-local>Termos de utilização</a>
           <a href="privacidade/" data-local>Política de privacidade</a>
           <a href="cookies/" data-local>Cookies</a>
           <a href="acessibilidade/" data-local>Acessibilidade</a>

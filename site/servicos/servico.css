@@ -193,6 +193,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .f-contact a{display:inline-flex;align-items:center;gap:10px}
 .f-contact .icon{width:18px;height:18px;color:var(--mint)}
+.f-addr{display:inline-flex;align-items:flex-start;gap:10px;color:var(--on-dark);line-height:1.45}
+.f-addr .icon{flex:none;margin-top:2px}
 .social{display:flex;gap:10px;margin-top:18px}
 .social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:background-color .2s,border-color .2s}
 .social a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);text-decoration:none}

@@ -10,8 +10,13 @@
   if (!form) return;
   const msg = k => $(`#msgs [data-m="${k}"]`)?.textContent.trim() || '';
   const status = $('#fstatus'), submit = $('button[type="submit"]', form);
-  // Para onde vai a candidatura: o URL que recebe o formulário (Formspree, Basin, Odoo, API…).
-  // Vazio = ainda não há envio online, e o botão abre o email com os dados (o CV anexa-se à mão).
+  // Para onde vai a candidatura: o CRM do Portal (espaço do RH), pelo servidor do site, que acrescenta a chave de
+  // API (POST /api/formularios/ficheiros → /internal/api/v1/crm/intake/forms/with-files). O build põe esse endereço
+  // em data-endpoint quando o site tem servidor (PORTAL_PROXY=1). Vai em multipart: no campo "payload" o mesmo JSON
+  // dos outros formulários (ver formulario.js: form_key = data-crm, campos com data-lead e, em fields, os com
+  // data-campo, mais a página e o idioma) e o CV em "files". O external_id não muda nas novas tentativas deste
+  // envio, para o Portal não criar duas leads.
+  // Vazio = sem servidor (GitHub Pages): o botão abre o email com os dados (o CV anexa-se à mão).
   const endpoint = (form.dataset.endpoint || '').trim();
   const mailTo = form.dataset.email;
   $$('[data-when]', form).forEach(el => { el.hidden = el.dataset.when !== (endpoint ? 'online' : 'email'); });
@@ -86,9 +91,23 @@
     const label = submit.firstChild.textContent;
     submit.disabled = true; submit.firstChild.textContent = msg('sending') + ' '; say('');
     try {
-      const data = new FormData(form);
-      data.set('_subject', `${form.vaga.value} — ${form.nome.value.trim()}`);
-      const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      form.dataset.envio ||= self.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+      const lead = { form_key: form.dataset.crm, external_id: `site-${form.dataset.envio}`, kind: form.dataset.kind || '', fields: {} };
+      $$('[data-lead],[data-campo]', form).forEach(el => {
+        if (el.type === 'checkbox' && !el.checked) return;
+        const v = el.value.trim();
+        if (el.dataset.lead) lead[el.dataset.lead] = v;
+        else if (v) lead.fields[el.dataset.campo] = el.type === 'checkbox' ? 'Sim' : v;
+      });
+      lead.fields['Página'] = location.href;
+      lead.fields['Idioma'] = document.documentElement.lang;
+      lead.submitted_at = new Date().toISOString();
+      const data = new FormData();
+      data.append('payload', JSON.stringify(lead));
+      data.append('files', cv.files[0]);
+      const r = await fetch(endpoint, {
+        method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: self.AbortSignal?.timeout?.(60000),
+      });
       if (!r.ok) throw new Error(r.status);
       form.hidden = true;
       const done = $('#f-done');

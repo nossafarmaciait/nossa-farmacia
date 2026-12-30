@@ -265,7 +265,7 @@ function viewer(R, p) {
 for (const [idx, p] of P.entries()) {
   const R = '../../', page = `completus/${p.slug}/`;
   const title = `${p.nome} · Completus® · Grupo Nossa Farmácia`;
-  const desc = p.descricao[0].pt;
+  const desc = p.meta?.pt || p.descricao[0].pt; // a descrição para o Google: "meta", se o 1.º parágrafo for longo
   const outros = [1, 2, 3, 4].map(k => P[(idx + k) % P.length]);
   const n = p.imagens.angulos > 1 ? p.imagens.angulos : 0, s = p.imagens.inicio || 0;
   const lcp = n ? `img/completus/${p.slug}/angulo-${s + 1}.webp` : `img/completus/${p.slug}/capa-1200.webp`;
@@ -378,7 +378,8 @@ for (const p of P) {
   ip.itens.forEach((x, i) => addComLatim(x, ie.itens[i], is.itens[i]));
   if (ip.nota) addComLatim(ip.nota, ie.nota, is.nota);
   for (const f of ['descricao', 'modo', 'precaucoes']) for (const x of p[f]) addComLatim(x.pt, x.en, x.es);
-  add(p.descricao[0].pt, p.descricao[0].en, p.descricao[0].es); // inteira, sem itálico, na meta description e no JSON-LD
+  const descricaoDaPagina = p.meta || p.descricao[0]; // inteira, sem itálico, na meta description e no JSON-LD
+  add(descricaoDaPagina.pt, descricaoDaPagina.en, descricaoDaPagina.es);
 }
 const linhas = [...pares].map(([k, v]) => `  ${JSON.stringify(k)}: { en: ${JSON.stringify(v.en)}, es: ${JSON.stringify(v.es)} },`).join('\n');
 const MARCA = '  /* ---------- Rodapé ---------- */';
