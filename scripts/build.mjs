@@ -5,7 +5,7 @@
  *  - gera dist/en/index.html e dist/es/index.html a partir do i18n.js, já traduzidas, para o
  *    Google indexar cada língua no seu URL (com canonical, hreflang e og:locale próprios);
  *  - gera sitemap.xml e robots.txt para o domínio de produção;
- *  - fora do domínio de produção (ex.: nossafarmaciait.github.io), marca tudo como noindex,
+ *  - fora do domínio de produção (ex.: site-grupodev.nossafarmacia.pt), marca tudo como noindex,
  *    para o Google não indexar a cópia de testes.
  *
  * Uso:  npm run build                 (produção: SITE_URL)
@@ -13,13 +13,28 @@
  *       npm run build:report          (lista também os textos sem tradução)
  *
  * Google Maps (página farmacias/): a chave e o Map ID vêm das variáveis GOOGLE_API_KEY e GOOGLE_MAP_ID,
- * lidas do .env na raiz (local, fora do git) ou do ambiente (no GitHub: secret GOOGLE_API_KEY e variável
- * GOOGLE_MAP_ID). O build escreve-as no HTML publicado (dist/); no código-fonte ficam vazias.
+ * lidas do .env na raiz (local, fora do git) ou do ambiente (na CI: secret GOOGLE_API_KEY e variável
+ * GOOGLE_MAP_ID, passados ao docker build). O build escreve-as no HTML publicado (dist/); no código-fonte ficam vazias.
+ *
+ * Farmácias da rede (página farmacias/): a página lê sempre farmacias/farmacias.json, que vem do Portal
+ * (GET /internal/api/v1/entities/pharmacy-directory/ com uma chave de API; a chave nunca vai para o browser):
+ *  - PORTAL_API_URL e PORTAL_API_KEY (do .env ou, no GitHub, da variável e do secret): o build pede as farmácias
+ *    ao Portal e grava-as em dist/farmacias/farmacias.json. Se o Portal falhar, o build falha (o site publicado
+ *    fica como estava, em vez de ir com dados de exemplo ou sem farmácias);
+ *  - PORTAL_PROXY=1: quem serve farmacias/farmacias.json é o servidor do site (proxy para o Portal), e o build
+ *    só aponta a página para lá;
+ *  - nenhuma das duas: a página usa os dados de exemplo (farmacias/farmacias-exemplo.json) e mostra o aviso.
+ *
+ * Formulários (pedido de reunião, proposta de parceria e candidatura): vão para o CRM do Portal (POST
+ * /internal/api/v1/crm/intake/forms; a candidatura, com o CV, para /forms/with-files), sempre pelo servidor do site, que
+ * acrescenta a chave. Com PORTAL_PROXY=1 o build põe no data-endpoint dos <form data-crm> /api/formularios, ou
+ * /api/formularios/ficheiros nos que levam ficheiros (enctype="multipart/form-data"); sem servidor (GitHub Pages) o
+ * data-endpoint fica vazio e o formulário abre o email preenchido.
  *
  * Google Analytics 4: o ID de medição (G-…) vem da variável GA_MEASUREMENT_ID (do .env ou, no GitHub, da variável
  * GA_MEASUREMENT_ID) e o build escreve-o no medicao.js publicado. Sem ID não há medição nem banner de cookies.
  *
- * Endereços antigos das páginas de serviço (REDIRECTS): o GitHub Pages não faz redirecionamentos 301, por isso o build
+ * Endereços antigos das páginas de serviço (REDIRECTS): o site é só ficheiros estáticos (sem 301), por isso o build
  * deixa em cada um uma página que reencaminha para a secção certa da página de tema nova (meta refresh + canonical,
  * noindex), em PT, EN e ES. As páginas com noindex (agradecimento, rascunhos legais) não entram no sitemap.
  */
@@ -155,10 +170,10 @@ await fs.cp(SRC, OUT, { recursive: true, filter: s => !s.endsWith('.DS_Store') }
 /* páginas: a principal (''), as dos temas de serviços (site/servicos/<tema>/index.html → 'servicos/<tema>/'),
    o emprego e a Completus (a página da secção, emprego/ e completus/, e uma pasta por vaga ou produto),
    o mapa das farmácias (farmacias/), as parcerias (parcerias/ e parcerias/obrigado/), o agradecimento do pedido
-   de reunião (obrigado/) e as páginas legais (privacidade/, cookies/ e acessibilidade/) */
+   de reunião (obrigado/) e as páginas legais (termos/, privacidade/, cookies/ e acessibilidade/) */
 const exists = p => fs.access(path.join(SRC, p)).then(() => true, () => false);
 const PAGES = [''];
-for (const dir of ['servicos', 'emprego', 'completus', 'farmacias', 'parcerias', 'obrigado', 'privacidade', 'cookies', 'acessibilidade']) {
+for (const dir of ['servicos', 'emprego', 'completus', 'farmacias', 'parcerias', 'obrigado', 'termos', 'privacidade', 'cookies', 'acessibilidade']) {
   if (await exists(`${dir}/index.html`)) PAGES.push(`${dir}/`);
   for (const d of await fs.readdir(path.join(SRC, dir), { withFileTypes: true }).catch(() => [])) {
     if (d.isDirectory() && await exists(`${dir}/${d.name}/index.html`)) PAGES.push(`${dir}/${d.name}/`);
@@ -170,7 +185,33 @@ const robotsMeta = PRODUCTION ? null : 'noindex, nofollow';
 /* Google Maps: a chave e o Map ID entram só no HTML publicado */
 const attr = v => (v || '').trim().replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const GOOGLE = { key: attr(process.env.GOOGLE_API_KEY), mapId: attr(process.env.GOOGLE_MAP_ID) };
+/* Farmácias da rede: do Portal (pelo build ou pelo servidor do site) ou os dados de exemplo */
+const FARMACIAS = 'farmacias/farmacias.json';
+const PORTAL = { url: (process.env.PORTAL_API_URL || '').trim().replace(/\/+$/, ''), key: (process.env.PORTAL_API_KEY || '').trim() };
+const PROXY = (process.env.PORTAL_PROXY || '').trim() === '1'; // o servidor do site faz de proxy para o Portal (farmácias e formulários)
+let farmacias = 'exemplo', nFarmacias = 0; // exemplo | portal | proxy
+if (PROXY) farmacias = 'proxy';
+else if (PORTAL.url && PORTAL.key) {
+  const r = await fetch(`${PORTAL.url}/internal/api/v1/entities/pharmacy-directory/`, {
+    headers: { 'X-Api-Key': PORTAL.key, Accept: 'application/json' }, signal: AbortSignal.timeout(60000),
+  }).catch(e => { throw new Error(`Portal (${PORTAL.url}): sem resposta ao pedir as farmácias: ${e.message}`); });
+  if (!r.ok) throw new Error(`Portal (${PORTAL.url}): as farmácias responderam ${r.status} ${r.statusText}`);
+  const dados = await r.json();
+  if (!Array.isArray(dados.pharmacies) || !dados.pharmacies.length) throw new Error(`Portal (${PORTAL.url}): a resposta não traz farmácias`);
+  await fs.writeFile(path.join(OUT, FARMACIAS), JSON.stringify(dados));
+  farmacias = 'portal'; nFarmacias = dados.pharmacies.length;
+} else if (PORTAL.url || PORTAL.key) throw new Error('Farmácias: falta PORTAL_API_URL ou PORTAL_API_KEY (são precisas as duas)');
+if (farmacias !== 'exemplo') await fs.rm(path.join(OUT, 'farmacias/farmacias-exemplo.json'), { force: true }); // nada de dados fictícios publicados
+const API_FARMACIAS = farmacias === 'exemplo' ? '' : FARMACIAS;
+
+/* Formulários: a entrada do CRM do Portal, pelo proxy do servidor do site (sem ele, email preenchido) */
+const API_FORMULARIOS = PROXY ? '/api/formularios' : '';
+const endpointCrm = (m, attrs) =>
+  `${attrs} data-endpoint="${API_FORMULARIOS && (attrs.includes('multipart/form-data') ? API_FORMULARIOS + '/ficheiros' : API_FORMULARIOS)}"`;
+
 const comGoogle = html => html
+  .replace('data-api=""', `data-api="${API_FARMACIAS}"`)
+  .replace(/(data-crm="[\w-]+"[^>]*?) data-endpoint=""/g, endpointCrm)
   .replace('data-google-key=""', `data-google-key="${GOOGLE.key}"`)
   .replace('data-google-map-id=""', `data-google-map-id="${GOOGLE.mapId}"`);
 /* Google Analytics: o ID entra só no medicao.js publicado */
@@ -242,7 +283,7 @@ const base = new URL(DEPLOY_URL).pathname;
 await fs.writeFile(p404, (await fs.readFile(p404, 'utf8')).replace('<head>', `<head>\n<base href="${base}">`));
 
 /* sitemap.xml */
-let lastmod = new Date().toISOString().slice(0, 10);
+let lastmod = (process.env.SITE_LASTMOD || '').trim() || new Date().toISOString().slice(0, 10); // sem .git (ex.: Docker)
 try { lastmod = execSync('git log -1 --format=%cs -- site', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || lastmod; } catch {}
 const urls = PAGES.filter(page => !NOINDEX.has(page)).map(page => {
   const alternates = Object.values(LANGS).map(o => `    <xhtml:link rel="alternate" hreflang="${o.html}" href="${SITE_URL + o.dir + page}"/>`).join('\n')
@@ -263,6 +304,12 @@ console.log(`  ${PAGES.length} página(s) × ${Object.keys(LANGS).length} língu
 console.log(`  fora do sitemap (noindex): ${[...NOINDEX].map(p => '/' + p).join(', ') || 'nenhuma'}`);
 console.log(`  redirecionamentos: ${Object.entries(REDIRECTS).map(([a, b]) => `/${a} → /servicos/${b}`).join(', ')}`);
 if (!GA_ID) console.log('  AVISO: sem GA_MEASUREMENT_ID (no .env ou no ambiente): o site não mede visitas nem mostra o banner de cookies');
+if (farmacias === 'portal') console.log(`  farmácias: ${nFarmacias} do Portal (${PORTAL.url}), em /${FARMACIAS}`);
+else if (farmacias === 'proxy') console.log(`  farmácias: /${FARMACIAS} servido pelo servidor do site (PORTAL_PROXY=1, proxy para o Portal)`);
+else console.log('  AVISO: sem PORTAL_API_URL e PORTAL_API_KEY (nem PORTAL_PROXY=1): a página farmacias/ mostra os dados de exemplo');
+console.log(API_FORMULARIOS
+  ? `  formulários: para o CRM do Portal, em ${API_FORMULARIOS} e ${API_FORMULARIOS}/ficheiros (PORTAL_PROXY=1, proxy do servidor do site)`
+  : '  formulários: sem servidor (PORTAL_PROXY vazio): abrem o email preenchido para geral@nossafarmacia.pt');
 if (!GOOGLE.key) console.log('  AVISO: sem GOOGLE_API_KEY (no .env ou no ambiente): a página farmacias/ mostra a lista sem o mapa');
 else if (!GOOGLE.mapId) console.log('  AVISO: sem GOOGLE_MAP_ID: o mapa usa o DEMO_MAP_ID da Google (só para testes, sem o estilo do site)');
 for (const [lang, missing] of missingAll) {

@@ -13,10 +13,13 @@
    DE ONDE VÊM AS FARMÁCIAS
    - data-api do #f-map vazio: o ficheiro de exemplo farmacias/farmacias-exemplo.json (dados fictícios), e a página
      mostra o aviso "dados de exemplo".
-   - data-api com um URL (a API do Portal): a página pede esse URL (GET, JSON) e o aviso desaparece.
-   A resposta pode ser uma lista de farmácias ou { "farmacias": [...] }. Cada farmácia precisa de coordenadas;
-   os outros campos são opcionais (o que faltar não aparece). Os nomes dos campos são os do ficheiro de exemplo;
-   se a API usar outros, acrescentem-nos em normaliza(). */
+   - data-api preenchido: a página pede esse URL (GET, JSON) e o aviso desaparece. Fica vazio no código: o build
+     põe lá farmacias/farmacias.json (relativo à raiz do site) quando os dados vêm do Portal, gravados pelo build
+     ou servidos pelo servidor do site (ver scripts/build.mjs). Um URL absoluto também serve.
+   A resposta pode ser uma lista de farmácias, { "pharmacies": [...] } (a do Portal) ou { "farmacias": [...] }.
+   Cada farmácia precisa de coordenadas; os outros campos são opcionais (o que faltar não aparece). Os campos
+   aceitam os nomes do Portal (em inglês: name, address, postal_code, city, district, phone,
+   opening_hours) e os do ficheiro de exemplo (em português); outros nomes acrescentam-se em normaliza(). */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const box = $('#f-map');
@@ -31,13 +34,15 @@
   const cover = t => { mapMsg.textContent = t; mapMsg.hidden = !t; };
 
   const API = (box.dataset.api || '').trim();
-  const FONTE = API || ROOT + 'farmacias/farmacias-exemplo.json';
+  const FONTE = !API ? ROOT + 'farmacias/farmacias-exemplo.json' : /^([a-z]+:)?\/\//i.test(API) || API.startsWith('/') ? API : ROOT + API;
   const KEY = (box.dataset.googleKey || '').trim(), MAP_ID = (box.dataset.googleMapId || '').trim() || 'DEMO_MAP_ID';
 
   /* ---------- dados: de cada registo da API para o que a página usa ---------- */
   const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const num = v => (typeof v === 'string' ? parseFloat(v.replace(',', '.')) : Number(v));
   const txt = v => (v == null ? '' : String(v).trim());
+  /* Proteção de dados: um telefone começado por 9 (telemóvel, depois do indicativo +351) nunca aparece. */
+  const telefonePublico = v => (/^9/.test(txt(v).replace(/[^\d+]/g, '').replace(/^(\+|00)351/, '')) ? '' : txt(v));
 
   /* Horário: um campo por dia com os períodos em que está aberta, ex.
        "horario": { "seg": ["09:00-13:00", "14:30-19:30"], ..., "sab": ["09:00-13:00"], "dom": [] }
@@ -70,9 +75,10 @@
     const lat = num(r.latitude ?? r.lat ?? c.latitude ?? c.lat), lng = num(r.longitude ?? r.lng ?? r.lon ?? c.longitude ?? c.lng);
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
     const f = {
-      id: txt(r.id ?? i + 1), nome: txt(r.nome), morada: txt(r.morada), codigoPostal: txt(r.codigoPostal),
-      localidade: txt(r.localidade), distrito: txt(r.distrito), telefone: txt(r.telefone), email: txt(r.email), lat, lng,
-      horario: horas(r.horario ?? r.horarios ?? r.horarioFuncionamento),
+      id: txt(r.id ?? i + 1), nome: txt(r.nome ?? r.name), morada: txt(r.morada ?? r.address),
+      codigoPostal: txt(r.codigoPostal ?? r.postal_code), localidade: txt(r.localidade ?? r.city),
+      distrito: txt(r.distrito ?? r.district), telefone: telefonePublico(r.telefone ?? r.phone), lat, lng,
+      horario: horas(r.horario ?? r.horarios ?? r.horarioFuncionamento ?? r.opening_hours),
     };
     f.busca = fold([f.nome, f.morada, f.codigoPostal, f.localidade, f.distrito].join(' '));
     return f;
@@ -241,7 +247,6 @@
     F('cp').textContent = [f.codigoPostal, f.localidade].filter(Boolean).join(' ');
     row('morada').hidden = !f.morada && !f.codigoPostal;
     F('telefone').textContent = f.telefone; F('telefone').href = tel(f.telefone); row('telefone').hidden = !f.telefone;
-    F('email').textContent = f.email; F('email').href = 'mailto:' + f.email; row('email').hidden = !f.email;
     row('distancia').hidden = !eu;
     if (eu) F('distancia').textContent = msg('dist', { d: km(metros(eu, f)) });
     F('rota').href = `https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}`;
@@ -322,7 +327,7 @@
       const r = await fetch(FONTE, { headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error(r.status);
       const j = await r.json();
-      todas = (Array.isArray(j) ? j : j.farmacias || []).map(normaliza).filter(Boolean);
+      todas = (Array.isArray(j) ? j : j.pharmacies || j.farmacias || []).map(normaliza).filter(Boolean);
     } catch (e) {
       cover(msg('error')); say(msg('error')); return;
     }

@@ -1,10 +1,21 @@
 /* Formulários de pedido: reunião (página principal, #pedido) e proposta de parceria (parcerias/).
  *
- * Envio: POST (multipart/form-data) para o URL em data-endpoint do <form>: um serviço de formulários
- * (Formspree, Basin…), um endpoint do Odoo ou uma API própria, que responda 2xx e aceite pedidos de
- * grupo.nossafarmacia.pt (CORS). Com resposta 2xx, a página segue para data-done (página de agradecimento:
- * é aí que se mede a conversão) e envia o evento generate_lead (medicao.js).
- * Com data-endpoint vazio (hoje), o botão abre o programa de email com o pedido preenchido para data-email.
+ * Envio: os pedidos vão para o CRM do Portal (POST /internal/api/v1/crm/intake/forms), sempre através do servidor
+ * do site, que acrescenta a chave de API: o browser nunca a vê. O build põe esse endereço (/api/formularios) em
+ * data-endpoint quando o site é servido pelo seu servidor (PORTAL_PROXY=1; ver README, «Formulários»).
+ * O corpo é JSON no formato da entrada do CRM:
+ *  - form_key: data-crm do <form> (join = pedido de reunião de uma farmácia; industry = parceria com a indústria),
+ *    é por ele que o Portal escolhe o espaço e o responsável;
+ *  - kind: data-kind do <form> (o tipo de entidade, em português);
+ *  - organization, contact_name, email, phone, city, district, message: os campos com data-lead="<nome>";
+ *  - fields: os outros campos, com o nome em data-campo (é o rótulo que aparece na lead), mais a página e o idioma;
+ *  - external_id: o id deste envio, gerado no browser: se o visitante repetir depois de um erro, o Portal não cria
+ *    outra lead; submitted_at: quando foi enviado.
+ * Os valores das opções (value) ficam sempre em português, em todas as línguas: o build não os traduz.
+ * Com resposta 2xx, a página segue para data-done (página de agradecimento: é aí que se mede a conversão) e envia o
+ * evento generate_lead (medicao.js).
+ * Com data-endpoint vazio (GitHub Pages, sem servidor), o botão abre o programa de email com o pedido preenchido
+ * para data-email.
  *
  * O campo com data-pre (ex.: «O que quer melhorar primeiro?») vem já escolhido conforme a página de origem:
  * os links trazem ?interesse=<chave> (ex.: ../../?interesse=gestao#pedido) e a opção tem data-k="<chave>".
@@ -77,12 +88,22 @@
       const label = submit.firstChild.textContent;
       submit.disabled = true; submit.firstChild.textContent = msg('sending') + ' '; say('');
       try {
-        const data = new FormData(form);
-        data.delete('_gotcha');
-        data.set('_subject', subject());
-        data.set('pagina', location.href);
-        data.set('idioma', document.documentElement.lang);
-        const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        form.dataset.envio ||= self.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+        const lead = { form_key: form.dataset.crm, external_id: `site-${form.dataset.envio}`, kind: form.dataset.kind || '', fields: {} };
+        fields().forEach(el => {
+          if (el.name === '_gotcha' || (el.type === 'checkbox' && !el.checked)) return;
+          const v = el.value.trim();
+          if (el.dataset.lead) lead[el.dataset.lead] = v;
+          else if (v) lead.fields[el.dataset.campo || el.name] = el.type === 'checkbox' ? 'Sim' : v;
+        });
+        lead.fields['Página'] = location.href;
+        lead.fields['Idioma'] = document.documentElement.lang;
+        lead.submitted_at = new Date().toISOString();
+        const r = await fetch(endpoint, {
+          method: 'POST', body: JSON.stringify(lead),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          signal: self.AbortSignal?.timeout?.(20000),
+        });
         if (!r.ok) throw new Error(r.status);
         window.gnfTrack?.('generate_lead', { form: kind, interesse });
         location.href = form.dataset.done + file;

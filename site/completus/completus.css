@@ -66,7 +66,7 @@
 /* sobre o produto: ficha em linhas (rótulo à esquerda, conteúdo à direita), sem cartões */
 .p-info-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start}
 .p-side{position:sticky;top:110px}
-.p-pack{display:block;margin-top:clamp(32px,4vw,56px);width:auto;max-width:min(100%,340px);max-height:min(52vh,440px);filter:drop-shadow(0 26px 30px rgba(11,39,32,.22)) drop-shadow(0 4px 6px rgba(11,39,32,.12))}
+.p-pack{display:block;margin-top:clamp(32px,4vw,56px);width:auto;height:auto;max-width:min(100%,340px);max-height:min(52vh,440px);filter:drop-shadow(0 26px 30px rgba(11,39,32,.22)) drop-shadow(0 4px 6px rgba(11,39,32,.12))}
 .p-desc p{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--ink);max-width:60ch}
 .p-desc p+p{margin-top:16px;color:var(--ink-2)}
 .p-spec{margin:clamp(40px,5vw,64px) 0 0}

@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SITE = path.join(RAIZ, 'site');
 const SITE_URL = 'https://grupo.nossafarmacia.pt/';
-const { produtos: P } = JSON.parse(fs.readFileSync(path.join(RAIZ, 'scripts/completus/produtos.json'), 'utf8'));
+const { produtos: P, latim: LATIM } = JSON.parse(fs.readFileSync(path.join(RAIZ, 'scripts/completus/produtos.json'), 'utf8'));
 // tamanho de cada recorte (para o width/height do <img>), lido do cabeçalho do WebP
 for (const p of P) {
   const b = fs.readFileSync(path.join(RAIZ, 'site/img/completus', p.slug, 'recorte.webp'));
@@ -72,6 +72,11 @@ const T = {
 };
 const pt = k => T[k][0];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// os nomes em latim (a lista "latim" do produtos.json) vão em itálico; com o grupo de captura, o split deixa-os nas posições ímpares
+const NOME_LATINO = new RegExp(`\\b(${LATIM.join('|')})\\b`);
+const trechos = texto => texto.split(NOME_LATINO);
+const emLatim = posicao => posicao % 2 === 1;
+const comLatim = texto => trechos(texto).map((trecho, posicao) => (emLatim(posicao) ? `<i>${esc(trecho)}</i>` : esc(trecho))).join('');
 const parte = nome => nome.replace(/^Completus\s+/, ''); // "Completus Vitamina D 4000 UI" → "Vitamina D 4000 UI"
 const altDe = p => `Embalagem de ${p.nome}.`;
 const maiuscula = s => s.charAt(0).toLocaleUpperCase('pt') + s.slice(1);
@@ -170,7 +175,7 @@ const imgCapa = (R, p, sizes, lazy = true) =>
 const cartao = (R, href, p, i) => `      <li class="cp rv" style="--d:${(i % 4) * 0.05}s">
         <a href="${href}" data-local>
           <figure>${imgCapa(R, p, '(max-width:600px) 92vw, (max-width:1000px) 46vw, 290px')}</figure>
-          <div class="cp-body"><h3><small>Completus</small> ${esc(parte(p.nome))}</h3><p>${esc(p.resumo.pt)}</p><span class="cp-meta">${esc(p.embalagem.pt)}</span><span class="more">${pt('verProduto')} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <div class="cp-body"><h3><small>Completus</small> ${esc(parte(p.nome))}</h3><p>${comLatim(p.resumo.pt)}</p><span class="cp-meta">${comLatim(p.embalagem.pt)}</span><span class="more">${pt('verProduto')} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
         </a>
       </li>`;
 
@@ -260,7 +265,7 @@ function viewer(R, p) {
 for (const [idx, p] of P.entries()) {
   const R = '../../', page = `completus/${p.slug}/`;
   const title = `${p.nome} · Completus® · Grupo Nossa Farmácia`;
-  const desc = p.descricao[0].pt;
+  const desc = p.meta?.pt || p.descricao[0].pt; // a descrição para o Google: "meta", se o 1.º parágrafo for longo
   const outros = [1, 2, 3, 4].map(k => P[(idx + k) % P.length]);
   const n = p.imagens.angulos > 1 ? p.imagens.angulos : 0, s = p.imagens.inicio || 0;
   const lcp = n ? `img/completus/${p.slug}/angulo-${s + 1}.webp` : `img/completus/${p.slug}/capa-1200.webp`;
@@ -277,9 +282,9 @@ for (const [idx, p] of P.entries()) {
     <div class="s-hero-copy">
       <nav class="crumbs" aria-label="Localização"><a href="../../" data-local>Início</a><span aria-hidden="true">/</span><a href="../" data-local>Completus®</a></nav>
       <h1 id="s-title">Completus <em class="s">${esc(parte(p.nome))}</em></h1>
-      <p class="lead">${esc(p.resumo.pt)}</p>
+      <p class="lead">${comLatim(p.resumo.pt)}</p>
       <ul class="p-facts">
-        <li>${esc(p.embalagem.pt)}</li>
+        <li>${comLatim(p.embalagem.pt)}</li>
         <li>${pt('suplemento')}</li>
         <li>CNP ${p.cnp}</li>
       </ul>
@@ -300,21 +305,21 @@ ${viewer(R, p)}
     </div>
     <div class="p-main">
       <div class="p-desc rv">
-${p.descricao.map(d => `        <p>${esc(d.pt)}</p>`).join('\n')}
+${p.descricao.map(d => `        <p>${comLatim(d.pt)}</p>`).join('\n')}
       </div>
       <dl class="p-spec">
         <div class="p-row rv"><dt><span>01</span>${pt('modo')}</dt><dd class="p-modo">
-${p.modo.map(m => `          <p>${esc(m.pt)}</p>`).join('\n')}
+${p.modo.map(m => `          <p>${comLatim(m.pt)}</p>`).join('\n')}
         </dd></div>
         <div class="p-row rv"><dt><span>02</span>${pt('composicao')}</dt><dd>
           <ul class="p-ingr">
-${ingredientes(p, 'pt').itens.map(i => `            <li>${esc(i)}</li>`).join('\n')}
+${ingredientes(p, 'pt').itens.map(i => `            <li>${comLatim(i)}</li>`).join('\n')}
           </ul>${ingredientes(p, 'pt').nota ? `
-          <p class="p-ingr-nota">${esc(ingredientes(p, 'pt').nota)}</p>` : ''}
+          <p class="p-ingr-nota">${comLatim(ingredientes(p, 'pt').nota)}</p>` : ''}
         </dd></div>
 ${p.precaucoes.length ? `        <div class="p-row rv"><dt><span>03</span>${pt('precaucoes')}</dt><dd>
           <ul class="p-prec">
-${p.precaucoes.map(c => `            <li>${esc(c.pt)}</li>`).join('\n')}
+${p.precaucoes.map(c => `            <li>${comLatim(c.pt)}</li>`).join('\n')}
           </ul>
         </dd></div>
 ` : ''}      </dl>
@@ -351,16 +356,30 @@ if (i18n.includes(INI)) i18n = i18n.slice(0, i18n.indexOf(INI)) + i18n.slice(i18
 const fora = new Set([...i18n.matchAll(/^\s*"((?:[^"\\]|\\.)*)":\s*\{/gm)].map(m => JSON.parse(`"${m[1]}"`)));
 const pares = new Map();
 const add = (ptx, en, es) => { if (!fora.has(ptx) && !pares.has(ptx) && (en !== ptx || es !== ptx)) pares.set(ptx, { en, es }); };
+const normaliza = texto => texto.replace(/\s+/g, ' ').trim(); // a mesma regra do translate() do build
+// o <i> dos nomes em latim parte o texto em vários nós, e o build traduz cada nó à parte: cada trecho fora do latim tem a sua tradução
+function addComLatim(textoPt, textoEn, textoEs) {
+  const [trechosPt, trechosEn, trechosEs] = [textoPt, textoEn, textoEs].map(trechos);
+  const nomesLatinos = trechosDoTexto => trechosDoTexto.filter((_, posicao) => emLatim(posicao)).join(' | ');
+  if (nomesLatinos(trechosEn) !== nomesLatinos(trechosPt) || nomesLatinos(trechosEs) !== nomesLatinos(trechosPt)) {
+    throw new Error(`os nomes em latim não vêm na mesma ordem em PT, EN e ES: «${textoPt}»`);
+  }
+  trechosPt.forEach((trecho, posicao) => {
+    if (!emLatim(posicao)) add(normaliza(trecho), normaliza(trechosEn[posicao]), normaliza(trechosEs[posicao]));
+  });
+}
 for (const v of Object.values(T)) add(...v);
 for (const p of P) {
   add(altDe(p), `${p.nome} pack.`, `Envase de ${p.nome}.`);
   add(`${p.nome} · Completus® · Grupo Nossa Farmácia`, `${p.nome} · Completus® · Grupo Nossa Farmácia`, `${p.nome} · Completus® · Grupo Nossa Farmácia`);
-  for (const f of ['embalagem', 'resumo']) add(p[f].pt, p[f].en, p[f].es);
+  for (const f of ['embalagem', 'resumo']) addComLatim(p[f].pt, p[f].en, p[f].es);
   const [ip, ie, is] = ['pt', 'en', 'es'].map(l => ingredientes(p, l));
   if (ip.itens.length !== ie.itens.length || ip.itens.length !== is.itens.length) throw new Error(`${p.slug}: a composição não tem o mesmo número de itens (separados por ";") em PT, EN e ES`);
-  ip.itens.forEach((x, i) => add(x, ie.itens[i], is.itens[i]));
-  if (ip.nota) add(ip.nota, ie.nota, is.nota);
-  for (const f of ['descricao', 'modo', 'precaucoes']) for (const x of p[f]) add(x.pt, x.en, x.es);
+  ip.itens.forEach((x, i) => addComLatim(x, ie.itens[i], is.itens[i]));
+  if (ip.nota) addComLatim(ip.nota, ie.nota, is.nota);
+  for (const f of ['descricao', 'modo', 'precaucoes']) for (const x of p[f]) addComLatim(x.pt, x.en, x.es);
+  const descricaoDaPagina = p.meta || p.descricao[0]; // inteira, sem itálico, na meta description e no JSON-LD
+  add(descricaoDaPagina.pt, descricaoDaPagina.en, descricaoDaPagina.es);
 }
 const linhas = [...pares].map(([k, v]) => `  ${JSON.stringify(k)}: { en: ${JSON.stringify(v.en)}, es: ${JSON.stringify(v.es)} },`).join('\n');
 const MARCA = '  /* ---------- Rodapé ---------- */';
