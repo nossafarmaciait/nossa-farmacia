@@ -66,6 +66,7 @@ site/             código-fonte do site (o que é publicado, mais as páginas EN
 scripts/build.mjs gera dist/: páginas EN/ES traduzidas a partir do i18n.js, sitemap.xml, robots.txt e noindex fora de produção
 scripts/completus/ dados dos produtos Completus (produtos.json), gerador das páginas (gerar.mjs) e das imagens (imagens.py)
 scripts/identidade/ fotografias verdes da parede de papel (fotos_parede.py) e modelo da imagem de partilha (og-imagem.html)
+rive/             cenas das animações Rive (*.rml), publicadas em site/rive/nossa.riv (ver Animações Rive)
 scripts/farmacias/ gerador dos dados de exemplo do mapa das farmácias (gerar-exemplo.mjs)
 dist/             resultado do build (não vai para o git)
 higgsfield/       originais e scripts de produção dos vídeos e imagens (só local, não vai para o git)
@@ -86,13 +87,16 @@ paginas.css       estilos das páginas parcerias/, obrigado/, privacidade/, cook
 formulario.js     envio dos formulários de pedido de reunião e de parceria (ver Comportamento)
 medicao.js        Google Analytics 4 com banner de cookies (ver Comportamento)
 parede.js         parede de papel do topo da página principal (ver Identidade visual)
-movimento.js      botão para pausar o carrossel dos parceiros, os vídeos em loop e a parede de papel (ver Acessibilidade)
+movimento.js      botão para pausar o carrossel dos parceiros, os vídeos em loop, a parede de papel e a rede de farmácias (ver Acessibilidade)
+animacoes.js      animações Rive de todas as páginas (ver Animações Rive)
+rive/nossa.riv    as animações, publicadas a partir de rive/*.rml: não se edita à mão
 emprego/          lista de vagas (index.html) e uma pasta por vaga (candidatura-espontanea/, …), com emprego.css e
                   emprego.js; usa também o servico.css e o servico.js
 completus/        a gama Completus® (index.html) e uma página por produto (<produto>/index.html), geradas por
                   scripts/completus/gerar.mjs, com completus.css e completus.js; usa também o servico.css e o servico.js
 farmacias/        mapa das farmácias do Grupo (index.html), com farmacias.css, farmacias.js e os dados de exemplo
                   (farmacias-exemplo.json); usa também o servico.css e o servico.js
+vendor/rive-2.61.0/ @rive-app/canvas-lite 2.61.0 (licença MIT, ao lado): motor das animações
 vendor/markerclusterer/ @googlemaps/markerclusterer 2.5.3 (licença Apache 2.0, ao lado): agrupa os marcadores do mapa
 i18n.js           traduções EN e ES: o build gera as páginas com elas, e a página EN/ES carrega-o para os textos criados em JS
 404.html          página de erro animada (PT/EN/ES pelo caminho), com o redirecionamento dos URLs antigos para portal.nossafarmacia.pt
@@ -121,14 +125,31 @@ media/            og-papel-1200x630.jpg: imagem de partilha (Open Graph): balcã
 - **Parede do topo** (`parede.js`): peças de papel com as fotografias de `img/parede/`, que mudam a cada 6,5 s e reagem ao ponteiro. Para trocar as fotografias: `scripts/identidade/fotos_parede.py` e a lista `PHOTOS` do `parede.js`.
 - As regras de base estão em dois sítios (o `<style>` do `index.html` e o `servicos/servico.css`) e a 404 tem as suas: uma mudança de cor faz-se nos três, e também no `medicao.js` e no `movimento.js`.
 
+## Animações Rive
+
+O `site/animacoes.js` liga as cenas da [Rive](https://rive.app) às páginas. O motor vem do próprio site (nunca de um CDN) e só carrega depois da página: cerca de 530 KB comprimidos na primeira visita, em cache a seguir.
+
+| Cena (`rive/`) | Onde aparece |
+|---|---|
+| `botao.rml` | Todos os `.btn` e `.btn-more`: tiras de papel com o ponteiro ou o foco, onda ao carregar. A cor é a variável `--btn-sobre` do botão |
+| `cortina.rml` | Transição entre páginas: fecha à saída, abre à chegada |
+| `cruz.rml` | A cruz do logótipo (`data-cruz`): segue o ponteiro e festeja ao clique no topo da página principal e na 404; no formulário monta-se com os campos obrigatórios; na página de agradecimento monta-se e festeja |
+| `icones.rml` | Ícones dos quatro cartões de «O Grupo» (`data-icone`) |
+| `rede.rml` | Rede de farmácias em «O Grupo» (`data-rede`): cada farmácia reage ao ponteiro e ao toque |
+
+- **Sem Rive, o site funciona na mesma:** com «reduzir movimento» ou poupança de dados ligados, sem JavaScript, ou se um ficheiro falhar, ficam os estilos normais e a navegação é imediata.
+- **Mudar uma cena:** editar o `.rml`, verificar com `rive . --verify` e ver com `rive . --artboard=Cruz` (dentro de `rive/`; a ferramenta instala-se a partir de rive.app). `rive . --publish` escreve o `site/rive/nossa.riv` e pede sessão iniciada (`rive login`).
+- **Plano da Rive:** no plano gratuito, cada animação começa com cerca de 2 s de ecrã de abertura da Rive. **Antes de publicar o site**, passar a conta para um plano pago (o Cadet chega), voltar a correr `rive . --publish` e baixar o `CURTAIN_LIMIT` do `animacoes.js` para 1200.
+- **Atualizar o motor:** nova pasta `vendor/rive-<versão>/` e a constante `RUNTIME` do `animacoes.js`. A pasta tem a versão no nome porque fica em cache um ano.
+
 ## Requisitos do servidor
 
 - **HTTPS.**
-- **Tipos MIME:** `.avif` → `image/avif`, `.webm` → `video/webm`, `.mp4` → `video/mp4`, `.woff2` → `font/woff2`, `.svg` → `image/svg+xml`. Sem estes tipos, os browsers podem ignorar as imagens ou o vídeo.
+- **Tipos MIME:** `.avif` → `image/avif`, `.webm` → `video/webm`, `.mp4` → `video/mp4`, `.woff2` → `font/woff2`, `.svg` → `image/svg+xml`, `.wasm` → `application/wasm`. Sem estes tipos, os browsers podem ignorar as imagens ou o vídeo.
 - **Range requests** (`Accept-Ranges: bytes`) para os vídeos. Os servidores habituais (Nginx, Apache, IIS e CDNs) já o fazem por defeito.
-- **Compressão gzip/brotli** para `index.html` e `.svg`.
+- **Compressão gzip/brotli** para `index.html`, `.svg`, `.js` e `.wasm`.
 - **Cache:**
-  - `fonts/`, `img/` e `media/`: `Cache-Control: public, max-age=31536000, immutable`. Se substituírem um ficheiro, mudem-lhe o nome.
+  - `fonts/`, `img/`, `media/` e `vendor/rive-<versão>/`: `Cache-Control: public, max-age=31536000, immutable`. Se substituírem um ficheiro, mudem-lhe o nome.
   - `index.html`, `en/`, `es/`, `sitemap.xml` e `robots.txt`: `no-cache` ou um `max-age` curto.
   - Tudo isto está no `deploy/nginx.conf` (o 404 também: `error_page 404 /404.html`).
 
@@ -222,7 +243,7 @@ media/            og-papel-1200x630.jpg: imagem de partilha (Open Graph): balcã
 
 A referência é a WCAG 2.2, nível AA. O que o site faz de propósito, para não se perder numa alteração:
 
-- **Movimento:** o que se mexe sozinho sem parar tem um botão de pausa (`movimento.js`): o carrossel dos parceiros e os vídeos em loop das páginas de tema, do Emprego e do cartão Emprego da página principal, e a parede de papel do topo. Carregar num pausa todos os da página. A 404 tem o seu próprio botão (vídeo de fundo e cruz). Com `prefers-reduced-motion` nada disto se mexe e os botões não aparecem. Uma página nova com vídeos em loop tem de carregar o `movimento.js`.
+- **Movimento:** o que se mexe sozinho sem parar tem um botão de pausa (`movimento.js`): o carrossel dos parceiros e os vídeos em loop das páginas de tema, do Emprego e do cartão Emprego da página principal, a parede de papel do topo e a rede de farmácias. Carregar num pausa todos os da página. A 404 tem o seu próprio botão (vídeo de fundo e cruz). Com `prefers-reduced-motion` nada disto se mexe e os botões não aparecem. Uma página nova com vídeos em loop tem de carregar o `movimento.js`.
 - **Língua:** as línguas são ligações, e não um `<select>` que muda de página ao escolher (com o teclado, em Windows, a primeira seta já navegava).
 - **Menu móvel:** com o menu aberto, o `<main>` e o rodapé ficam `inert`; Escape ou um toque fora fecham-no.
 - **Foco:** contorno de 3 px em tudo o que recebe foco; âmbar sobre fundo escuro; nos campos dos formulários, a caixa passa a 3 px verde-escuro.

@@ -35,7 +35,7 @@
 <link rel="preload" as="image" href="../media/emprego.webp">
 <link rel="stylesheet" href="../servicos/servico.css">
 <link rel="stylesheet" href="../emprego/emprego.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cortina'))document.documentElement.classList.add('cortina')}catch{}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -332,6 +332,7 @@
 <script src="../servicos/servico.js" defer></script>
 <script src="../emprego/emprego.js" defer></script>
 <script src="../movimento.js" defer></script>
+<script src="../animacoes.js" defer></script>
 <script src="../medicao.js" defer></script>
 </body>
 </html>

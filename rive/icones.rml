@@ -1,0 +1,162 @@
+<Rive version="1" kind="fragment">
+    <!--
+      Os ícones dos quatro cartões de «O Grupo», sobre o quadrado de papel menta que vem do CSS.
+      Em repouso estão completos; o gatilho «tocar» repete a entrada (cartão a aparecer ou ponteiro por cima).
+    -->
+    <Artboard isComponent="true" defaultStateMachineId="4:107" viewModelId="4:40" viewModelInstanceId="4:41" styleId="4:105" y="600" width="52" height="52" name="IconeNegocio" id="4:102">
+        <LayoutComponentStyle name="Estilo" id="4:105"/>
+        <Shape x="38" y="12" name="Ponta" id="4:114"><PointsPath isClosed="true" name="P"><StraightVertex x="-6" y="-1.5"/><StraightVertex x="2" y="-2"/><StraightVertex x="1.5" y="6"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+        <Shape name="Linha"><PointsPath name="P"><StraightVertex x="13" y="26"/><StraightVertex x="21" y="19"/><StraightVertex x="27" y="22.5"/><StraightVertex x="36" y="13.5"/></PointsPath><Stroke thickness="2" cap="round" join="round" name="S"><SolidColor colorValue="FF002213" name="C"/><TrimPath end="1" name="T" id="4:115"/></Stroke></Shape>
+        <Node x="16.5" y="39" name="Barra 1" id="4:111"><Shape name="B"><Rectangle width="5" height="7" originY="1" cornerRadiusTL="1" name="R"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape></Node>
+        <Node x="26" y="39" name="Barra 2" id="4:112"><Shape name="B"><Rectangle width="5" height="10" originY="1" cornerRadiusTL="1" name="R"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape></Node>
+        <Node x="35.5" y="39" name="Barra 3" id="4:113"><Shape name="B"><Rectangle width="5" height="16" originY="1" cornerRadiusTL="1" name="R"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape></Node>
+        <StateMachine name="Principal" id="4:107">
+            <StateMachineLayer name="Tocar" id="4:108">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="4:120"/></EntryState>
+                <AnimationState animationId="4:130" x="160" y="0" id="4:120">
+                    <StateTransition stateToId="4:121"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="4:40-4:42" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState animationId="4:131" reset="true" x="420" y="0" id="4:121"><StateTransition stateToId="4:120" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="1" name="Repouso" id="4:130"/>
+        <LinearAnimation duration="60" name="Tocar" id="4:131">
+            <KeyedObject objectId="4:111"><KeyedProperty property="scaleY"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.35"/></KeyFrameDouble><KeyFrameDouble value="1" frame="24"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:112"><KeyedProperty property="scaleY"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.35"/></KeyFrameDouble><KeyFrameDouble value="1" frame="30"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:113"><KeyedProperty property="scaleY"><KeyFrameDouble value="0" frame="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.35"/></KeyFrameDouble><KeyFrameDouble value="1" frame="36"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:115"><KeyedProperty property="end"><KeyFrameDouble value="0" frame="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="44"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:114">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="40" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.6"/></KeyFrameDouble><KeyFrameDouble value="1" frame="58"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0" frame="40" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.6"/></KeyFrameDouble><KeyFrameDouble value="1" frame="58"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="4:207" viewModelId="4:40" viewModelInstanceId="4:41" styleId="4:205" x="100" y="600" width="52" height="52" name="IconePessoas" id="4:202">
+        <LayoutComponentStyle name="Estilo" id="4:205"/>
+        <Node x="21" y="38" name="Pessoa da frente" id="4:211">
+            <Shape y="-19" name="Cabeça" id="4:212"><Ellipse width="9" height="9" name="E"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            <Shape name="Corpo"><Rectangle width="17" height="11.5" originY="1" linkCornerRadius="false" cornerRadiusTL="8.5" cornerRadiusTR="8.5" cornerRadiusBL="1" cornerRadiusBR="1" name="R"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+        </Node>
+        <Node x="34.5" y="38" name="Pessoa de trás" id="4:213">
+            <Shape y="-16.5" name="Cabeça"><Ellipse width="7.5" height="7.5" name="E"/><Stroke thickness="2" name="S"><SolidColor colorValue="FF002213" name="C"/></Stroke></Shape>
+            <Shape name="Corpo"><PointsPath name="P"><StraightVertex x="-2.5" y="-9.5"/><StraightVertex x="6" y="-9.5" radius="7"/><StraightVertex x="6" y="-1"/><StraightVertex x="-2.5" y="-1"/></PointsPath><Stroke thickness="2" cap="round" join="round" name="S"><SolidColor colorValue="FF002213" name="C"/></Stroke></Shape>
+        </Node>
+        <StateMachine name="Principal" id="4:207">
+            <StateMachineLayer name="Tocar" id="4:208">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="4:220"/></EntryState>
+                <AnimationState animationId="4:230" x="160" y="0" id="4:220">
+                    <StateTransition stateToId="4:221"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="4:40-4:42" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState animationId="4:231" reset="true" x="420" y="0" id="4:221"><StateTransition stateToId="4:220" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="1" name="Repouso" id="4:230"/>
+        <LinearAnimation duration="58" name="Tocar" id="4:231">
+            <KeyedObject objectId="4:211"><KeyedProperty property="scaleY"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.82" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.8" x2="0.4" y2="1.8"/></KeyFrameDouble><KeyFrameDouble value="1" frame="32"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:212"><KeyedProperty property="y"><KeyFrameDouble value="-19" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-23.5" frame="17" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-19" frame="28"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:213">
+                <KeyedProperty property="x"><KeyFrameDouble value="24" frame="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.3"/></KeyFrameDouble><KeyFrameDouble value="34.5" frame="44"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="0" frame="14" interpolationType="linear"/><KeyFrameDouble value="1" frame="26"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="4:307" viewModelId="4:40" viewModelInstanceId="4:41" styleId="4:305" x="200" y="600" width="52" height="52" name="IconeParcerias" id="4:302">
+        <LayoutComponentStyle name="Estilo" id="4:305"/>
+        <Node x="26" y="26" name="Par" id="4:310">
+            <Node name="Peça A" id="4:311">
+                <Shape opacity="0.75" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="-13" y="-13"/><StraightVertex x="-1" y="-1"/><StraightVertex x="-13" y="11"/></PointsPath><Fill name="F"><SolidColor colorValue="FF009965" name="C"/></Fill></Shape>
+                <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="-13" y="-13"/><StraightVertex x="11" y="-13"/><StraightVertex x="-13" y="11"/></PointsPath><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            </Node>
+            <Node name="Peça B" id="4:312">
+                <Shape name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="13" y="-11"/><StraightVertex x="13" y="13"/><StraightVertex x="1" y="1"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+                <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="13" y="-11"/><StraightVertex x="13" y="13"/><StraightVertex x="-11" y="13"/></PointsPath><Fill name="F"><SolidColor colorValue="FF004229" name="C"/></Fill></Shape>
+            </Node>
+        </Node>
+        <Node x="26" y="26" opacity="0" name="Faíscas" id="4:313">
+            <Shape x="-17" y="17" name="F1"><Triangle width="5" height="5" name="T"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+            <Shape x="17" y="-17" rotation="2" name="F2"><Triangle width="5" height="5" name="T"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+            <Shape x="20" y="-9" rotation="1" name="F3"><Triangle width="3.5" height="3.5" name="T"/><Fill name="F"><SolidColor colorValue="FF009965" name="C"/></Fill></Shape>
+            <Shape x="-20" y="9" rotation="4" name="F4"><Triangle width="3.5" height="3.5" name="T"/><Fill name="F"><SolidColor colorValue="FF009965" name="C"/></Fill></Shape>
+        </Node>
+        <StateMachine name="Principal" id="4:307">
+            <StateMachineLayer name="Tocar" id="4:308">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="4:320"/></EntryState>
+                <AnimationState animationId="4:330" x="160" y="0" id="4:320">
+                    <StateTransition stateToId="4:321"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="4:40-4:42" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState animationId="4:331" reset="true" x="420" y="0" id="4:321"><StateTransition stateToId="4:320" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="1" name="Repouso" id="4:330"/>
+        <LinearAnimation duration="58" name="Tocar" id="4:331">
+            <KeyedObject objectId="4:311">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.7" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-7" frame="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="28"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.7" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-7" frame="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="28"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="4:312">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.7" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="7" frame="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="28"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.7" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="7" frame="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="28"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="4:310">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="28" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.14" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="50"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="28" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.14" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="50"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="4:313">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.5" frame="28" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.8" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.15" frame="54"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.5" frame="28" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.8" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.15" frame="54"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="28" interpolationType="hold"/><KeyFrameDouble value="1" frame="40" interpolationType="linear"/><KeyFrameDouble value="0" frame="56"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="4:407" viewModelId="4:40" viewModelInstanceId="4:41" styleId="4:405" x="300" y="600" width="52" height="52" name="IconeProximidade" id="4:402">
+        <LayoutComponentStyle name="Estilo" id="4:405"/>
+        <Node x="26" y="27" name="Auscultador" id="4:410">
+            <Shape x="1.5" y="12.5" name="Microfone"><Ellipse width="5" height="5" name="E"/><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+            <Shape name="Haste"><PointsPath name="P"><StraightVertex x="11" y="6"/><StraightVertex x="11" y="12.5" radius="5"/><StraightVertex x="2" y="12.5"/></PointsPath><Stroke thickness="2" cap="round" join="round" name="S"><SolidColor colorValue="FF002213" name="C"/></Stroke></Shape>
+            <Shape x="-11" y="4" name="Lado esquerdo"><Rectangle width="6" height="10" cornerRadiusTL="2" name="R"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            <Shape x="11" y="4" name="Lado direito"><Rectangle width="6" height="10" cornerRadiusTL="2" name="R"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            <Shape name="Arco"><PointsPath name="P"><CubicDetachedVertex x="-11" y="0" inDistance="0" outRotation="-1.5707964" outDistance="6.1"/><CubicMirroredVertex x="0" y="-11" rotation="0" distance="6.1"/><CubicDetachedVertex x="11" y="0" inRotation="-1.5707964" inDistance="6.1" outDistance="0"/></PointsPath><Stroke thickness="2.4" cap="round" name="S"><SolidColor colorValue="FF002213" name="C"/></Stroke></Shape>
+        </Node>
+        <Shape x="21.5" y="29" name="Ponto 1" id="4:411"><Ellipse width="2.8" height="2.8" name="E"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+        <Shape x="26" y="29" name="Ponto 2" id="4:412"><Ellipse width="2.8" height="2.8" name="E"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+        <Shape x="30.5" y="29" name="Ponto 3" id="4:413"><Ellipse width="2.8" height="2.8" name="E"/><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+        <StateMachine name="Principal" id="4:407">
+            <StateMachineLayer name="Tocar" id="4:408">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="4:420"/></EntryState>
+                <AnimationState animationId="4:430" x="160" y="0" id="4:420">
+                    <StateTransition stateToId="4:421"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="4:40-4:42" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState animationId="4:431" reset="true" x="420" y="0" id="4:421"><StateTransition stateToId="4:420" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="1" name="Repouso" id="4:430"/>
+        <LinearAnimation duration="76" name="Tocar" id="4:431">
+            <KeyedObject objectId="4:410"><KeyedProperty property="rotation">
+                <KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.2" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.17" frame="15" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.09" frame="23" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0" frame="32"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:411"><KeyedProperty property="y"><KeyFrameDouble value="29" frame="28" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="24.5" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.4" y2="1.4"/></KeyFrameDouble><KeyFrameDouble value="29" frame="52"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:412"><KeyedProperty property="y"><KeyFrameDouble value="29" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="24.5" frame="44" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.4" y2="1.4"/></KeyFrameDouble><KeyFrameDouble value="29" frame="60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:413"><KeyedProperty property="y"><KeyFrameDouble value="29" frame="44" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="24.5" frame="52" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.4" y2="1.4"/></KeyFrameDouble><KeyFrameDouble value="29" frame="68"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <ViewModel defaultInstanceId="4:41" name="Icone" id="4:40">
+        <ViewModelPropertyTrigger name="tocar" id="4:42"/>
+        <ViewModelInstance exports="true" name="Inicial" id="4:41"><ViewModelInstanceTrigger viewModelPropertyId="4:42"/></ViewModelInstance>
+    </ViewModel>
+    <ComponentAsset artboardId="4:102" name="IconeNegocio"/>
+    <ComponentAsset artboardId="4:202" name="IconePessoas"/>
+    <ComponentAsset artboardId="4:302" name="IconeParcerias"/>
+    <ComponentAsset artboardId="4:402" name="IconeProximidade"/>
+</Rive>

@@ -1,5 +1,5 @@
-/* Movimento: botão para pausar o que se mexe sozinho sem parar (o carrossel dos parceiros, os vídeos em loop e a
- * parede de papel do topo da página inicial).
+/* Movimento: botão para pausar o que se mexe sozinho sem parar (o carrossel dos parceiros, os vídeos em loop, a
+ * parede de papel do topo da página inicial e a rede de farmácias).
  *
  * A WCAG (2.2.2) pede que tudo o que se move sozinho durante mais de 5 segundos possa ser pausado. Cada bloco que
  * se mexe ganha um botão, e carregar em qualquer um deles pausa (ou retoma) todos os da página.
@@ -18,7 +18,8 @@
   const loops = [...document.querySelectorAll('video[loop]')];
   const marqueeHead = document.querySelector('.marquee') && document.querySelector('.pc-head');
   const wallHero = document.querySelector('.hero:has([data-wall])');
-  if (!loops.length && !marqueeHead && !wallHero) return;
+  const network = document.querySelector('[data-rede]');
+  if (!loops.length && !marqueeHead && !wallHero && !network) return;
 
   const css = `.mv-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:.625rem;border:1px solid rgba(0,34,19,.14);background:#fff;color:#00613F;cursor:pointer;transition:background-color .2s}
 .mv-btn:hover{background:#E2F5EA}
@@ -47,6 +48,7 @@
   new Set(loops.map(video => video.parentElement)).forEach(box => { expose(box); addButton(box, true); });
   if (marqueeHead) addButton(marqueeHead, false);
   if (wallHero) addButton(wallHero, true);
+  if (network) addButton(network, true);
 
   let paused = false;
   const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };

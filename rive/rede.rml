@@ -1,0 +1,259 @@
+<Rive version="1" kind="fragment">
+    <!--
+      A rede: farmácias de papel ligadas à farmácia do visitante, ao centro, em âmbar.
+      As ligações desenham-se quando a secção aparece; depois circulam recortes até ao centro. Cada farmácia reage ao ponteiro e ao toque.
+    -->
+    <Artboard isComponent="true" defaultStateMachineId="5:7" viewModelId="5:40" viewModelInstanceId="5:41" clip="true" styleId="5:5" y="800" width="760" height="440" name="Rede" id="5:2">
+        <LayoutComponentStyle name="Estilo" id="5:5"/>
+
+        <Node x="380" y="220" name="Cena" id="5:10">
+            <!-- a farmácia do visitante -->
+            <Node scaleX="0" scaleY="0" name="Centro" id="5:11">
+                <Node name="Bate" id="5:12">
+                    <Shape name="Cruz"><PointsPath isClosed="true" name="P"><StraightVertex x="-7" y="-20"/><StraightVertex x="7" y="-20"/><StraightVertex x="7" y="-7"/><StraightVertex x="20" y="-7"/><StraightVertex x="20" y="7"/><StraightVertex x="7" y="7"/><StraightVertex x="7" y="20"/><StraightVertex x="-7" y="20"/><StraightVertex x="-7" y="7"/><StraightVertex x="-20" y="7"/><StraightVertex x="-20" y="-7"/><StraightVertex x="-7" y="-7"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+                    <Shape opacity="0.28" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="-38" y="-38"/><StraightVertex x="38" y="-38"/><StraightVertex x="-38" y="38"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+                    <Shape name="Papel"><Rectangle width="76" height="76" name="R"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+                </Node>
+                <Shape opacity="0" name="Onda" id="5:13"><Rectangle width="76" height="76" name="R"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFFB71A" name="C"/></Stroke></Shape>
+            </Node>
+
+            <!-- recortes que viajam pelas ligações -->
+            <Node name="Viagens" id="5:14">
+                <Shape opacity="0" name="Viagem 1" id="5:161"><Triangle width="13" height="13" name="T"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+                <Shape opacity="0" name="Viagem 2" id="5:162"><Triangle width="12" height="12" name="T"/><Fill name="F"><SolidColor colorValue="FFB6F6D2" name="C"/></Fill></Shape>
+                <Shape opacity="0" name="Viagem 3" id="5:163"><Triangle width="13" height="13" name="T"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+                <Shape opacity="0" name="Viagem 4" id="5:164"><Triangle width="12" height="12" name="T"/><Fill name="F"><SolidColor colorValue="FFB6F6D2" name="C"/></Fill></Shape>
+            </Node>
+
+            <Node scaleX="0.4" scaleY="0.4" opacity="0" name="Perto" id="5:21">
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-184" y="-80" name="Noroeste"><ViewModelInstance viewModelId="5:240" exports="true" name="Noroeste"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="114" y="-84" rotation="0.05" name="Nordeste"><ViewModelInstance viewModelId="5:240" exports="true" name="Nordeste"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="106" y="38" rotation="-0.06" name="Sudeste"><ViewModelInstance viewModelId="5:240" exports="true" name="Sudeste"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-172" y="32" rotation="0.04" name="Sudoeste"><ViewModelInstance viewModelId="5:240" exports="true" name="Sudoeste"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+            </Node>
+            <Node scaleX="0.6" scaleY="0.6" opacity="0" name="Longe A" id="5:22">
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-324" y="-154" scaleX="0.8" scaleY="0.8" rotation="0.08" name="A1"><ViewModelInstance viewModelId="5:240" exports="true" name="A1"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-46" y="-186" scaleX="0.8" scaleY="0.8" rotation="-0.05" name="A2"><ViewModelInstance viewModelId="5:240" exports="true" name="A2"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="246" y="-156" scaleX="0.8" scaleY="0.8" rotation="0.06" name="A3"><ViewModelInstance viewModelId="5:240" exports="true" name="A3"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="236" y="94" scaleX="0.8" scaleY="0.8" name="A4"><ViewModelInstance viewModelId="5:240" exports="true" name="A4"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-52" y="126" scaleX="0.8" scaleY="0.8" rotation="0.07" name="A5"><ViewModelInstance viewModelId="5:240" exports="true" name="A5"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-318" y="82" scaleX="0.8" scaleY="0.8" rotation="-0.08" name="A6"><ViewModelInstance viewModelId="5:240" exports="true" name="A6"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+            </Node>
+            <Node scaleX="0.6" scaleY="0.6" opacity="0" name="Longe B" id="5:23">
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-190" y="-184" scaleX="0.65" scaleY="0.65" rotation="-0.06" name="B1"><ViewModelInstance viewModelId="5:240" exports="true" name="B1"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="112" y="-190" scaleX="0.65" scaleY="0.65" rotation="0.09" name="B2"><ViewModelInstance viewModelId="5:240" exports="true" name="B2"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="302" y="-22" scaleX="0.65" scaleY="0.65" rotation="-0.04" name="B3"><ViewModelInstance viewModelId="5:240" exports="true" name="B3"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="100" y="146" scaleX="0.65" scaleY="0.65" rotation="0.05" name="B4"><ViewModelInstance viewModelId="5:240" exports="true" name="B4"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-196" y="146" scaleX="0.65" scaleY="0.65" rotation="-0.05" name="B5"><ViewModelInstance viewModelId="5:240" exports="true" name="B5"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+                <NestedArtboard artboardId="5:202" isStateful="true" x="-352" y="-34" scaleX="0.65" scaleY="0.65" rotation="0.06" name="B6"><ViewModelInstance viewModelId="5:240" exports="true" name="B6"><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/><ViewModelInstanceTrigger viewModelPropertyId="5:243"/></ViewModelInstance><NestedStateMachine animationId="5:207" name="Principal"/></NestedArtboard>
+            </Node>
+
+            <!-- ligações: do centro para fora -->
+            <GroupEffect name="Desenhar perto" id="5:80"><TrimPath end="0" modeValue="synchronized" name="T" id="5:81"/></GroupEffect>
+            <GroupEffect name="Desenhar longe" id="5:82"><TrimPath end="0" modeValue="synchronized" name="T" id="5:83"/></GroupEffect>
+            <Shape opacity="0.8" name="Ligações de perto">
+                <PointsPath name="NO"><StraightVertex x="0" y="0"/><StraightVertex x="-148" y="-44"/></PointsPath>
+                <PointsPath name="NE"><StraightVertex x="0" y="0"/><StraightVertex x="150" y="-48"/></PointsPath>
+                <PointsPath name="SE"><StraightVertex x="0" y="0"/><StraightVertex x="142" y="74"/></PointsPath>
+                <PointsPath name="SO"><StraightVertex x="0" y="0"/><StraightVertex x="-136" y="68"/></PointsPath>
+                <PointsPath name="A2"><StraightVertex x="0" y="0"/><StraightVertex x="-17" y="-157"/></PointsPath>
+                <PointsPath name="A5"><StraightVertex x="0" y="0"/><StraightVertex x="-23" y="155"/></PointsPath>
+                <Stroke thickness="2" cap="round" name="S"><SolidColor colorValue="FF00C98D" name="C"/><TargetEffect targetId="5:80" name="Usa"/></Stroke>
+            </Shape>
+            <Shape opacity="0.45" name="Ligações de longe">
+                <PointsPath name="A1"><StraightVertex x="-148" y="-44"/><StraightVertex x="-295" y="-125"/></PointsPath>
+                <PointsPath name="B1"><StraightVertex x="-148" y="-44"/><StraightVertex x="-167" y="-161"/></PointsPath>
+                <PointsPath name="B6"><StraightVertex x="-148" y="-44"/><StraightVertex x="-329" y="-11"/></PointsPath>
+                <PointsPath name="A3"><StraightVertex x="150" y="-48"/><StraightVertex x="275" y="-127"/></PointsPath>
+                <PointsPath name="B2"><StraightVertex x="150" y="-48"/><StraightVertex x="135" y="-167"/></PointsPath>
+                <PointsPath name="B3"><StraightVertex x="150" y="-48"/><StraightVertex x="325" y="1"/></PointsPath>
+                <PointsPath name="A4"><StraightVertex x="142" y="74"/><StraightVertex x="265" y="123"/></PointsPath>
+                <PointsPath name="B4"><StraightVertex x="142" y="74"/><StraightVertex x="123" y="169"/></PointsPath>
+                <PointsPath name="B3s"><StraightVertex x="142" y="74"/><StraightVertex x="325" y="1"/></PointsPath>
+                <PointsPath name="A6"><StraightVertex x="-136" y="68"/><StraightVertex x="-289" y="111"/></PointsPath>
+                <PointsPath name="B5"><StraightVertex x="-136" y="68"/><StraightVertex x="-173" y="169"/></PointsPath>
+                <PointsPath name="B6s"><StraightVertex x="-136" y="68"/><StraightVertex x="-329" y="-11"/></PointsPath>
+                <Stroke thickness="1.6" cap="round" name="S"><SolidColor colorValue="FF00C98D" name="C"/><TargetEffect targetId="5:82" name="Usa"/></Stroke>
+            </Shape>
+        </Node>
+
+        <!-- folha dobrada ao fundo -->
+        <Node name="Fundo" id="5:15">
+            <Shape opacity="0.5" name="Dobra 1"><PointsPath isClosed="true" name="P"><StraightVertex x="-40" y="-40"/><StraightVertex x="330" y="-40"/><StraightVertex x="-40" y="330"/></PointsPath><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            <Shape opacity="0.4" name="Dobra 2"><PointsPath isClosed="true" name="P"><StraightVertex x="800" y="60"/><StraightVertex x="800" y="480"/><StraightVertex x="380" y="480"/></PointsPath><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            <Shape opacity="0.35" name="Dobra 3"><PointsPath isClosed="true" name="P"><StraightVertex x="330" y="-40"/><StraightVertex x="800" y="-40"/><StraightVertex x="800" y="60"/><StraightVertex x="565" y="265"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+        </Node>
+        <Shape x="380" y="220" name="Papel"><Rectangle width="840" height="520" name="R"/><Fill name="F"><SolidColor colorValue="FF004229" name="C"/></Fill></Shape>
+
+        <Joystick xId="5:101" yId="5:102" name="Ponteiro" id="5:90">
+            <DataBindContext sourcePathIds="5:40-5:42" propertyKey="299" converterId="1:51"/>
+            <DataBindContext sourcePathIds="5:40-5:43" propertyKey="300" converterId="1:51"/>
+        </Joystick>
+
+        <StateMachine name="Principal" id="5:7">
+            <StateMachineLayer name="Entrada" id="5:8">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="5:50"/></EntryState>
+                <AnimationState animationId="5:103" x="160" y="0" id="5:50"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Circulação" id="5:9">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="5:51"/></EntryState>
+                <AnimationState animationId="5:104" x="160" y="0" id="5:51"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="60" name="Olhar X" id="5:101">
+            <KeyedObject objectId="5:10"><KeyedProperty property="x"><KeyFrameDouble value="370" interpolationType="linear"/><KeyFrameDouble value="390" frame="60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:15"><KeyedProperty property="x"><KeyFrameDouble value="22" interpolationType="linear"/><KeyFrameDouble value="-22" frame="60"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="Olhar Y" id="5:102">
+            <KeyedObject objectId="5:10"><KeyedProperty property="y"><KeyFrameDouble value="213" interpolationType="linear"/><KeyFrameDouble value="227" frame="60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:15"><KeyedProperty property="y"><KeyFrameDouble value="16" interpolationType="linear"/><KeyFrameDouble value="-16" frame="60"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="110" name="Entrar" id="5:103">
+            <KeyedObject objectId="5:11">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.4"/></KeyFrameDouble><KeyFrameDouble value="1" frame="34"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.9" x2="0.4" y2="1.4"/></KeyFrameDouble><KeyFrameDouble value="1" frame="34"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="-1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-0.05" frame="34"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:81"><KeyedProperty property="end"><KeyFrameDouble value="0" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="56"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:21">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.4" frame="30" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1.15"/></KeyFrameDouble><KeyFrameDouble value="1" frame="60"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.4" frame="30" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1.15"/></KeyFrameDouble><KeyFrameDouble value="1" frame="60"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="30" interpolationType="linear"/><KeyFrameDouble value="1" frame="46"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:83"><KeyedProperty property="end"><KeyFrameDouble value="0" frame="50" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="86"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:22">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.6" frame="56" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1.15"/></KeyFrameDouble><KeyFrameDouble value="1" frame="90"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.6" frame="56" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1.15"/></KeyFrameDouble><KeyFrameDouble value="1" frame="90"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="56" interpolationType="linear"/><KeyFrameDouble value="1" frame="74"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:23">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.6" frame="68" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1.15"/></KeyFrameDouble><KeyFrameDouble value="1" frame="102"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.6" frame="68" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1.15"/></KeyFrameDouble><KeyFrameDouble value="1" frame="102"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="68" interpolationType="linear"/><KeyFrameDouble value="1" frame="86"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- começa depois da entrada: nada se move nos primeiros 110 fotogramas -->
+        <LinearAnimation duration="420" loopValue="loop" name="Circular" id="5:104">
+            <KeyedObject objectId="5:161">
+                <KeyedProperty property="x"><KeyFrameDouble value="-295" frame="110" interpolationType="linear"/><KeyFrameDouble value="-148" frame="155" interpolationType="linear"/><KeyFrameDouble value="0" frame="200"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-125" frame="110" interpolationType="linear"/><KeyFrameDouble value="-44" frame="155" interpolationType="linear"/><KeyFrameDouble value="0" frame="200"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="110" interpolationType="linear"/><KeyFrameDouble value="6.2831855" frame="200"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="110" interpolationType="hold"/><KeyFrameDouble value="0" frame="200"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:162">
+                <KeyedProperty property="x"><KeyFrameDouble value="325" frame="160" interpolationType="linear"/><KeyFrameDouble value="142" frame="215" interpolationType="linear"/><KeyFrameDouble value="0" frame="260"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="1" frame="160" interpolationType="linear"/><KeyFrameDouble value="74" frame="215" interpolationType="linear"/><KeyFrameDouble value="0" frame="260"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="160" interpolationType="linear"/><KeyFrameDouble value="-6.2831855" frame="260"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="160" interpolationType="hold"/><KeyFrameDouble value="0" frame="260"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:163">
+                <KeyedProperty property="x"><KeyFrameDouble value="-173" frame="230" interpolationType="linear"/><KeyFrameDouble value="-136" frame="265" interpolationType="linear"/><KeyFrameDouble value="0" frame="320"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="169" frame="230" interpolationType="linear"/><KeyFrameDouble value="68" frame="265" interpolationType="linear"/><KeyFrameDouble value="0" frame="320"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="230" interpolationType="linear"/><KeyFrameDouble value="6.2831855" frame="320"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="230" interpolationType="hold"/><KeyFrameDouble value="0" frame="320"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:164">
+                <KeyedProperty property="x"><KeyFrameDouble value="275" frame="290" interpolationType="linear"/><KeyFrameDouble value="150" frame="335" interpolationType="linear"/><KeyFrameDouble value="0" frame="385"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-127" frame="290" interpolationType="linear"/><KeyFrameDouble value="-48" frame="335" interpolationType="linear"/><KeyFrameDouble value="0" frame="385"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="290" interpolationType="linear"/><KeyFrameDouble value="-6.2831855" frame="385"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="290" interpolationType="hold"/><KeyFrameDouble value="0" frame="385"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:12">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="196" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.12" frame="204" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="226" interpolationType="hold"/><KeyFrameDouble value="1" frame="316" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.12" frame="324" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="346"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="196" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.12" frame="204" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="226" interpolationType="hold"/><KeyFrameDouble value="1" frame="316" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.5" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.12" frame="324" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="346"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:13">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="200" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.9" frame="250" interpolationType="hold"/><KeyFrameDouble value="1" frame="320" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.9" frame="370"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="200" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.9" frame="250" interpolationType="hold"/><KeyFrameDouble value="1" frame="320" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.9" frame="370"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="0.8" frame="200" interpolationType="linear"/><KeyFrameDouble value="0" frame="250" interpolationType="hold"/><KeyFrameDouble value="0.8" frame="320" interpolationType="linear"/><KeyFrameDouble value="0" frame="370"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- uma farmácia da rede -->
+    <Artboard isComponent="true" defaultStateMachineId="5:207" viewModelId="5:240" viewModelInstanceId="5:241" styleId="5:205" x="900" y="1200" width="72" height="72" name="Farmacia" id="5:202">
+        <LayoutComponentStyle name="Estilo" id="5:205"/>
+        <Node x="36" y="36" name="Peça" id="5:210">
+            <Shape name="Cruz"><PointsPath isClosed="true" name="P"><StraightVertex x="-3.5" y="-10"/><StraightVertex x="3.5" y="-10"/><StraightVertex x="3.5" y="-3.5"/><StraightVertex x="10" y="-3.5"/><StraightVertex x="10" y="3.5"/><StraightVertex x="3.5" y="3.5"/><StraightVertex x="3.5" y="10"/><StraightVertex x="-3.5" y="10"/><StraightVertex x="-3.5" y="3.5"/><StraightVertex x="-10" y="3.5"/><StraightVertex x="-10" y="-3.5"/><StraightVertex x="-3.5" y="-3.5"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C" id="5:213"/></Fill></Shape>
+            <Shape opacity="0.22" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="-20" y="-20"/><StraightVertex x="20" y="-20"/><StraightVertex x="-20" y="20"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+            <Shape name="Papel" id="5:211"><Rectangle width="40" height="40" name="R"/><Fill name="F"><SolidColor colorValue="FF009965" name="C" id="5:212"/></Fill></Shape>
+        </Node>
+        <Shape x="36" y="36" opacity="0" name="Onda" id="5:214"><Rectangle width="40" height="40" name="R"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFB6F6D2" name="C"/></Stroke></Shape>
+        <Shape x="36" y="36" name="Alvo" id="5:215"><Rectangle width="60" height="60" name="R"/><Fill name="F"><SolidColor colorValue="00000000" name="C"/></Fill></Shape>
+
+        <StateMachine name="Principal" id="5:207">
+            <StateMachineListenerSingle targetId="5:215" listenerTypeValue="enter" name="Entra" id="5:250">
+                <ListenerViewModelChange><BindablePropertyBoolean propertyValue="true"><DataBindContext sourcePathIds="5:240-5:242" propertyKey="634" direction="true"/></BindablePropertyBoolean></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="5:215" listenerTypeValue="exit" name="Sai" id="5:251">
+                <ListenerViewModelChange><BindablePropertyBoolean propertyValue="false"><DataBindContext sourcePathIds="5:240-5:242" propertyKey="634" direction="true"/></BindablePropertyBoolean></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="5:215" listenerTypeValue="down" name="Toca" id="5:252">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="5:240-5:243" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineLayer name="Ponteiro" id="5:208">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="5:260"/></EntryState>
+                <AnimationState animationId="5:270" x="160" y="0" id="5:260">
+                    <StateTransition stateToId="5:261" duration="180" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="5:240-5:242" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState animationId="5:271" x="420" y="60" id="5:261">
+                    <StateTransition stateToId="5:260" duration="320" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="5:240-5:242" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Toque" id="5:209">
+                <AnyState x="160" y="-120"/><ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="5:262"/></EntryState>
+                <AnimationState animationId="5:272" x="160" y="0" id="5:262">
+                    <StateTransition stateToId="5:263"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="5:240-5:243" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState animationId="5:273" reset="true" x="420" y="0" id="5:263"><StateTransition stateToId="5:262" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="1" name="Repouso" id="5:270">
+            <KeyedObject objectId="5:210"><KeyedProperty property="scaleX"><KeyFrameDouble value="1"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty><KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:212"><KeyedProperty property="colorValue"><KeyFrameColor value="FF009965"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:213"><KeyedProperty property="colorValue"><KeyFrameColor value="FFFFFFFF"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Aceso" id="5:271">
+            <KeyedObject objectId="5:210"><KeyedProperty property="scaleX"><KeyFrameDouble value="1.3"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="1.3"/></KeyedProperty><KeyedProperty property="rotation"><KeyFrameDouble value="0.16"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:212"><KeyedProperty property="colorValue"><KeyFrameColor value="FFB6F6D2"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:213"><KeyedProperty property="colorValue"><KeyFrameColor value="FF00613F"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Sem onda" id="5:272">
+            <KeyedObject objectId="5:214"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="36" name="Onda" id="5:273">
+            <KeyedObject objectId="5:214">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="2.4" frame="34"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="2.4" frame="34"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.9" interpolationType="linear"/><KeyFrameDouble value="0" frame="34"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ComponentAsset artboardId="5:202" name="Farmacia"/>
+
+    <ViewModel defaultInstanceId="5:41" name="Rede" id="5:40">
+        <ViewModelPropertyNumber name="olharX" id="5:42"/>
+        <ViewModelPropertyNumber name="olharY" id="5:43"/>
+        <ViewModelInstance exports="true" name="Inicial" id="5:41">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:42"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:43"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <ViewModel defaultInstanceId="5:241" name="Farmacia" id="5:240">
+        <ViewModelPropertyBoolean name="sobre" id="5:242"/>
+        <ViewModelPropertyTrigger name="toque" id="5:243"/>
+        <ViewModelInstance exports="true" name="Inicial" id="5:241">
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:242"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="5:243"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <ComponentAsset artboardId="5:2" name="Rede"/>
+</Rive>

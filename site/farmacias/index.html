@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="../servicos/servico.css">
 <link rel="preconnect" href="https://maps.googleapis.com">
 <link rel="stylesheet" href="../farmacias/farmacias.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cortina'))document.documentElement.classList.add('cortina')}catch{}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -366,6 +366,7 @@
 <script src="../servicos/servico.js" defer></script>
 <script src="../vendor/markerclusterer/markerclusterer.min.js" defer></script>
 <script src="../farmacias/farmacias.js" defer></script>
+<script src="../animacoes.js" defer></script>
 <script src="../medicao.js" defer></script>
 </body>
 </html>

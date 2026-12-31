@@ -35,7 +35,7 @@
 <link rel="preload" as="image" href="../img/completus/gama-1000.webp" imagesrcset="../img/completus/gama-1000.webp 1000w, ../img/completus/gama-2000.webp 2000w" imagesizes="(max-width:900px) 94vw, 780px">
 <link rel="stylesheet" href="../servicos/servico.css">
 <link rel="stylesheet" href="../completus/completus.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cortina'))document.documentElement.classList.add('cortina')}catch{}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -373,6 +373,7 @@
 
 <script src="../servicos/servico.js" defer></script>
 <script src="../completus/completus.js" defer></script>
+<script src="../animacoes.js" defer></script>
 <script src="../medicao.js" defer></script>
 </body>
 </html>

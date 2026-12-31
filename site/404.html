@@ -66,7 +66,9 @@ main{min-height:calc(100svh - 96px);display:flex;align-items:center;padding:0 va
 
 /* 4 ✚ 4: a cruz do logótipo faz de zero e roda 90° de cada vez (é simétrica, encaixa sempre) */
 .code{display:flex;align-items:center;gap:.08em;font-size:clamp(84px,13vw,176px);font-weight:600;line-height:.9;letter-spacing:-.05em;color:#FFFFFF}
-.code .mark{width:.78em;height:.78em;margin:0 .04em;flex:none;filter:drop-shadow(0 0 28px rgba(182,246,210,.35))}
+.code .cross{position:relative;flex:none;width:.78em;height:.78em;margin:0 .12em;cursor:pointer}
+.code .cross.com-rive .mark{visibility:hidden}
+.code .mark{display:block;width:100%;height:100%;filter:drop-shadow(0 0 28px rgba(182,246,210,.35))}
 .code .mark g{transform-origin:500px 500px;animation:turn 3.2s var(--ease) infinite}
 @keyframes turn{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(90deg)}}
 .motion-paused .code .mark g{animation-play-state:paused}
@@ -78,8 +80,9 @@ h1{margin-top:clamp(24px,3vw,36px);font-size:clamp(36px,4.8vw,62px);line-height:
 .lead{margin-top:20px;font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.84);max-width:34em}
 
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--radius);background:#fff;color:var(--dark);font-weight:600;font-size:16px;text-decoration:none;transition:background-color .2s}
-.btn:hover{background:var(--mint)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--radius);--btn:#fff;--btn-sobre:var(--mint);background:var(--btn);color:var(--dark);font-weight:600;font-size:16px;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:var(--btn-sobre)}
+.btn.com-rive:hover{background:var(--btn)}
 .btn svg{width:18px;height:18px;transition:transform .2s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
 .more{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
@@ -118,7 +121,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 
 <main>
   <div class="copy">
-    <p class="code" aria-hidden="true" style="--i:0">4<svg class="mark" viewBox="0 0 1000 1000"><g fill="#fff">
+    <p class="code" aria-hidden="true" style="--i:0">4<span class="cross" data-cruz="procura"><svg class="mark" viewBox="0 0 1000 1000"><g fill="#fff">
       <path fill-opacity=".7" d="M759.2,12.7H260.4l239.5,247.9l103.7-99.1L759.2,12.7"/>
       <polygon fill-opacity=".4" points="260.1,12.7 260.1,499.5 260.4,499.8 499.7,260.6"/>
       <polygon points="759.2,12.7 500,260.6 759.2,260.6"/>
@@ -132,7 +135,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
       <path fill-opacity=".4" d="M987.5,260.4H759.2v0.1h-259L739.6,500L987.5,260.4z"/>
       <polygon points="500.1,260.4 500.2,260.6 759.2,260.6 759.2,260.4"/>
       <polygon points="739.6,500 739.6,759.3 987.5,759.3"/>
-    </g></svg>4</p>
+    </g></svg></span>4</p>
     <h1 style="--i:1"><span class="sr-only" data-t="eyebrow">Erro 404.</span> <span data-t="h1a">Esta página</span> <em class="strip"><span data-t="h1b">não está na prateleira.</span></em></h1>
     <p class="lead" style="--i:2" data-t="lead">O endereço que procura não existe ou mudou de sítio. Mas temos muito mais em stock.</p>
     <div class="ctas" style="--i:3">
@@ -195,5 +198,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
   });
 })();
 </script>
+<script src="animacoes.js" defer></script>
 </body>
 </html>

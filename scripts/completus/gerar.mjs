@@ -141,7 +141,7 @@ function head({ R, page, title, desc, ld, preload = '' }) {
 <link rel="preload" href="${R}fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="${R}servicos/servico.css">
 <link rel="stylesheet" href="${R}completus/completus.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cortina'))document.documentElement.classList.add('cortina')}catch{}</script>
 <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2)}
 </script>
@@ -160,6 +160,7 @@ ${FOOTER(R)}
 
 <script src="${R}servicos/servico.js" defer></script>
 <script src="${R}completus/completus.js" defer></script>
+<script src="${R}animacoes.js" defer></script>
 <script src="${R}medicao.js" defer></script>
 </body>
 </html>
