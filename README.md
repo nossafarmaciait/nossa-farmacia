@@ -44,7 +44,7 @@ As farmácias do mapa e os formulários chegam ao Portal pelo nginx do site, sem
 
 ## SEO
 
-- **Por página:** título e descrição próprios por língua, `canonical`, `hreflang` (pt-PT, en, es e x-default), Open Graph e Twitter com imagem 1200×630 (`media/og-1200x630.jpg`), e `robots` com `max-image-preview:large`.
+- **Por página:** título e descrição próprios por língua, `canonical`, `hreflang` (pt-PT, en, es e x-default), Open Graph e Twitter com imagem 1200×630 (`media/og-papel-1200x630.jpg`), e `robots` com `max-image-preview:large`.
 - **Dados estruturados (JSON-LD no `<head>`):** `Organization` (nome legal Addo Pharm, S.A., contactos, redes sociais e prémios IAPMEI), `WebSite`, `WebPage` e `VideoObject` do vídeo institucional. Ao mudar contactos, redes sociais ou prémios no rodapé, atualizem também este bloco.
 - **Idiomas:** `/`, `/en/` e `/es/` são páginas estáticas, cada uma no seu URL, e entram no `sitemap.xml`; o mesmo para cada página de tema dos serviços (`/servicos/<tema>/`, `/en/servicos/<tema>/`, `/es/servicos/<tema>/`), de emprego (`/emprego/`, `/emprego/<vaga>/`), da Completus (`/completus/`, `/completus/<produto>/`), das farmácias (`/farmacias/`) e das parcerias (`/parcerias/`). As páginas com `noindex` (agradecimento e rascunhos legais) não entram no sitemap. Os links antigos com `?lang=en` ou `?lang=es` redirecionam para `/en/` e `/es/`.
 - **404 e URLs antigos:** em `grupo.nossafarmacia.pt`, os caminhos do site antigo (começam por maiúscula: `/Portal`, `/Emprego/`, …) seguem para o mesmo caminho em `portal.nossafarmacia.pt`, exceto a antiga Completus (`/MarcasProprias/` vai para `/completus/` e `/MarcasProprias/<CNP>` para a página do produto) e as Nossas Farmácias (`/NossasFarmacias/` vai para o mapa em `/farmacias/`). Os outros mostram a página 404 (ver Comportamento).
@@ -65,6 +65,7 @@ As farmácias do mapa e os formulários chegam ao Portal pelo nginx do site, sem
 site/             código-fonte do site (o que é publicado, mais as páginas EN/ES geradas)
 scripts/build.mjs gera dist/: páginas EN/ES traduzidas a partir do i18n.js, sitemap.xml, robots.txt e noindex fora de produção
 scripts/completus/ dados dos produtos Completus (produtos.json), gerador das páginas (gerar.mjs) e das imagens (imagens.py)
+scripts/identidade/ fotografias verdes da parede de papel (fotos_parede.py) e modelo da imagem de partilha (og-imagem.html)
 scripts/farmacias/ gerador dos dados de exemplo do mapa das farmácias (gerar-exemplo.mjs)
 dist/             resultado do build (não vai para o git)
 higgsfield/       originais e scripts de produção dos vídeos e imagens (só local, não vai para o git)
@@ -84,7 +85,8 @@ acessibilidade/   declaração de acessibilidade (RASCUNHO, noindex, para valida
 paginas.css       estilos das páginas parcerias/, obrigado/, privacidade/, cookies/ e acessibilidade/ (formulário e texto legal)
 formulario.js     envio dos formulários de pedido de reunião e de parceria (ver Comportamento)
 medicao.js        Google Analytics 4 com banner de cookies (ver Comportamento)
-movimento.js      botão para pausar o carrossel dos parceiros e os vídeos em loop (ver Acessibilidade)
+parede.js         parede de papel do topo da página principal (ver Identidade visual)
+movimento.js      botão para pausar o carrossel dos parceiros, os vídeos em loop e a parede de papel (ver Acessibilidade)
 emprego/          lista de vagas (index.html) e uma pasta por vaga (candidatura-espontanea/, …), com emprego.css e
                   emprego.js; usa também o servico.css e o servico.js
 completus/        a gama Completus® (index.html) e uma página por produto (<produto>/index.html), geradas por
@@ -95,18 +97,29 @@ vendor/markerclusterer/ @googlemaps/markerclusterer 2.5.3 (licença Apache 2.0, 
 i18n.js           traduções EN e ES: o build gera as páginas com elas, e a página EN/ES carrega-o para os textos criados em JS
 404.html          página de erro animada (PT/EN/ES pelo caminho), com o redirecionamento dos URLs antigos para portal.nossafarmacia.pt
 favicon.svg, favicon.ico, apple-touch-icon.png, site.webmanifest
-fonts/            Hanken Grotesk (variável) e Instrument Serif itálico, woff2, alojadas localmente
+fonts/            DM Sans (variável), woff2, alojada localmente, com a licença OFL ao lado
 img/              logótipos GNF (SVG), foto de O Grupo (AVIF/WebP), serviços (WebP 760/1200), eDeliveries e parceiros (WebP)
                   premios/: selos PME Líder 2020, 2022-2025 e PME Excelência 2023 e 2025 (WebP transparente)
+                  papel/: dobras de papel e cantos cortados (SVG); parede/: fotografias em verde do topo (WebP)
                   icons/: ícones 192/512 (e versão maskable) do site.webmanifest
-media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:5) e posters (AVIF/WebP)
-                  og-1200x630.jpg: imagem de partilha (Open Graph): poster da hero com o logótipo, a assinatura da campanha («Estar com o Grupo. É ter com quem contar.») e «Mais de 400 farmácias». O modelo está em `higgsfield/og/og-imagem.html` (abrir no Chrome a 1200×630 e capturar); se a imagem mudar, troquem também o `og:image:alt` no `index.html` e no `i18n.js`
+media/            og-papel-1200x630.jpg: imagem de partilha (Open Graph): balcão em verde com o logótipo, a assinatura da campanha («Estar com o Grupo. É ter com quem contar.») e «Mais de 400 farmácias». O modelo está em `scripts/identidade/og-imagem.html` (abrir no Chrome a 1200×630 e capturar); se a imagem mudar, troquem também o `og:image:alt` no `index.html` e no `i18n.js`
                   404.mp4/.webm/.webp: prateleira em loop da página 404 (1280×720, 12 s) e poster
                   proposta/: 9 clips em loop (MP4 H.264, 960×720, ~4 s) e posters (WebP), usados nas secções das páginas de tema
                   emprego.mp4/.webp: fundo em loop do cartão Emprego (1280×720) e poster
                   adesao.mp4/.webp: vídeo dos 4 passos de adesão (720×960, ~12 s, keyframe a cada 6 frames) e poster
                   servicos/: imagem animada do topo de cada página de serviço (MP4 H.264, 1200×800, 5 s em loop, sem som); o poster é a imagem em `img/servicos/`
 ```
+
+## Identidade visual
+
+É a mesma da página da Academia (`IT-NOSSA-FARMACIA/academia`): o logótipo em papel dobrado dá a forma a tudo o resto.
+
+- **Cores** (variáveis no `:root`): esmeralda `--dark` #004229 (menu, topos e rodapé), `--deep` #00613F (texto e botões), `--emerald` #009965; menta `--mint` #B6F6D2 (destaques sobre verde); âmbar `--amber` #FFB71A, só em papel (tira, cantos e marcadores) e no botão «Aderir».
+- **Letra:** DM Sans em tudo. **Raio:** um só, `--radius` (0,625rem).
+- **Tira âmbar:** `<em class="strip"><span>…</span></em>`, só no `<h1>` de cada página e na frase da barra do rodapé. Nos outros títulos, `<em class="s">` pinta a frase de verde (de menta, sobre fundo escuro).
+- **Papel:** `img/papel/dobras.svg` nos fundos escuros, `dobras-claras.svg` em «O Grupo», e os cantos cortados (`canto.svg`, `canto-topo.svg`) nos topos, nas chamadas e no rodapé.
+- **Parede do topo** (`parede.js`): peças de papel com as fotografias de `img/parede/`, que mudam a cada 6,5 s e reagem ao ponteiro. Para trocar as fotografias: `scripts/identidade/fotos_parede.py` e a lista `PHOTOS` do `parede.js`.
+- As regras de base estão em dois sítios (o `<style>` do `index.html` e o `servicos/servico.css`) e a 404 tem as suas: uma mudança de cor faz-se nos três, e também no `medicao.js` e no `movimento.js`.
 
 ## Requisitos do servidor
 
@@ -121,12 +134,9 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
 
 ## Comportamento
 
-- **Vídeo da hero:** toca uma vez, a 2x (cerca de 4 s), depois do evento `load`. Ao centro, o símbolo da Nossa Farmácia enche-se de baixo para cima e a percentagem conta de 0 a 100% pelo tempo do próprio vídeo. No fim, o símbolo sai e entra o texto da hero.
-  - Só começa quando o vídeo está todo carregado (`canplaythrough`), para a contagem não parar a meio. Se ao fim de 8 s ainda não estiver, toca o que já chegou; se não chegou nada, mostra o poster final com o texto.
-  - A velocidade é a constante `SPEED` no script do `index.html`.
-  - Em mobile (≤ 767 px) usa a versão 4:5, com o MP4 em primeiro lugar. O símbolo fica no centro do vídeo e o texto entra por baixo.
-  - Quem chega aos botões da hero com o teclado vê logo o texto. Com `prefers-reduced-motion`, se o vídeo falhar ou se o browser recusar o autoplay, mostra apenas o poster final com o texto.
-  - O letreiro "FARMÁCIA" (fonte Hanken Grotesk) e a cruz branca do logótipo na parede verde foram aplicados por composição, seguindo o movimento da câmara frame a frame; o resto do vídeo não foi alterado. Scripts e elementos em `higgsfield/hero-letreiro/`; o master editado é `higgsfield/video/final_1080p_master-letreiro.mp4` e a versão anterior está em `higgsfield/deliverables/sem-letreiro/`.
+- **Entrada da página inicial:** a mesma da página da Academia, toda em CSS (`@keyframes` no `<style>` do `index.html`). A parede de papel está lá desde o início; entram o canto de papel, a cruz do logótipo braço a braço, as letras, o título, a tira âmbar, o texto e os botões, em cerca de 2,8 s.
+  - O logótipo do menu só aparece quando o logótipo grande sai do ecrã (classe `logo-in-hero`).
+  - Com `prefers-reduced-motion` aparece tudo logo, e a parede fica parada na primeira fotografia.
 - **Clips das páginas de tema** (antes, da Proposta de valor): o poster e o clip de cada secção só carregam perto do ecrã, e o clip só toca enquanto se vê. Com `prefers-reduced-motion` mostra só o poster.
   - **Nossa AI:** o ecrã do tablet no clip é abstrato, sem texto, e as duas ilustrações da página (ficha de produto e gráfico) são SVG também sem texto nem números, para não mostrar dados inventados. O número «Testada em mais de 100 farmácias do Grupo» (em `servicos/nossa-ai/`, secção «Como aderir») deve ser atualizado, com o `i18n.js`, no dia da publicação e sempre que mudar.
   - Foram gerados no Higgsfield. Os originais e os prompts estão em `higgsfield/proposta/`.
@@ -205,18 +215,18 @@ media/            vídeo da hero (MP4 H.264 + WebM VP9, desktop 16:9 e mobile 4:
   - **Para alterar um texto:** mudem-no no `index.html` e atualizem a mesma chave no `i18n.js`. Se a chave deixar de coincidir, esse texto fica em PT nas outras línguas. `npm run build:report` lista os textos sem tradução (hoje só nomes de marcas e de produtos, distritos, CNP, emails, PT/EN/ES e os nomes das línguas).
   - O título, a descrição e o texto alternativo da imagem de partilha (`og:image:alt`) também se traduzem pelo `i18n.js`.
   - **Para acrescentar um texto:** escrevam-no em PT no `index.html` e acrescentem uma entrada no `i18n.js` com `en` e `es`.
-  - Os títulos com uma parte em itálico (`<em class="s">`) são traduzidos por partes: cada lado do `<em>` tem a sua entrada.
+  - Os títulos com uma parte em destaque (`<em class="s">` ou `<em class="strip">`) são traduzidos por partes: cada lado do `<em>` tem a sua entrada.
 - **Links externos:** Farmácia Online, Portal, Nossa AI, a loja Completus®, as redes sociais e o Livro de Reclamações abrem noutro separador, com o ícone de link externo e o aviso «(abre noutro separador)» para leitores de ecrã. As páginas do próprio site (incluindo a Completus® e as Farmácias da rede, `farmacias/`) abrem no mesmo separador.
 
 ## Acessibilidade
 
 A referência é a WCAG 2.2, nível AA. O que o site faz de propósito, para não se perder numa alteração:
 
-- **Movimento:** o que se mexe sozinho sem parar tem um botão de pausa (`movimento.js`): o carrossel dos parceiros e os vídeos em loop das páginas de tema, do Emprego e do cartão Emprego da página principal. Carregar num pausa todos os da página. A 404 tem o seu próprio botão (vídeo de fundo e cruz). Com `prefers-reduced-motion` nada disto se mexe e os botões não aparecem. Uma página nova com vídeos em loop tem de carregar o `movimento.js`.
+- **Movimento:** o que se mexe sozinho sem parar tem um botão de pausa (`movimento.js`): o carrossel dos parceiros e os vídeos em loop das páginas de tema, do Emprego e do cartão Emprego da página principal, e a parede de papel do topo. Carregar num pausa todos os da página. A 404 tem o seu próprio botão (vídeo de fundo e cruz). Com `prefers-reduced-motion` nada disto se mexe e os botões não aparecem. Uma página nova com vídeos em loop tem de carregar o `movimento.js`.
 - **Língua:** as línguas são ligações, e não um `<select>` que muda de página ao escolher (com o teclado, em Windows, a primeira seta já navegava).
 - **Menu móvel:** com o menu aberto, o `<main>` e o rodapé ficam `inert`; Escape ou um toque fora fecham-no.
-- **Foco:** contorno de 3 px em tudo o que recebe foco; nos campos dos formulários, a linha de baixo passa a 3 px verde-escuro.
-- **Contraste:** o texto sobre vídeo ou imagem leva o seu próprio fundo quando sai da zona escurecida (etiquetas das figuras das páginas de tema). O verde `--emerald` não chega a 4,5:1 sobre branco: para texto usa-se o `--deep`.
+- **Foco:** contorno de 3 px em tudo o que recebe foco; âmbar sobre fundo escuro; nos campos dos formulários, a caixa passa a 3 px verde-escuro.
+- **Contraste:** o texto sobre vídeo ou imagem leva o seu próprio fundo quando sai da zona escurecida (etiquetas das figuras das páginas de tema). O verde `--emerald` não chega a 4,5:1 sobre branco: para texto usa-se o `--deep`, e o `--emerald` só em títulos grandes (3:1).
 - **Alvos:** ligações e botões com 24 px de altura ou mais (rodapé e caminho de navegação incluídos).
 - **Tabelas largas** (`.doc-table`): a zona com scroll horizontal recebe foco (`tabindex="0"`) e tem nome.
 - **Nome dos botões:** quando um botão tem `aria-label`, este começa pelo texto que se vê (ex.: «Ver o vídeo…»), em cada língua.

@@ -119,7 +119,7 @@ function head({ R, page, title, desc, ld, preload = '' }) {
 <link rel="alternate" hreflang="en" href="${SITE_URL}en/${page}">
 <link rel="alternate" hreflang="es" href="${SITE_URL}es/${page}">
 <link rel="alternate" hreflang="x-default" href="${url}">
-<meta name="theme-color" content="#0B2720">
+<meta name="theme-color" content="#004229">
 <link rel="icon" href="${R}favicon.ico" sizes="48x48">
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${R}apple-touch-icon.png">
@@ -132,13 +132,13 @@ function head({ R, page, title, desc, ld, preload = '' }) {
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE_URL}media/og-1200x630.jpg">
+<meta property="og:image" content="${SITE_URL}media/og-papel-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logótipo do Grupo Nossa Farmácia e a frase “Estar com o Grupo. É ter com quem contar.” sobre o balcão de uma farmácia do Grupo, com a linha “Mais de 400 farmácias · O maior grupo de farmácias em Portugal”.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="${R}fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${R}fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="${R}servicos/servico.css">
 <link rel="stylesheet" href="${R}completus/completus.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -192,7 +192,7 @@ const cartao = (R, href, p, i) => `      <li class="cp rv" style="--d:${(i % 4) 
   <div class="wrap s-hero-in">
     <div class="s-hero-copy">
       <nav class="crumbs" aria-label="Localização"><a href="../" data-local>Início</a><span aria-hidden="true">/</span><span aria-current="page">Completus®</span></nav>
-      <h1 id="s-title">Completus® <em class="s">${pt('h1b')}</em></h1>
+      <h1 id="s-title">Completus® <em class="strip"><span>${pt('h1b')}</span></em></h1>
       <p class="lead">Acreditamos que ao criarmos produtos de marca própria, com foco na qualidade, diferenciação e inovação, estamos a conferir prestígio ao aconselhamento farmacêutico, fidelizando e atraindo novos utentes. Naturalmente, marcamos pela diferença!</p>
       <div class="s-ctas">
         <a class="btn btn-light" href="#gama">${pt('verGama')} <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -281,7 +281,7 @@ for (const [idx, p] of P.entries()) {
   <div class="wrap s-hero-in">
     <div class="s-hero-copy">
       <nav class="crumbs" aria-label="Localização"><a href="../../" data-local>Início</a><span aria-hidden="true">/</span><a href="../" data-local>Completus®</a></nav>
-      <h1 id="s-title">Completus <em class="s">${esc(parte(p.nome))}</em></h1>
+      <h1 id="s-title">Completus <em class="strip"><span>${esc(parte(p.nome))}</span></em></h1>
       <p class="lead">${comLatim(p.resumo.pt)}</p>
       <ul class="p-facts">
         <li>${comLatim(p.embalagem.pt)}</li>

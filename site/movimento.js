@@ -1,4 +1,5 @@
-/* Movimento: botão para pausar o que se mexe sozinho sem parar (o carrossel dos parceiros e os vídeos em loop).
+/* Movimento: botão para pausar o que se mexe sozinho sem parar (o carrossel dos parceiros, os vídeos em loop e a
+ * parede de papel do topo da página inicial).
  *
  * A WCAG (2.2.2) pede que tudo o que se move sozinho durante mais de 5 segundos possa ser pausado. Cada bloco que
  * se mexe ganha um botão, e carregar em qualquer um deles pausa (ou retoma) todos os da página.
@@ -16,16 +17,17 @@
   const labels = LABELS[d.dataset.lang] || LABELS.pt;
   const loops = [...document.querySelectorAll('video[loop]')];
   const marqueeHead = document.querySelector('.marquee') && document.querySelector('.pc-head');
-  if (!loops.length && !marqueeHead) return;
+  const wallHero = document.querySelector('.hero:has([data-wall])');
+  if (!loops.length && !marqueeHead && !wallHero) return;
 
-  const css = `.mv-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(14,30,26,.14);background:#fff;color:#00624A;cursor:pointer;transition:background-color .2s}
-.mv-btn:hover{background:#EAF3EE}
+  const css = `.mv-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:.625rem;border:1px solid rgba(0,34,19,.14);background:#fff;color:#00613F;cursor:pointer;transition:background-color .2s}
+.mv-btn:hover{background:#E2F5EA}
 .mv-btn svg{width:20px;height:20px;fill:currentColor}
 .mv-btn .mv-play,.motion-paused .mv-btn .mv-pause{display:none}
 .motion-paused .mv-btn .mv-play{display:block}
-.mv-btn.mv-over{position:absolute;top:14px;right:14px;z-index:3;border-color:rgba(255,255,255,.4);background:rgba(6,26,21,.66);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.mv-btn.mv-over:hover{background:rgba(6,26,21,.86)}
-.mv-btn.mv-over:focus-visible{outline:3px solid #6BBFA3;outline-offset:2px}
+.mv-btn.mv-over{position:absolute;top:14px;right:14px;z-index:3;border-color:rgba(255,255,255,.45);background:rgba(0,38,25,.7);color:#fff;}
+.mv-btn.mv-over:hover{background:#00613F}
+.mv-btn.mv-over:focus-visible{outline:3px solid #FFB71A;outline-offset:2px}
 .motion-paused .track{animation-play-state:paused}`;
   const style = document.createElement('style'); style.textContent = css; document.head.append(style);
 
@@ -44,6 +46,7 @@
   };
   new Set(loops.map(video => video.parentElement)).forEach(box => { expose(box); addButton(box, true); });
   if (marqueeHead) addButton(marqueeHead, false);
+  if (wallHero) addButton(wallHero, true);
 
   let paused = false;
   const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };

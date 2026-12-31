@@ -50,11 +50,11 @@
 
   /* banner */
   let box = null;
-  const css = `.ck{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:560px;margin-left:auto;padding:20px 22px;border-radius:20px;background:#fff;color:#0E1E1A;box-shadow:0 24px 60px -20px rgba(11,39,32,.45),0 0 0 1px rgba(14,30,26,.08);font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif}
-.ck p{margin:0;color:#3C4D49}.ck a{color:#00624A;font-weight:600}
+  const css = `.ck{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:560px;margin-left:auto;padding:20px 22px;border-radius:.625rem;background:#fff;color:#002213;box-shadow:0 24px 60px -20px rgba(0,45,28,.45),0 0 0 1px rgba(0,34,19,.08);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+.ck p{margin:0;color:#2E4A3D}.ck a{color:#00613F;font-weight:600}
 .ck-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.ck button{flex:1 1 140px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #00624A;background:#00624A;color:#fff;font:600 15px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
-.ck button:hover{background:#00503C}.ck button:focus-visible{outline:3px solid #009B77;outline-offset:3px}`;
+.ck button{flex:1 1 140px;min-height:46px;padding:0 20px;border-radius:.625rem;border:1px solid #00613F;background:#00613F;color:#fff;font:600 15px/1 "DM Sans",system-ui,sans-serif;cursor:pointer}
+.ck button:hover{background:#004229}.ck button:focus-visible{outline:3px solid #009965;outline-offset:3px}`;
   const show = () => {
     if (box) { box.hidden = false; return; }
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
