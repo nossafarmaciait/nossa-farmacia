@@ -1,0 +1,133 @@
+<Rive version="1" kind="fragment">
+    <!--
+      O fundo dos botões: seis tiras de papel desdobram-se quando o botão fica ativo (ponteiro ou foco) e voltam a dobrar-se.
+      Estica-se até à medida de cada botão. A cor vem da página, uma por variante de botão.
+    -->
+    <Artboard isComponent="true" defaultStateMachineId="2:7" viewModelId="2:40" viewModelInstanceId="2:41" styleId="2:5" x="600" width="240" height="52" name="Botao" id="2:2">
+        <LayoutComponentStyle name="Estilo" id="2:5"/>
+
+        <Node x="120" y="26" scaleX="0" scaleY="0" opacity="0" name="Toque" id="2:30">
+            <Shape rotation="0.7853982" name="Losango"><Rectangle width="190" height="190" name="R"/><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+        </Node>
+
+        <Node scaleX="0" name="Tira 1" id="2:11">
+            <Shape opacity="0.1" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="41" y="0"/><StraightVertex x="0" y="52"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+            <Shape name="Papel"><Rectangle width="41" height="52" originX="0" originY="0" name="R"/><Fill name="F"><SolidColor colorValue="FF004229" name="C"><DataBindContext sourcePathIds="2:40-2:43" propertyKey="37"/></SolidColor></Fill></Shape>
+        </Node>
+        <Node x="40" scaleX="0" name="Tira 2" id="2:12">
+            <Shape opacity="0.08" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="41" y="0"/><StraightVertex x="41" y="52"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+            <Shape name="Papel"><Rectangle width="41" height="52" originX="0" originY="0" name="R"/><Fill name="F"><SolidColor colorValue="FF004229" name="C"><DataBindContext sourcePathIds="2:40-2:43" propertyKey="37"/></SolidColor></Fill></Shape>
+        </Node>
+        <Node x="80" scaleX="0" name="Tira 3" id="2:13">
+            <Shape opacity="0.1" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="41" y="0"/><StraightVertex x="0" y="52"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+            <Shape name="Papel"><Rectangle width="41" height="52" originX="0" originY="0" name="R"/><Fill name="F"><SolidColor colorValue="FF004229" name="C"><DataBindContext sourcePathIds="2:40-2:43" propertyKey="37"/></SolidColor></Fill></Shape>
+        </Node>
+        <Node x="120" scaleX="0" name="Tira 4" id="2:14">
+            <Shape opacity="0.08" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="41" y="0"/><StraightVertex x="41" y="52"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+            <Shape name="Papel"><Rectangle width="41" height="52" originX="0" originY="0" name="R"/><Fill name="F"><SolidColor colorValue="FF004229" name="C"><DataBindContext sourcePathIds="2:40-2:43" propertyKey="37"/></SolidColor></Fill></Shape>
+        </Node>
+        <Node x="160" scaleX="0" name="Tira 5" id="2:15">
+            <Shape opacity="0.1" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="41" y="0"/><StraightVertex x="0" y="52"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+            <Shape name="Papel"><Rectangle width="41" height="52" originX="0" originY="0" name="R"/><Fill name="F"><SolidColor colorValue="FF004229" name="C"><DataBindContext sourcePathIds="2:40-2:43" propertyKey="37"/></SolidColor></Fill></Shape>
+        </Node>
+        <Node x="200" scaleX="0" name="Tira 6" id="2:16">
+            <Shape opacity="0.08" name="Dobra"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="41" y="0"/><StraightVertex x="41" y="52"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+            <Shape name="Papel"><Rectangle width="41" height="52" originX="0" originY="0" name="R"/><Fill name="F"><SolidColor colorValue="FF004229" name="C"><DataBindContext sourcePathIds="2:40-2:43" propertyKey="37"/></SolidColor></Fill></Shape>
+        </Node>
+
+        <StateMachine name="Principal" id="2:7">
+            <StateMachineLayer name="Papel" id="2:8">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="2:50"/></EntryState>
+                <AnimationState animationId="2:60" x="160" y="0" id="2:50">
+                    <StateTransition stateToId="2:51">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="2:40-2:42" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="2:61" reset="true" x="420" y="-60" id="2:51">
+                    <StateTransition stateToId="2:52" duration="90" enableEarlyExit="true">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="2:40-2:42" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="2:62" reset="true" x="420" y="80" id="2:52">
+                    <StateTransition stateToId="2:51" duration="90" enableEarlyExit="true">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="2:40-2:42" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Toque" id="2:9">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="2:55"/></EntryState>
+                <AnimationState animationId="2:63" x="160" y="0" id="2:55">
+                    <StateTransition stateToId="2:56">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="2:40-2:44" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="2:64" reset="true" x="420" y="0" id="2:56">
+                    <StateTransition stateToId="2:55" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="1" name="Dobrado" id="2:60">
+            <KeyedObject objectId="2:11"><KeyedProperty property="scaleX"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:12"><KeyedProperty property="scaleX"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:13"><KeyedProperty property="scaleX"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:14"><KeyedProperty property="scaleX"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:15"><KeyedProperty property="scaleX"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:16"><KeyedProperty property="scaleX"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="24" name="Desdobrar" id="2:61">
+            <KeyedObject objectId="2:11"><KeyedProperty property="scaleX"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="12"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:12"><KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="2" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="14"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:13"><KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="4" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="16"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:14"><KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="18"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:15"><KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="20"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:16"><KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="10" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="22"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="18" name="Dobrar" id="2:62">
+            <KeyedObject objectId="2:11"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="15"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:12"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="4" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="14"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:13"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="13"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:14"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="12"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:15"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="11"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="2:16"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="10"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Sem toque" id="2:63">
+            <KeyedObject objectId="2:30"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="22" name="Tocar" id="2:64">
+            <KeyedObject objectId="2:30">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="20"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="20"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.4" interpolationType="linear"/><KeyFrameDouble value="0" frame="22"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <ViewModel defaultInstanceId="2:41" name="Botao" id="2:40">
+        <ViewModelPropertyBoolean name="ativo" id="2:42"/>
+        <ViewModelPropertyColor name="cor" id="2:43"/>
+        <ViewModelPropertyTrigger name="premir" id="2:44"/>
+        <ViewModelInstance exports="true" name="Inicial" id="2:41">
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="2:42"/>
+            <ViewModelInstanceColor propertyValue="FF004229" viewModelPropertyId="2:43"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="2:44"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <ComponentAsset artboardId="2:2" name="Botao"/>
+</Rive>

@@ -1,0 +1,284 @@
+<Rive version="1" kind="fragment">
+    <!--
+      A cruz do logótipo, com o centro na origem do nó Olhar e as medidas do SVG (img/logo).
+      Cada braço tem três níveis: Festa (salta e volta), Montar (aparece com o progresso) e Olhar (inclina-se para o ponteiro).
+      O artboard é maior do que a cruz para os recortes da festa terem espaço.
+    -->
+    <Artboard defaultStateMachineId="1:7" viewModelId="1:40" viewModelInstanceId="1:41" styleId="1:5" width="500" height="500" name="Cruz" id="1:2">
+        <LayoutComponentStyle name="Estilo" id="1:5"/>
+
+        <Node x="250" y="250" name="Recortes" id="1:300">
+            <Node opacity="0" name="Recorte 1" id="1:301">
+                <Shape name="P"><Triangle width="20" height="20" name="T"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Recorte 2" id="1:302">
+                <Shape name="P"><Triangle width="15" height="15" name="T"/><Fill name="F"><SolidColor colorValue="FF00C98D" name="C"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Recorte 3" id="1:303">
+                <Shape name="P"><Triangle width="22" height="18" name="T"/><Fill name="F"><SolidColor colorValue="FFB6F6D2" name="C"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Recorte 4" id="1:304">
+                <Shape name="P"><Triangle width="14" height="17" name="T"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Recorte 5" id="1:305">
+                <Shape name="P"><Triangle width="18" height="15" name="T"/><Fill name="F"><SolidColor colorValue="FF00C98D" name="C"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Recorte 6" id="1:306">
+                <Shape name="P"><Triangle width="16" height="20" name="T"/><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Recorte 7" id="1:307">
+                <Shape name="P"><Triangle width="21" height="16" name="T"/><Fill name="F"><SolidColor colorValue="FFB6F6D2" name="C"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Recorte 8" id="1:308">
+                <Shape name="P"><Triangle width="17" height="17" name="T"/><Fill name="F"><SolidColor colorValue="FF00C98D" name="C"/></Fill></Shape>
+            </Node>
+        </Node>
+
+        <Node x="250" y="250" name="Olhar" id="1:10">
+            <Node name="Volta" id="1:11">
+                <Node name="Festa Norte" id="1:21">
+                    <Node name="Montar Norte" id="1:31">
+                        <Node name="Norte" id="1:61">
+                            <Shape name="Claro"><PointsPath isClosed="true" name="P"><StraightVertex x="54" y="-101.5"/><StraightVertex x="54" y="-49.9"/><StraightVertex x="0" y="-49.9"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.7" name="Meio" id="1:71"><PointsPath isClosed="true" name="P"><StraightVertex x="-50" y="-101.5"/><StraightVertex x="54" y="-101.5"/><StraightVertex x="0" y="-49.9"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.4" name="Sombra" id="1:81"><PointsPath isClosed="true" isClockwise="false" name="P"><StraightVertex x="-50" y="-101.5"/><StraightVertex x="0" y="-49.9"/><StraightVertex x="-50" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                        </Node>
+                    </Node>
+                </Node>
+                <Node name="Festa Este" id="1:22">
+                    <Node name="Montar Este" id="1:32">
+                        <Node name="Este" id="1:62">
+                            <Shape name="Claro"><PointsPath isClosed="true" isClockwise="false" name="P"><StraightVertex x="50" y="0"/><StraightVertex x="50" y="54.1"/><StraightVertex x="101.6" y="54.1"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.7" name="Meio" id="1:72"><PointsPath isClosed="true" isClockwise="false" name="P"><StraightVertex x="101.6" y="-49.9"/><StraightVertex x="50" y="0"/><StraightVertex x="101.6" y="54.1"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.4" name="Sombra" id="1:82"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="-49.9"/><StraightVertex x="101.6" y="-49.9"/><StraightVertex x="50" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                        </Node>
+                    </Node>
+                </Node>
+                <Node name="Festa Sul" id="1:23">
+                    <Node name="Montar Sul" id="1:33">
+                        <Node name="Sul" id="1:63">
+                            <Shape name="Claro"><PointsPath isClosed="true" isClockwise="false" name="P"><StraightVertex x="0" y="49.9"/><StraightVertex x="-54.1" y="49.9"/><StraightVertex x="-54.1" y="101.6"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.7" name="Meio" id="1:73"><PointsPath isClosed="true" isClockwise="false" name="P"><StraightVertex x="0" y="49.9"/><StraightVertex x="-54.1" y="101.6"/><StraightVertex x="49.9" y="101.6"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.4" name="Sombra" id="1:83"><PointsPath isClosed="true" isClockwise="false" name="P"><StraightVertex x="49.9" y="0"/><StraightVertex x="0" y="49.9"/><StraightVertex x="49.9" y="101.6"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                        </Node>
+                    </Node>
+                </Node>
+                <Node name="Festa Oeste" id="1:24">
+                    <Node name="Montar Oeste" id="1:34">
+                        <Node name="Oeste" id="1:64">
+                            <Shape name="Claro"><PointsPath isClosed="true" name="P"><StraightVertex x="-101.6" y="-54.1"/><StraightVertex x="-50" y="-54.1"/><StraightVertex x="-50" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.7" name="Meio" id="1:74"><PointsPath isClosed="true" name="P"><StraightVertex x="-101.6" y="-54.1"/><StraightVertex x="-50" y="0"/><StraightVertex x="-101.6" y="49.9"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                            <Shape opacity="0.4" name="Sombra" id="1:84"><PointsPath isClosed="true" isClockwise="false" name="P"><StraightVertex x="-50" y="0"/><StraightVertex x="-101.6" y="49.9"/><StraightVertex x="0" y="49.9"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"><DataBindContext sourcePathIds="1:40-1:44" propertyKey="37"/></SolidColor></Fill></Shape>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+
+        <Joystick xId="1:101" yId="1:102" name="Ponteiro" id="1:90">
+            <DataBindContext sourcePathIds="1:40-1:42" propertyKey="299" converterId="1:51"/>
+            <DataBindContext sourcePathIds="1:40-1:43" propertyKey="300" converterId="1:51"/>
+        </Joystick>
+        <Joystick x="1" xId="1:103" name="Progresso" id="1:91">
+            <DataBindContext sourcePathIds="1:40-1:45" propertyKey="299" converterId="1:54"/>
+        </Joystick>
+
+        <StateMachine name="Principal" id="1:7">
+            <StateMachineLayer name="Festa" id="1:8">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="420" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="1:12"/></EntryState>
+                <AnimationState animationId="1:104" x="160" y="0" id="1:12">
+                    <StateTransition stateToId="1:13">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger><DataBindContext sourcePathIds="1:40-1:46" propertyKey="686"/></BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="1:105" reset="true" x="420" y="0" id="1:13">
+                    <StateTransition stateToId="1:12" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- Os extremos do ponteiro: o meio da linha do tempo é a pose de repouso. -->
+        <LinearAnimation duration="60" name="Olhar X" id="1:101">
+            <KeyedObject objectId="1:10">
+                <KeyedProperty property="x"><KeyFrameDouble value="238" interpolationType="linear"/><KeyFrameDouble value="262" frame="60"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="-0.13" interpolationType="linear"/><KeyFrameDouble value="0.13" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:62">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.8" interpolationType="linear"/><KeyFrameDouble value="1.2" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:64">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1.2" interpolationType="linear"/><KeyFrameDouble value="0.8" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:72">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.45" interpolationType="linear"/><KeyFrameDouble value="0.95" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:74">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.95" interpolationType="linear"/><KeyFrameDouble value="0.45" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:81">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.65" interpolationType="linear"/><KeyFrameDouble value="0.15" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:83">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.15" interpolationType="linear"/><KeyFrameDouble value="0.65" frame="60"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="Olhar Y" id="1:102">
+            <KeyedObject objectId="1:10">
+                <KeyedProperty property="y"><KeyFrameDouble value="238" interpolationType="linear"/><KeyFrameDouble value="262" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:61">
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1.2" interpolationType="linear"/><KeyFrameDouble value="0.8" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:63">
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.8" interpolationType="linear"/><KeyFrameDouble value="1.2" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:71">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.95" interpolationType="linear"/><KeyFrameDouble value="0.45" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:73">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.45" interpolationType="linear"/><KeyFrameDouble value="0.95" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:82">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.65" interpolationType="linear"/><KeyFrameDouble value="0.15" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:84">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.15" interpolationType="linear"/><KeyFrameDouble value="0.65" frame="60"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Percorrida pelo progresso (0 a 100): cada braço ocupa um quarto. -->
+        <LinearAnimation duration="100" name="Montar" id="1:103">
+            <KeyedObject objectId="1:31">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.2" interpolationType="linear"/><KeyFrameDouble value="1" frame="16"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.8" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="16" interpolationType="linear"/><KeyFrameDouble value="1" frame="25"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.8" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="16" interpolationType="linear"/><KeyFrameDouble value="1" frame="25"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="-0.6" interpolationType="linear"/><KeyFrameDouble value="0" frame="25"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:32">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.2" frame="25" interpolationType="linear"/><KeyFrameDouble value="1" frame="41"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.8" frame="25" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="41" interpolationType="linear"/><KeyFrameDouble value="1" frame="50"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.8" frame="25" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="41" interpolationType="linear"/><KeyFrameDouble value="1" frame="50"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="-0.6" frame="25" interpolationType="linear"/><KeyFrameDouble value="0" frame="50"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:33">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.2" frame="50" interpolationType="linear"/><KeyFrameDouble value="1" frame="66"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.8" frame="50" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="66" interpolationType="linear"/><KeyFrameDouble value="1" frame="75"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.8" frame="50" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="66" interpolationType="linear"/><KeyFrameDouble value="1" frame="75"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="-0.6" frame="50" interpolationType="linear"/><KeyFrameDouble value="0" frame="75"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:34">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.2" frame="75" interpolationType="linear"/><KeyFrameDouble value="1" frame="91"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.8" frame="75" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="91" interpolationType="linear"/><KeyFrameDouble value="1" frame="100"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.8" frame="75" interpolationType="linear"/><KeyFrameDouble value="1.1" frame="91" interpolationType="linear"/><KeyFrameDouble value="1" frame="100"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="-0.6" frame="75" interpolationType="linear"/><KeyFrameDouble value="0" frame="100"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="1" name="Repouso" id="1:104"/>
+
+        <!-- Os braços abrem, a cruz dá uma volta e fecha-se, e saltam recortes de papel. -->
+        <LinearAnimation duration="84" name="Festejar" id="1:105">
+            <KeyedObject objectId="1:11">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="-0.12" x2="0.25" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="6.2831855" frame="60"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:21">
+                <KeyedProperty property="y"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-34" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.35" y2="1.5"/></KeyFrameDouble><KeyFrameDouble value="0" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:22">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="34" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.35" y2="1.5"/></KeyFrameDouble><KeyFrameDouble value="0" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:23">
+                <KeyedProperty property="y"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="34" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.35" y2="1.5"/></KeyFrameDouble><KeyFrameDouble value="0" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:24">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-34" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.35" y2="1.5"/></KeyFrameDouble><KeyFrameDouble value="0" frame="60"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:301">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="60" frame="78"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-205" frame="78"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="6" interpolationType="linear"/><KeyFrameDouble value="4" frame="78"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="6" interpolationType="hold"/><KeyFrameDouble value="1" frame="50" interpolationType="linear"/><KeyFrameDouble value="0" frame="78"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:302">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="172" frame="80"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-128" frame="80"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="6" interpolationType="linear"/><KeyFrameDouble value="-5" frame="80"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="6" interpolationType="hold"/><KeyFrameDouble value="1" frame="52" interpolationType="linear"/><KeyFrameDouble value="0" frame="80"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:303">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="208" frame="76"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="36" frame="76"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="8" interpolationType="linear"/><KeyFrameDouble value="3.4" frame="76"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="8" interpolationType="hold"/><KeyFrameDouble value="1" frame="48" interpolationType="linear"/><KeyFrameDouble value="0" frame="76"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:304">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="118" frame="82"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="184" frame="82"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="6" interpolationType="linear"/><KeyFrameDouble value="-4.2" frame="82"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="6" interpolationType="hold"/><KeyFrameDouble value="1" frame="54" interpolationType="linear"/><KeyFrameDouble value="0" frame="82"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:305">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-46" frame="78"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="212" frame="78"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="8" interpolationType="linear"/><KeyFrameDouble value="4.6" frame="78"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="8" interpolationType="hold"/><KeyFrameDouble value="1" frame="50" interpolationType="linear"/><KeyFrameDouble value="0" frame="78"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:306">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-180" frame="80"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="112" frame="80"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="6" interpolationType="linear"/><KeyFrameDouble value="-3.6" frame="80"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="6" interpolationType="hold"/><KeyFrameDouble value="1" frame="52" interpolationType="linear"/><KeyFrameDouble value="0" frame="80"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:307">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-204" frame="76"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-52" frame="76"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="8" interpolationType="linear"/><KeyFrameDouble value="5" frame="76"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="8" interpolationType="hold"/><KeyFrameDouble value="1" frame="48" interpolationType="linear"/><KeyFrameDouble value="0" frame="76"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:308">
+                <KeyedProperty property="x"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-112" frame="82"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="-180" frame="82"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="6" interpolationType="linear"/><KeyFrameDouble value="-4.8" frame="82"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/><KeyFrameDouble value="1" frame="6" interpolationType="hold"/><KeyFrameDouble value="1" frame="54" interpolationType="linear"/><KeyFrameDouble value="0" frame="82"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <DataConverterInterpolator duration="0.45" interpolationType="cubic" name="Suavizar" id="1:51">
+        <CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/>
+    </DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="-1" maxOutput="1" clampLower="true" clampUpper="true" name="Percentagem" id="1:52"/>
+    <DataConverterInterpolator duration="0.6" interpolationType="cubic" name="Suavizar progresso" id="1:53">
+        <CubicEaseInterpolator x1="0.22" y1="0.61" x2="0.36" y2="1"/>
+    </DataConverterInterpolator>
+    <DataConverterGroup name="Progresso" id="1:54">
+        <DataConverterGroupItem converterId="1:52"/>
+        <DataConverterGroupItem converterId="1:53"/>
+    </DataConverterGroup>
+
+    <!-- olharX e olharY: posição do ponteiro, de -1 a 1. progresso: de 0 a 100. -->
+    <ViewModel defaultInstanceId="1:41" name="Cruz" id="1:40">
+        <ViewModelPropertyNumber name="olharX" id="1:42"/>
+        <ViewModelPropertyNumber name="olharY" id="1:43"/>
+        <ViewModelPropertyColor name="cor" id="1:44"/>
+        <ViewModelPropertyNumber name="progresso" id="1:45"/>
+        <ViewModelPropertyTrigger name="festejar" id="1:46"/>
+        <ViewModelInstance exports="true" name="Inicial" id="1:41">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:42"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:43"/>
+            <ViewModelInstanceColor propertyValue="FFFFFFFF" viewModelPropertyId="1:44"/>
+            <ViewModelInstanceNumber propertyValue="100" viewModelPropertyId="1:45"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="1:46"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

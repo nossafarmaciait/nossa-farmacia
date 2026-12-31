@@ -35,7 +35,7 @@
 <link rel="preload" as="image" href="../../img/grupo-1200.webp" imagesrcset="../../img/grupo-760.webp 760w, ../../img/grupo-1200.webp 1200w" imagesizes="(max-width:900px) 92vw, 560px">
 <link rel="stylesheet" href="../../servicos/servico.css">
 <link rel="stylesheet" href="../../emprego/emprego.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cortina'))document.documentElement.classList.add('cortina')}catch{}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -248,7 +248,7 @@
              data-endpoint fica vazio aqui: o build põe lá /api/formularios/ficheiros quando o site tem servidor
              (PORTAL_PROXY=1). Vazio: o botão abre o email com os dados para data-email, e o candidato anexa o CV. -->
         <form id="cv-form" novalidate data-crm="careers" data-kind="Candidatura" enctype="multipart/form-data" data-endpoint="" data-email="geral@nossafarmacia.pt" aria-labelledby="form-title" aria-describedby="form-note">
-          <div class="fcard-head"><span>Formulário de candidatura</span><span aria-hidden="true">GNF</span></div>
+          <div class="fcard-head"><span>Formulário de candidatura</span><span class="form-cross" data-cruz="formulario" aria-hidden="true"><b>GNF</b></span></div>
           <h2 id="form-title">Candidate-se</h2>
           <p class="f-intro">Os campos com <b aria-hidden="true">*</b> são obrigatórios.</p>
           <input type="hidden" name="vaga" data-campo="Vaga" value="Candidatura espontânea">
@@ -412,6 +412,7 @@
 
 <script src="../../servicos/servico.js" defer></script>
 <script src="../../emprego/emprego.js" defer></script>
+<script src="../../animacoes.js" defer></script>
 <script src="../../medicao.js" defer></script>
 </body>
 </html>

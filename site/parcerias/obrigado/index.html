@@ -33,7 +33,7 @@
 <link rel="preload" href="../../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../servicos/servico.css">
 <link rel="stylesheet" href="../../paginas.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cortina'))document.documentElement.classList.add('cortina')}catch{}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -175,6 +175,7 @@
       <p class="lead">Recebemos a sua proposta. A equipa de Marketing do Grupo responde em 5 dias úteis.</p>
       <div class="s-ctas"><a class="btn btn-light" href="../../" data-local>Voltar ao início <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost-dark" href="tel:+351219250092"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>(+351) 219 250 092</a></div>
     </div>
+    <span class="thanks-cross" data-cruz="obrigado" aria-hidden="true"></span>
   </div>
 </section>
 </main>
@@ -248,6 +249,7 @@
 </footer>
 
 <script src="../../servicos/servico.js" defer></script>
+<script src="../../animacoes.js" defer></script>
 <script src="../../medicao.js" defer></script>
 </body>
 </html>

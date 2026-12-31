@@ -1,0 +1,4 @@
+name: nossa
+main: Cruz
+output:
+  dir: ../site/rive

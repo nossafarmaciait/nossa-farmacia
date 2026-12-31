@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="Logótipo do Grupo Nossa Farmácia e a frase “Estar com o Grupo. É ter com quem contar.” sobre o balcão de uma farmácia do Grupo, com a linha “Mais de 400 farmácias · O maior grupo de farmácias em Portugal”.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>(()=>{const d=document.documentElement;d.classList.add('js');if(d.dataset.lang)return;try{const l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='es')location.replace(l+'/'+(location.protocol==='file:'?'index.html':'')+location.hash)}catch(e){}})()</script>
+<script>(()=>{const d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('cortina'))d.classList.add('cortina')}catch{}if(d.dataset.lang)return;try{const l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='es')location.replace(l+'/'+(location.protocol==='file:'?'index.html':'')+location.hash)}catch(e){}})()</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -163,19 +163,20 @@ em.s{font-style:normal;color:var(--emerald)}
 .icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--radius);font-weight:560;font-size:17px;line-height:1.2;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .22s var(--ease),background-color .22s,border-color .22s,color .22s}
-.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--radius);font-weight:560;font-size:17px;line-height:1.2;text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--btn);transition:transform .22s var(--ease),background-color .22s,border-color .22s,color .22s}
+.btn:hover{transform:translateY(-2px);background:var(--btn-sobre)}
+.btn.com-rive:hover,.btn-more.com-rive:hover{background:var(--btn)} /* a cor de cima é pintada pela Rive (animacoes.js) */
 .btn:active{transform:scale(.98)}
 .btn .icon{width:18px;height:18px;transition:transform .2s var(--ease)}
 .btn:hover .icon{transform:translateX(3px)}
-.btn-primary{background:var(--deep);color:#fff}
-.btn-primary:hover{background:var(--dark)}
-.btn-light{background:#fff;color:var(--dark)}
-.btn-light:hover{background:var(--mint)}
-.btn-ghost-dark{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,38,25,.4)}
-.btn-ghost-dark:hover{border-color:#fff;background:rgba(0,97,63,.7)}
-.btn-accent{background:var(--amber);color:var(--ink)}
-.btn-accent:hover{background:#FFCA57}
+.btn-primary{--btn:var(--deep);--btn-sobre:var(--dark);color:#fff}
+.btn-light{--btn:#fff;--btn-sobre:var(--mint);color:var(--dark)}
+.btn-ghost-dark{color:#fff;border-color:rgba(255,255,255,.6);--btn:rgba(0,38,25,.4);--btn-sobre:rgba(0,97,63,.7)}
+.btn-ghost-dark:hover{border-color:#fff}
+.btn-accent{--btn:var(--amber);--btn-sobre:#FFCA57;color:var(--ink)}
+/* transição entre páginas (animacoes.js): a página chega tapada e a cortina da Rive abre-a; sem ela, destapa-se sozinha */
+.cortina body::before{content:"";position:fixed;inset:0;z-index:1000;background:var(--dark);pointer-events:none;animation:cortina-sai .3s 1.2s forwards}
+@keyframes cortina-sai{to{opacity:0;visibility:hidden}}
 .link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--deep);text-decoration:none;border-bottom:1px solid rgba(0,97,63,.3);padding-bottom:2px}
 .link-arrow:hover{border-color:var(--deep)}
 .link-arrow .icon{width:16px;height:16px}
@@ -272,7 +273,11 @@ em.s{font-style:normal;color:var(--emerald)}
 .motion-paused .scraps span{animation-play-state:paused}
 .hero-in{position:relative;min-height:max(640px,100svh);display:flex;align-items:center;justify-content:center;padding-block:112px 96px}
 .hero-copy{display:flex;flex-direction:column;align-items:center;max-width:1120px;text-align:center}
-.hero-logo{width:min(34rem,84vw,64svh);height:auto;overflow:visible;fill:#fff}
+.hero-brand{position:relative;width:min(34rem,84vw,64svh)}
+.hero-logo{display:block;width:100%;height:auto;overflow:visible;fill:#fff}
+/* onde está a cruz do logótipo: a Rive toma o lugar dela depois da entrada (animacoes.js) */
+.hero-cross{position:absolute;left:.44%;top:2.4%;width:11.19%;aspect-ratio:1;cursor:pointer}
+.hero-brand:has(.com-rive) .logo-arm{visibility:hidden}
 /* the four arms of the cross open around its centre, one by one, and stir again from time to time */
 .logo-arm{transform-origin:161.6px 199.3px;animation:arm-in .9s var(--ease) backwards,arm-nudge 7s 3s ease-in-out infinite}
 .logo-arm:nth-child(1){--away:0,-8px;animation-delay:.15s,3s}
@@ -296,8 +301,7 @@ em.s{font-style:normal;color:var(--emerald)}
 .hero .strip{animation:strip-in .8s 1.5s var(--ease) backwards;margin-inline:auto;transform:translate(calc(var(--drift-x,0)*.9rem),calc(var(--drift-y,0)*.5rem)) rotate(-1.2deg)}
 .hero .mission{font-size:clamp(17px,1.5vw,21px);line-height:1.5;margin-top:clamp(24px,3.6vh,36px);max-width:34em;text-wrap:balance;animation:rise .9s 1.7s var(--ease) backwards}
 .hero-ctas{animation:rise .9s 1.85s var(--ease) backwards;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(24px,3.6vh,36px)}
-.hero-ctas .btn-primary{background:#fff;color:var(--ink)}
-.hero-ctas .btn-primary:hover{background:var(--mint)}
+.hero-ctas .btn-primary{--btn:#fff;--btn-sobre:var(--mint);color:var(--ink)}
 .hero .mv-btn.mv-over{top:auto;right:clamp(12px,1.6vw,24px);bottom:clamp(12px,1.6vw,24px)}
 @media (orientation:portrait){.hero-shade{--veil:90%}}
 @media (max-width:767px){
@@ -336,6 +340,9 @@ em.s{font-style:normal;color:var(--emerald)}
 .card .ico{width:52px;height:52px;border-radius:var(--radius);display:grid;place-items:center;background:linear-gradient(135deg,var(--mint) 50%,#8DE8B9 50%);color:var(--ink)}
 .card h3{font-size:20px;letter-spacing:-.015em;font-weight:600;line-height:1.3;margin-top:10px}
 .card p{color:var(--ink-2);margin-top:6px;font-size:16.5px}
+.network{position:relative;aspect-ratio:760/440;border-radius:var(--radius);overflow:hidden;background:var(--dark)}
+.network canvas{display:block;width:100%;height:100%}
+.network>.mv-btn.mv-over{top:auto;bottom:14px} /* o canto de baixo não tem farmácias */
 .card .num{position:absolute;top:22px;right:24px;font-size:12px;color:var(--ink-3)}
 @media (max-width:900px){.grupo-grid{grid-template-columns:1fr}.grupo-intro{position:static}}
 .grupo-intro .link-arrow{margin-top:var(--s5)}
@@ -371,9 +378,9 @@ em.s{font-style:normal;color:var(--emerald)}
 .svc h3{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .svc p{color:var(--ink-2);font-size:16px}
 /* "Saiba mais": leva à página do serviço (servicos/<nome>/) */
-.btn-more{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius);border:1px solid rgba(0,97,63,.3);color:var(--deep);font-weight:600;font-size:15px;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.btn-more{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius);border:1px solid rgba(0,97,63,.3);color:var(--deep);font-weight:600;font-size:15px;text-decoration:none;--btn:transparent;--btn-sobre:var(--deep);background:var(--btn);transition:background-color .2s,border-color .2s,color .2s}
 .btn-more .icon{width:16px;height:16px;transition:transform .2s var(--ease)}
-.btn-more:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn-more:hover{background:var(--btn-sobre);border-color:var(--deep);color:#fff}
 .btn-more:hover .icon{transform:translateX(3px)}
 .svc-body p:has(+.btn-more){margin-bottom:8px}
 @media (max-width:900px){
@@ -400,8 +407,7 @@ em.s{font-style:normal;color:var(--emerald)}
 .svc-start h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.025em;font-weight:600}
 .svc-start h3 em.s,.job .h2 em.s{color:var(--mint)}
 .svc-start p{color:var(--on-dark-2);margin-top:8px;max-width:52ch}
-.svc-start .btn-primary{background:#fff;color:var(--dark);box-shadow:none}
-.svc-start .btn-primary:hover{background:var(--mint)}
+.svc-start .btn-primary{--btn:#fff;--btn-sobre:var(--mint);color:var(--dark);box-shadow:none}
 .temas .svc.wide{grid-column:1/-1;flex-direction:row}
 .temas .svc.wide figure{flex:0 0 50%;aspect-ratio:auto;min-height:340px}
 .temas .svc.wide .svc-body{justify-content:center}
@@ -468,7 +474,10 @@ em.s{font-style:normal;color:var(--emerald)}
 .facts a{font-size:14px;color:var(--ink);text-decoration:none}
 .facts a:hover{color:var(--deep);text-decoration:underline}
 .fcard{padding:clamp(24px,3.4vw,44px);border-radius:var(--radius);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
-.fcard-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;color:var(--ink-3);font-weight:600}
+.fcard-head{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;color:var(--ink-3);font-weight:600}
+.form-cross{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;margin-block:-10px;color:var(--deep)}
+.form-cross b{font-weight:600;color:var(--ink-3)}
+.form-cross.com-rive b{visibility:hidden}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-top:24px}
 .field{display:flex;flex-direction:column}
 .field.full{grid-column:1/-1}
@@ -696,6 +705,7 @@ em.s{font-style:normal;color:var(--emerald)}
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
+      <div class="hero-brand">
       <svg class="hero-logo" viewBox="52 90 1816 320" role="img" aria-label="Bem-vindo ao Grupo Nossa Farmácia">
         <g class="logo-arm"><polygon opacity=".7" points="111.6,97.8 215.6,97.8 161.6,149.4"/><polygon opacity=".4" points="111.6,97.8 161.6,149.4 111.6,199.3"/><polygon points="215.6,97.8 215.6,149.4 161.6,149.4"/></g>
         <g class="logo-arm"><polygon opacity=".7" points="263.2,149.4 211.6,199.3 263.2,253.4"/><polygon opacity=".4" points="161.6,149.4 263.2,149.4 211.6,199.3"/><polygon points="211.6,199.3 211.6,253.4 263.2,253.4"/></g>
@@ -706,6 +716,8 @@ em.s{font-style:normal;color:var(--emerald)}
         <rect class="logo-divider" x="1194.1" y="123.3" width="7" height="278.9"/>
         <g class="logo-word logo-grupo"><path d="M1320.5,262.7c0-28,20.3-48,48.1-48c14.3,0,25.6,4,33.2,12.5l-9.8,9.8c-5.4-5.7-12.3-9.2-23.4-9.2 c-19.6,0-33.2,14.9-33.2,34.9c0,20,13.8,35,35.2,35c9.5,0,17.8-2.5,23-6.1v-17.5h-25.2v-12.7h38.6v37.4c-6.1,5.5-19,12-36.4,12 C1341.2,310.8,1320.5,290.7,1320.5,262.7z"/><path d="M1447.6,215.8h31.4c19.3,0,34.1,9.1,34.1,29.8c0,13.9-7.6,22.9-19,26.9l22.1,37.1h-16.7l-20.3-34.7h-17v34.7 h-14.6V215.8z M1478.5,262.5c12.4,0,19.6-5.1,19.6-17c0-12.1-7.3-17-19.6-17h-16.3v33.9H1478.5z"/><path d="M1551.3,276.6v-60.8h14.6v60c0,15.2,7.4,21.9,21.1,21.9c13.6,0,21.2-6.8,21.2-21.9v-60h14.5v60.8 c0,22.7-15.4,34.2-35.7,34.2C1566.6,310.8,1551.3,299.3,1551.3,276.6z"/><path d="M1665.5,215.8h30.2c19.6,0,34.1,9.7,34.1,30.2c0,20.4-14.5,30.3-34.1,30.3h-15.6v33.2h-14.6V215.8z M1695.1,263.5c12.7,0,19.7-5.7,19.7-17.5c0-12-7.2-17.4-19.7-17.4h-15v34.9H1695.1z"/><path d="M1763.4,262.7c0-28,21.5-48.1,48.4-48.1c26.7,0,48.3,20.1,48.3,48.1c0,28-21.5,48.1-48.3,48.1 C1784.9,310.8,1763.4,290.7,1763.4,262.7z M1845.1,262.7c0-20-13.8-35-33.4-35c-19.6,0-33.5,15-33.5,35c0,20,13.9,35,33.5,35 C1831.3,297.7,1845.1,282.7,1845.1,262.7z"/></g>
       </svg>
+      <span class="hero-cross" data-cruz="logotipo"></span>
+      </div>
       <h1 id="hero-title"><span class="hero-line">Estar com o Grupo.</span> <em class="strip"><span>É ter com quem contar.</span></em></h1>
       <p class="mission">Mais de 400 farmácias contam connosco para comprar melhor, gerir com dados, formar equipas e vender em mais canais, sem perder a identidade que os seus utentes conhecem.</p>
       <div class="hero-ctas">
@@ -739,25 +751,26 @@ em.s{font-style:normal;color:var(--emerald)}
     </div>
     <div class="cards">
       <article class="card rv">
-        <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
+        <span class="ico" data-icone="IconeNegocio"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
         <div><h3>Negócio</h3><p>Condições comerciais negociadas à escala da rede, apoio à gestão e novas fontes de receita.</p></div>
         <span class="num" aria-hidden="true">01</span>
       </article>
       <article class="card rv" style="--d:.06s">
-        <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+        <span class="ico" data-icone="IconePessoas"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
         <div><h3>Pessoas</h3><p>Formação contínua e desenvolvimento de talento. Uma equipa preparada aconselha melhor.</p></div>
         <span class="num" aria-hidden="true">02</span>
       </article>
       <article class="card rv" style="--d:.12s">
-        <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span>
+        <span class="ico" data-icone="IconeParcerias"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span>
         <div><h3>Parcerias</h3><p>Relações próximas e transparentes com a indústria, que chegam à sua farmácia em campanhas, condições e formação.</p></div>
         <span class="num" aria-hidden="true">03</span>
       </article>
       <article class="card rv" style="--d:.18s">
-        <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg></span>
+        <span class="ico" data-icone="IconeProximidade"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg></span>
         <div><h3>Proximidade</h3><p>Um consultor que reúne consigo todos os meses e uma linha de apoio dedicada. Do outro lado, está sempre alguém.</p></div>
         <span class="num" aria-hidden="true">04</span>
       </article>
+      <div class="network" data-rede hidden></div>
     </div>
   </div>
 </section>
@@ -858,7 +871,7 @@ em.s{font-style:normal;color:var(--emerald)}
         </div>
       </div>
       <form class="fcard rv" id="form" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="reuniao" data-crm="join" data-kind="Farmácia" data-endpoint="" data-email="geral@nossafarmacia.pt" data-done="obrigado/" data-subject="Pedido de reunião" data-subject-field="farmacia">
-        <div class="fcard-head"><span id="form-title">Pedido de reunião</span><span aria-hidden="true">GNF</span></div>
+        <div class="fcard-head"><span id="form-title">Pedido de reunião</span><span class="form-cross" data-cruz="formulario" aria-hidden="true"><b>GNF</b></span></div>
         <div class="hp" aria-hidden="true"><label for="f-hp">Deixe este campo vazio</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="fgrid">
           <div class="field full"><label for="f-farmacia">Nome da farmácia <b aria-hidden="true">*</b></label><input id="f-farmacia" name="farmacia" data-lead="organization" required autocomplete="organization" placeholder="Farmácia …" aria-describedby="e-farmacia"><span class="err" id="e-farmacia"></span></div>
@@ -1023,6 +1036,7 @@ em.s{font-style:normal;color:var(--emerald)}
 <script src="formulario.js" defer></script>
 <script src="parede.js" defer></script>
 <script src="movimento.js" defer></script>
+<script src="animacoes.js" defer></script>
 <script src="medicao.js" defer></script>
 <script>
 (() => {

@@ -33,7 +33,7 @@
 <link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../servicos/servico.css">
 <link rel="stylesheet" href="../paginas.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cortina'))document.documentElement.classList.add('cortina')}catch{}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -182,7 +182,7 @@
       <ul class="p-logos rv" style="--d:.18s" aria-label="Alguns parceiros do Grupo"><li><img src="../img/parceiros/Bial.webp" alt="Bial" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/GSK.webp" alt="GSK" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Pfizer.webp" alt="Pfizer" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Sanofi.webp" alt="Sanofi" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Teva.webp" alt="Teva" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Sandoz.webp" alt="Sandoz" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/P_G.webp" alt="P&amp;G" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/ReckittBenckiser.webp" alt="Reckitt" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Viatris.webp" alt="Viatris" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Perrigo.webp" alt="Perrigo" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Arkopharma.webp" alt="Arkopharma" width="120" height="60" loading="lazy" decoding="async"></li><li><img src="../img/parceiros/Medinfar.webp" alt="Medinfar" width="120" height="60" loading="lazy" decoding="async"></li></ul>
     </div>
     <form class="fcard rv" id="proposta" novalidate style="--d:.1s" aria-labelledby="form-title" data-form="parceria" data-crm="industry" data-kind="Indústria farmacêutica" data-endpoint="" data-email="geral@nossafarmacia.pt" data-done="obrigado/" data-subject="Proposta de parceria" data-subject-field="empresa">
-      <div class="fcard-head"><span id="form-title">Proposta de parceria</span><span aria-hidden="true">GNF</span></div>
+      <div class="fcard-head"><span id="form-title">Proposta de parceria</span><span class="form-cross" data-cruz="formulario" aria-hidden="true"><b>GNF</b></span></div>
       <div class="hp" aria-hidden="true"><label for="f-hp">Deixe este campo vazio</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <div class="fgrid">
         <div class="field full"><label for="f-empresa">Empresa <b aria-hidden="true">*</b></label><input id="f-empresa" name="empresa" data-lead="organization" required autocomplete="organization" aria-describedby="e-empresa"><span class="err" id="e-empresa"></span></div>
@@ -296,6 +296,7 @@
 
 <script src="../servicos/servico.js" defer></script>
 <script src="../formulario.js" defer></script>
+<script src="../animacoes.js" defer></script>
 <script src="../medicao.js" defer></script>
 </body>
 </html>

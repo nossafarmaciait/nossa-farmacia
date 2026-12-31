@@ -1,0 +1,91 @@
+<Rive version="1" kind="fragment">
+    <!--
+      Passagem entre páginas. CortinaFecha: o canto de papel do site cresce a partir de baixo, à esquerda, até tapar o ecrã.
+      CortinaAbre, já na página seguinte: as folhas recolhem para o canto de cima, à direita. Esticam-se até à medida do ecrã.
+    -->
+    <Artboard isComponent="true" defaultStateMachineId="3:7" viewModelId="3:40" viewModelInstanceId="3:42" styleId="3:5" x="900" width="1600" height="1000" name="CortinaFecha" id="3:2">
+        <LayoutComponentStyle name="Estilo" id="3:5"/>
+        <Node y="1000" scaleX="0" scaleY="0" name="Folha escura" id="3:11">
+            <Shape opacity="0.35" name="Dobra 1"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="-560"/><StraightVertex x="900" y="0"/><StraightVertex x="0" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            <Shape opacity="0.3" name="Dobra 2"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="-2000"/><StraightVertex x="1600" y="-1000"/><StraightVertex x="900" y="0"/><StraightVertex x="0" y="-560"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+            <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="-2000"/><StraightVertex x="3200" y="0"/><StraightVertex x="0" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FF004229" name="C"/></Fill></Shape>
+        </Node>
+        <Node y="1000" scaleX="0" scaleY="0" name="Folha esmeralda" id="3:12">
+            <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="-2000"/><StraightVertex x="3200" y="0"/><StraightVertex x="0" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FF009965" name="C"/></Fill></Shape>
+        </Node>
+        <Node y="1000" scaleX="0" scaleY="0" name="Folha ambar" id="3:13">
+            <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="-2000"/><StraightVertex x="3200" y="0"/><StraightVertex x="0" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+        </Node>
+
+        <StateMachine name="Principal" id="3:7">
+            <StateMachineLayer name="Fechar" id="3:8">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="420" y="-120" id="3:21"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="3:20"/></EntryState>
+                <AnimationState animationId="3:30" x="160" y="0" id="3:20"><StateTransition stateToId="3:21" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/><StateMachineFireTrigger viewModelPathIds="3:40-3:41" occursValue="atEnd"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="26" name="Fechar" id="3:30">
+            <KeyedObject objectId="3:13">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.1" x2="0.35" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="20"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.1" x2="0.35" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="20"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="3:12">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.1" x2="0.35" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="23"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0" frame="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.1" x2="0.35" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="23"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="3:11">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.1" x2="0.35" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="26"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.1" x2="0.35" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="26"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="3:107" viewModelId="3:40" viewModelInstanceId="3:42" styleId="3:105" x="2600" width="1600" height="1000" name="CortinaAbre" id="3:102">
+        <LayoutComponentStyle name="Estilo" id="3:105"/>
+        <Node x="1600" name="Folha escura" id="3:111">
+            <Shape opacity="0.35" name="Dobra 1"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="0" y="560"/><StraightVertex x="-900" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FF00613F" name="C"/></Fill></Shape>
+            <Shape opacity="0.3" name="Dobra 2"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="560"/><StraightVertex x="0" y="2000"/><StraightVertex x="-1600" y="1000"/><StraightVertex x="-900" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FF002213" name="C"/></Fill></Shape>
+            <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="0" y="2000"/><StraightVertex x="-3200" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FF004229" name="C"/></Fill></Shape>
+        </Node>
+        <Node x="1600" name="Folha esmeralda" id="3:112">
+            <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="0" y="2000"/><StraightVertex x="-3200" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FF009965" name="C"/></Fill></Shape>
+        </Node>
+        <Node x="1600" name="Folha ambar" id="3:113">
+            <Shape name="Papel"><PointsPath isClosed="true" name="P"><StraightVertex x="0" y="0"/><StraightVertex x="0" y="2000"/><StraightVertex x="-3200" y="0"/></PointsPath><Fill name="F"><SolidColor colorValue="FFFFB71A" name="C"/></Fill></Shape>
+        </Node>
+
+        <StateMachine name="Principal" id="3:107">
+            <StateMachineLayer name="Abrir" id="3:108">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="420" y="-120" id="3:121"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="3:120"/></EntryState>
+                <AnimationState animationId="3:130" x="160" y="0" id="3:120"><StateTransition stateToId="3:121" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/><StateMachineFireTrigger viewModelPathIds="3:40-3:41" occursValue="atEnd"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="32" name="Abrir" id="3:130">
+            <KeyedObject objectId="3:111">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="26"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="26"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="3:112">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="29"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="29"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="3:113">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="32"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0" frame="32"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ComponentAsset artboardId="3:2" name="CortinaFecha"/>
+    <ComponentAsset artboardId="3:102" name="CortinaAbre"/>
+
+    <!-- «fim» dispara quando a cortina acaba de fechar ou de abrir: é aí que o site muda de página ou a tira -->
+    <ViewModel defaultInstanceId="3:42" name="Cortina" id="3:40">
+        <ViewModelPropertyTrigger name="fim" id="3:41"/>
+        <ViewModelInstance exports="true" name="Inicial" id="3:42"><ViewModelInstanceTrigger viewModelPropertyId="3:41"/></ViewModelInstance>
+    </ViewModel>
+</Rive>

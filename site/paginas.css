@@ -16,7 +16,10 @@
 
 /* formulário (o mesmo desenho do pedido de reunião e da candidatura) */
 .fcard{padding:clamp(24px,3.4vw,44px);border-radius:var(--radius);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
-.fcard-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14.5px;color:var(--ink-3);font-weight:600}
+.fcard-head{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14.5px;color:var(--ink-3);font-weight:600}
+.form-cross{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;margin-block:-10px;color:var(--deep)}
+.form-cross b{font-weight:600;color:var(--ink-3)}
+.form-cross.com-rive b{visibility:hidden}
 .fcard h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;font-weight:600;line-height:1.1;margin-top:14px}
 .fcard .f-intro{color:var(--ink-2);font-size:15.5px;margin-top:10px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:12px}
@@ -75,3 +78,7 @@
 .doc thead th{font-size:14.5px;font-weight:600;color:var(--ink-3)}
 .doc tbody th{font-weight:600;color:var(--ink);width:30%}
 .doc td{color:var(--ink-2)}
+
+/* páginas de agradecimento: a cruz do logótipo monta-se e festeja (animacoes.js) */
+.thanks-cross{position:absolute;right:clamp(48px,11vw,190px);top:calc(50% + 38px);width:clamp(120px,15vw,220px);aspect-ratio:1;transform:translateY(-50%);color:#fff;cursor:pointer}
+@media (max-width:900px){.thanks-cross{display:none}}
